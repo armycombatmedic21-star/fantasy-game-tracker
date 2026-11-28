@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T03:33:47+00:00",
+ "at": "2026-11-28T20:39:40+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -10,7 +10,7 @@
    "requests": 4,
    "total_available": {
     "QB": "71",
-    "RB": "134",
+    "RB": "133",
     "WR": "224",
     "TE": "135"
    },
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 472,
-   "secs": 3.7,
+   "records": 470,
+   "secs": 4.3,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 646,
     "K": 157,
     "DST": 32,
-    "injury_flags": 257
+    "injury_flags": 252
    }
   },
   "espn": {
    "ok": true,
-   "records": 428,
-   "secs": 0.4,
+   "records": 426,
+   "secs": 0.9,
    "info": {
     "players": 1063,
-    "kept": 428,
+    "kept": 426,
     "dropped": {
      "pos": 0,
-     "team": 331,
+     "team": 333,
      "no_week_proj": 304
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 169,
-   "secs": 31.8,
+   "records": 168,
+   "secs": 29.2,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 22
+    "no_projection": 23
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Malik Nabers NYG",
-  "Omarion Hampton LAC",
-  "Adonai Mitchell NYJ",
-  "Mason Rudolph PIT",
-  "Anthony Richardson IND",
-  "Tetairoa McMillan CAR",
-  "Zay Flowers BAL",
-  "Mike Evans SF",
-  "Travis Etienne NO",
-  "Quinshon Judkins CLE",
-  "DeVonta Smith PHI",
-  "David Montgomery HOU",
-  "Josh Johnson ARI",
-  "Tony Pollard TEN",
-  "Jameson Williams DET",
-  "Kirk Cousins MIN",
-  "Jaylen Warren PIT",
-  "Drake London ATL",
-  "Jordyn Tyson NO",
-  "Cam Ward TEN",
-  "Fernando Mendoza LV",
   "Dallas Goedert PHI",
-  "Ashton Jeanty LV",
+  "Drake London ATL",
+  "Kirk Cousins MIN",
+  "Breece Hall NYJ",
+  "Luther Burden III CHI",
+  "Rome Odunze CHI",
+  "Jordan Mason MIN",
+  "Josh Johnson ARI",
+  "Aaron Jones MIN",
+  "Kyler Murray MIN",
+  "Jacory Croskey-Merritt WAS",
+  "Matthew Stafford LA",
   "J.J. McCarthy NYG",
-  "Rashee Rice KC"
+  "Jaylen Warren PIT",
+  "Kyren Williams LA",
+  "Geno Smith NYJ",
+  "Omarion Hampton LAC",
+  "Malik Nabers NYG",
+  "Bo Nix DEN",
+  "Stefon Diggs WAS",
+  "Woody Marks HOU",
+  "Jacoby Brissett BAL",
+  "Travis Etienne NO",
+  "Adonai Mitchell NYJ",
+  "Chase Brown CIN"
  ],
- "fp_unmatched_5plus_count": 82,
+ "fp_unmatched_5plus_count": 83,
  "future": {
   "13": {
    "sites": [
@@ -134,7 +134,7 @@
     "espn"
    ],
    "players": 659,
-   "projected": 458
+   "projected": 457
   },
   "15": {
    "sites": [
@@ -142,7 +142,7 @@
     "espn"
    ],
    "players": 661,
-   "projected": 489
+   "projected": 488
   },
   "16": {
    "sites": [
@@ -150,7 +150,7 @@
     "espn"
    ],
    "players": 661,
-   "projected": 491
+   "projected": 490
   },
   "17": {
    "sites": [
@@ -158,34 +158,34 @@
     "espn"
    ],
    "players": 661,
-   "projected": 492
+   "projected": 491
   },
   "nm_scale": {
-   "QB": 1.087,
-   "RB": 1.0,
-   "WR": 1.059,
-   "TE": 1.206,
+   "QB": 1.089,
+   "RB": 1.001,
+   "WR": 1.065,
+   "TE": 1.202,
    "K": 1.038,
-   "DST": 1.104
+   "DST": 1.102
   }
  },
  "scorecard": "week 12: 451 pre-kickoff projections saved",
  "consensus": {
   "used": 421,
-  "fallback": 49,
-  "single_source_blend": 35,
+  "fallback": 48,
+  "single_source_blend": 34,
   "out_by_injury": 91,
-  "no_source_zero": 97,
+  "no_source_zero": 98,
   "added_from_sites": 3,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 5.3",
+   "Chigoziem Okonkwo WAS TE 5.2",
    "Zonovan Knight ARI RB 4.8"
   ],
   "sources_per_player": {
-   "0": 179,
-   "1": 57,
-   "2": 258,
-   "3": 122,
+   "0": 185,
+   "1": 51,
+   "2": 257,
+   "3": 123,
    "4": 42
   },
   "min_sources": 2
