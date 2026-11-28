@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T20:39:40+00:00",
+ "at": "2026-11-28T22:09:57+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 470,
-   "secs": 4.3,
+   "records": 468,
+   "secs": 3.9,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -66,15 +66,15 @@
     "kept": 426,
     "dropped": {
      "pos": 0,
-     "team": 333,
-     "no_week_proj": 304
+     "team": 332,
+     "no_week_proj": 305
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 168,
-   "secs": 29.2,
+   "secs": 27.0,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Dallas Goedert PHI",
-  "Drake London ATL",
-  "Kirk Cousins MIN",
-  "Breece Hall NYJ",
-  "Luther Burden III CHI",
-  "Rome Odunze CHI",
-  "Jordan Mason MIN",
-  "Josh Johnson ARI",
-  "Aaron Jones MIN",
-  "Kyler Murray MIN",
-  "Jacory Croskey-Merritt WAS",
-  "Matthew Stafford LA",
-  "J.J. McCarthy NYG",
-  "Jaylen Warren PIT",
+  "Bryce Young CAR",
   "Kyren Williams LA",
-  "Geno Smith NYJ",
-  "Omarion Hampton LAC",
-  "Malik Nabers NYG",
-  "Bo Nix DEN",
-  "Stefon Diggs WAS",
-  "Woody Marks HOU",
-  "Jacoby Brissett BAL",
-  "Travis Etienne NO",
+  "Chase Brown CIN",
+  "Xavier Hutchinson HOU",
+  "Tyler Allgeier ARI",
+  "Ollie Gordon II MIA",
+  "Rome Odunze CHI",
+  "Garrett Wilson NYJ",
+  "Chuba Hubbard CAR",
+  "DJ Uiagalelei LAC",
+  "J.J. McCarthy NYG",
+  "Drake London ATL",
   "Adonai Mitchell NYJ",
-  "Chase Brown CIN"
+  "Mike Evans SF",
+  "Jacory Croskey-Merritt WAS",
+  "DeVonta Smith PHI",
+  "Jacoby Brissett BAL",
+  "D'Andre Swift CHI",
+  "Tony Pollard TEN",
+  "Braelon Allen NYJ",
+  "Samaje Perine CIN",
+  "Kyle McCord MIA",
+  "Rhamondre Stevenson NE",
+  "Josh Cameron JAX",
+  "Kyler Murray MIN"
  ],
- "fp_unmatched_5plus_count": 83,
+ "fp_unmatched_5plus_count": 84,
  "future": {
   "13": {
    "sites": [
@@ -161,19 +161,19 @@
    "projected": 491
   },
   "nm_scale": {
-   "QB": 1.089,
-   "RB": 1.001,
+   "QB": 1.087,
+   "RB": 0.999,
    "WR": 1.065,
-   "TE": 1.202,
+   "TE": 1.201,
    "K": 1.038,
-   "DST": 1.102
+   "DST": 1.108
   }
  },
  "scorecard": "week 12: 451 pre-kickoff projections saved",
  "consensus": {
-  "used": 421,
-  "fallback": 48,
-  "single_source_blend": 34,
+  "used": 419,
+  "fallback": 50,
+  "single_source_blend": 36,
   "out_by_injury": 91,
   "no_source_zero": 98,
   "added_from_sites": 3,
@@ -183,8 +183,8 @@
   ],
   "sources_per_player": {
    "0": 185,
-   "1": 51,
-   "2": 257,
+   "1": 53,
+   "2": 255,
    "3": 123,
    "4": 42
   },
