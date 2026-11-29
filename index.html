@@ -1573,10 +1573,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.32.4';
+const APP_VERSION = '1.33.0';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.33.0', 'Online strip: Dallas now shows each owner on their own phone, \u201cDallas (Wes)\u201d and \u201cDallas (Rick)\u201d, so you can see who has the app open.'],
   ['1.32.4', 'iPhone: the tab bar no longer bounces at the top or bottom of the page; the stuck-bar fix only steps in when the page is still.'],
   ['1.32.3', 'iPhone: works around Apple’s iOS 26 bug that leaves the tab bar floating mid-screen; the bar now follows the real bottom of the screen.'],
   ['1.32.2', 'iPhone: the tab bar no longer gets stuck in the middle of the screen; it snaps back to the bottom on its own.'],
@@ -5520,17 +5521,28 @@ function onlineTeams(){
   return on;
 }
 function stripName(id){ const n = teamName(id); return n === 'Indianapolis' ? 'Indy' : n; }
+// v1.33.0 (Wes, Nov 29): Dallas has two owners on two phones. Grandpa's phone (Grandpa Safe Mode) = "Dallas (Rick)",
+// any other Dallas phone = "Dallas (Wes)". Chip key = team id, plus "g" for a Safe Mode phone (Dallas only).
+const DUO = { '11': ['Wes', 'Rick'] };
+function chipKey(team, g){ team = String(team); return DUO[team] && g ? team + 'g' : team; }
+function onlineChips(){
+  const now = srvNow(), on = {};
+  Object.keys(CH.pres).forEach(function(k){ const p = CH.pres[k]; if(k !== CH.pid && p && p.name && typeof p.t === 'number' && now - p.t < 45000) on[chipKey(p.name, p.g)] = true; });
+  if(selfOn()) on[chipKey(S.team, GSM)] = true;
+  return on;
+}
+function chipName(key){ const g = /g$/.test(key), id = key.replace(/g$/, ''); return stripName(id) + (DUO[id] ? ' (' + DUO[id][g ? 1 : 0] + ')' : ''); }
 function isOnline(id){ return !!onlineTeams()[String(id)]; }
 function odot(id){ return isOnline(id) ? '<i class="odot" aria-label="online"></i>' : ''; }
 function onStrip(){
   if(GSM) return '';   // v1.23.0: no Online card in Grandpa Safe Mode
   // v1.7.2: the bar is always drawn at full height (nothing jumps down on open). Your own team is in it right away;
   // its dot is gray when this phone is offline. Others fill in as they're seen.
-  const on = onlineTeams(), ids = Object.keys(on), me = S.team ? String(S.team) : '';
+  const on = onlineChips(), ids = Object.keys(on), me = S.team ? chipKey(S.team, GSM) : '';
   if(me && ids.indexOf(me) < 0) ids.push(me);
-  const order = ['3', '12', '6', '11', '5', '4', '8', '9', '7', '10', '1', '2'];
+  const order = ['3', '12', '6', '11', '11g', '5', '4', '8', '9', '7', '10', '1', '2'];
   ids.sort(function(a, b){ return order.indexOf(a) - order.indexOf(b); });
-  return '<div class="onstrip" data-key="onstrip"><small>ONLINE</small>' + ids.map(function(id){ return '<span data-key="on-' + id + '"><i class="odot' + (on[id] ? '' : ' off') + '"></i>' + esc(stripName(id)) + '</span>'; }).join('') + '</div>';
+  return '<div class="onstrip" data-key="onstrip"><small>ONLINE</small>' + ids.map(function(id){ return '<span data-key="on-' + id + '"><i class="odot' + (on[id] ? '' : ' off') + '"></i>' + esc(chipName(id)) + '</span>'; }).join('') + '</div>';
 }
 function unread(){
   let n = 0; Object.keys(CH.msgs).forEach(function(k){ const m = CH.msgs[k]; if(m && m.t > CH.read && m.pid !== CH.pid) n++; }); return n;
@@ -5590,7 +5602,7 @@ function poll(which){
 }
 function changed(which){
   if(which === 'chat') paintChat(true);
-  const sig = Object.keys(onlineTeams()).sort().join(',');
+  const sig = Object.keys(onlineChips()).sort().join(',');
   if(sig !== CH.sig){ CH.sig = sig; render(); }
   paintBadge();
 }
@@ -5600,7 +5612,7 @@ function beat(force){
   if(!force && Date.now() - CH.lastBeat < 15000) return;
   CH.lastBeat = Date.now();
   const sent = Date.now();
-  fetch(DB + '/fgt/presence/' + CH.pid + '.json', { method: 'PUT', body: JSON.stringify({ name: String(S.team), t: { '.sv': 'timestamp' } }) })
+  fetch(DB + '/fgt/presence/' + CH.pid + '.json', { method: 'PUT', body: JSON.stringify({ name: String(S.team), g: GSM ? 1 : 0, t: { '.sv': 'timestamp' } }) })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){ if(j && typeof j.t === 'number'){ CH.selfDown = 0; CH.skew = j.t - Math.round((sent + Date.now()) / 2); CH.pres = Object.assign({}, CH.pres); CH.pres[CH.pid] = j; changed('pres'); } else CH.selfDown = 1; })
     .catch(function(){ CH.selfDown = 1; });
@@ -5618,7 +5630,7 @@ window.addEventListener('pageshow', function(){ if(!document.hidden) beat(true);
 setInterval(function(){
   if(document.hidden) return;
   beat(false); openStream('pres'); openStream('chat'); poll('pres'); poll('chat');
-  const sig = Object.keys(onlineTeams()).sort().join(',');   // someone timed out (45 s) without saying goodbye
+  const sig = Object.keys(onlineChips()).sort().join(',');   // someone timed out (45 s) without saying goodbye
   if(sig !== CH.sig){ CH.sig = sig; render(); }
 }, 1000);
 /* --- chat pane (lives outside #view so typing never gets re-rendered away) --- */
