@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T22:25:05+00:00",
+ "at": "2026-11-29T22:54:20+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 473,
-   "secs": 3.3,
+   "secs": 3.2,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 32,
-    "injury_flags": 271
+    "injury_flags": 272
    }
   },
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.4,
+   "secs": 1.1,
    "info": {
     "players": 1064,
     "kept": 427,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 165,
-   "secs": 30.6,
+   "secs": 30.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Josh Johnson ARI",
-  "Garrett Wilson NYJ",
-  "Geno Smith NYJ",
-  "Jakobi Meyers JAX",
-  "Emeka Egbuka TB",
-  "Woody Marks HOU",
-  "Sam Darnold SEA",
-  "Jameis Winston NYG",
-  "Zach Charbonnet SEA",
-  "Dylan Sampson CLE",
   "Mike Gesicki CIN",
-  "KC Concepcion CLE",
-  "Bo Nix DEN",
-  "Brock Bowers LV",
-  "Blake Corum LA",
-  "Braelon Allen NYJ",
-  "Zay Flowers BAL",
-  "Jordyn Tyson NO",
-  "Jordan Love GB",
-  "Xavier Hutchinson HOU",
-  "Quinshon Judkins CLE",
-  "Omarion Hampton LAC",
   "Saquon Barkley PHI",
+  "Blake Corum LA",
+  "Aaron Jones MIN",
+  "Quinshon Judkins CLE",
+  "Antonio Williams WAS",
+  "Tommy DeVito NE",
+  "Dylan Sampson CLE",
+  "Joe Milton III PHI",
+  "Michael Penix Jr. ATL",
+  "Kyren Williams LA",
+  "Tony Pollard TEN",
   "Carnell Tate TEN",
-  "Ladd McConkey LAC"
+  "Derrick Henry BAL",
+  "Bo Nix DEN",
+  "Rome Odunze CHI",
+  "KC Concepcion CLE",
+  "J.J. McCarthy NYG",
+  "Ashton Jeanty LV",
+  "Xavier Hutchinson HOU",
+  "DeVonta Smith PHI",
+  "Rashee Rice KC",
+  "D'Andre Swift CHI",
+  "Kimani Vidal LAC",
+  "Mike Evans SF"
  ],
  "fp_unmatched_5plus_count": 84,
  "future": {
@@ -161,12 +161,12 @@
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.076,
-   "RB": 0.999,
+   "QB": 1.075,
+   "RB": 1.0,
    "WR": 1.068,
-   "TE": 1.218,
+   "TE": 1.21,
    "K": 1.021,
-   "DST": 1.122
+   "DST": 1.119
   }
  },
  "scorecard": "week 12: 77 pre-kickoff projections saved",
