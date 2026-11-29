@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T00:41:02+00:00",
+ "at": "2026-11-29T07:21:04+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -10,7 +10,7 @@
    "requests": 4,
    "total_available": {
     "QB": "71",
-    "RB": "134",
+    "RB": "135",
     "WR": "224",
     "TE": "135"
    },
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 468,
-   "secs": 3.7,
+   "secs": 3.8,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 168,
-   "secs": 30.9,
+   "secs": 29.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Dallas Goedert PHI",
-  "Breece Hall NYJ",
-  "Mac Jones SF",
-  "Jameis Winston NYG",
-  "Dylan Sampson CLE",
-  "Malik Nabers NYG",
-  "Jordan Mason MIN",
-  "Derrick Henry BAL",
-  "Tetairoa McMillan CAR",
-  "Garrett Wilson NYJ",
-  "Zay Flowers BAL",
-  "Tyler Shough NO",
-  "Ashton Jeanty LV",
-  "Chase Brown CIN",
-  "Luther Burden III CHI",
-  "Rome Odunze CHI",
-  "Drake London ATL",
-  "Bo Nix DEN",
+  "Kirk Cousins MIN",
+  "Jalen Coker CAR",
+  "KC Concepcion CLE",
+  "Rashee Rice KC",
+  "Brian Thomas Jr. JAX",
   "Josh Johnson ARI",
-  "Jaylen Warren PIT",
-  "Josh Cameron JAX",
-  "DJ Uiagalelei LAC",
   "Mason Rudolph PIT",
-  "Kimani Vidal LAC",
-  "Xavier Hutchinson HOU"
+  "Anthony Richardson IND",
+  "Sam Darnold SEA",
+  "Fernando Mendoza LV",
+  "Jakobi Meyers JAX",
+  "Geno Smith NYJ",
+  "Samaje Perine CIN",
+  "Rhamondre Stevenson NE",
+  "Ashton Jeanty LV",
+  "Kyler Murray MIN",
+  "Adonai Mitchell NYJ",
+  "David Montgomery HOU",
+  "Ollie Gordon II MIA",
+  "Braelon Allen NYJ",
+  "Omarion Hampton LAC",
+  "Jameson Williams DET",
+  "Rome Odunze CHI",
+  "Mike Evans SF",
+  "Woody Marks HOU"
  ],
  "fp_unmatched_5plus_count": 84,
  "future": {
@@ -134,7 +134,7 @@
     "espn"
    ],
    "players": 659,
-   "projected": 456
+   "projected": 454
   },
   "15": {
    "sites": [
@@ -142,7 +142,7 @@
     "espn"
    ],
    "players": 661,
-   "projected": 487
+   "projected": 485
   },
   "16": {
    "sites": [
@@ -150,7 +150,7 @@
     "espn"
    ],
    "players": 661,
-   "projected": 489
+   "projected": 488
   },
   "17": {
    "sites": [
@@ -158,32 +158,32 @@
     "espn"
    ],
    "players": 661,
-   "projected": 490
+   "projected": 489
   },
   "nm_scale": {
-   "QB": 1.088,
-   "RB": 0.997,
-   "WR": 1.062,
-   "TE": 1.184,
-   "K": 1.039,
+   "QB": 1.084,
+   "RB": 0.998,
+   "WR": 1.065,
+   "TE": 1.173,
+   "K": 1.038,
    "DST": 1.109
   }
  },
  "scorecard": "week 12: 451 pre-kickoff projections saved",
  "consensus": {
   "used": 419,
-  "fallback": 50,
-  "single_source_blend": 36,
+  "fallback": 49,
+  "single_source_blend": 35,
   "out_by_injury": 91,
-  "no_source_zero": 98,
+  "no_source_zero": 99,
   "added_from_sites": 3,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 5.2",
    "Zonovan Knight ARI RB 4.8"
   ],
   "sources_per_player": {
-   "0": 185,
-   "1": 53,
+   "0": 186,
+   "1": 52,
    "2": 255,
    "3": 123,
    "4": 42
