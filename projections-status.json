@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T22:09:57+00:00",
+ "at": "2026-11-29T00:41:02+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -10,7 +10,7 @@
    "requests": 4,
    "total_available": {
     "QB": "71",
-    "RB": "133",
+    "RB": "134",
     "WR": "224",
     "TE": "135"
    },
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 468,
-   "secs": 3.9,
+   "secs": 3.7,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,21 +60,21 @@
   "espn": {
    "ok": true,
    "records": 426,
-   "secs": 0.9,
+   "secs": 0.5,
    "info": {
     "players": 1063,
     "kept": 426,
     "dropped": {
      "pos": 0,
-     "team": 332,
-     "no_week_proj": 305
+     "team": 328,
+     "no_week_proj": 309
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 168,
-   "secs": 27.0,
+   "secs": 30.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Bryce Young CAR",
-  "Kyren Williams LA",
-  "Chase Brown CIN",
-  "Xavier Hutchinson HOU",
-  "Tyler Allgeier ARI",
-  "Ollie Gordon II MIA",
-  "Rome Odunze CHI",
+  "Dallas Goedert PHI",
+  "Breece Hall NYJ",
+  "Mac Jones SF",
+  "Jameis Winston NYG",
+  "Dylan Sampson CLE",
+  "Malik Nabers NYG",
+  "Jordan Mason MIN",
+  "Derrick Henry BAL",
+  "Tetairoa McMillan CAR",
   "Garrett Wilson NYJ",
-  "Chuba Hubbard CAR",
-  "DJ Uiagalelei LAC",
-  "J.J. McCarthy NYG",
+  "Zay Flowers BAL",
+  "Tyler Shough NO",
+  "Ashton Jeanty LV",
+  "Chase Brown CIN",
+  "Luther Burden III CHI",
+  "Rome Odunze CHI",
   "Drake London ATL",
-  "Adonai Mitchell NYJ",
-  "Mike Evans SF",
-  "Jacory Croskey-Merritt WAS",
-  "DeVonta Smith PHI",
-  "Jacoby Brissett BAL",
-  "D'Andre Swift CHI",
-  "Tony Pollard TEN",
-  "Braelon Allen NYJ",
-  "Samaje Perine CIN",
-  "Kyle McCord MIA",
-  "Rhamondre Stevenson NE",
+  "Bo Nix DEN",
+  "Josh Johnson ARI",
+  "Jaylen Warren PIT",
   "Josh Cameron JAX",
-  "Kyler Murray MIN"
+  "DJ Uiagalelei LAC",
+  "Mason Rudolph PIT",
+  "Kimani Vidal LAC",
+  "Xavier Hutchinson HOU"
  ],
  "fp_unmatched_5plus_count": 84,
  "future": {
@@ -126,7 +126,7 @@
     "espn"
    ],
    "players": 657,
-   "projected": 424
+   "projected": 423
   },
   "14": {
    "sites": [
@@ -134,7 +134,7 @@
     "espn"
    ],
    "players": 659,
-   "projected": 457
+   "projected": 456
   },
   "15": {
    "sites": [
@@ -142,7 +142,7 @@
     "espn"
    ],
    "players": 661,
-   "projected": 488
+   "projected": 487
   },
   "16": {
    "sites": [
@@ -150,7 +150,7 @@
     "espn"
    ],
    "players": 661,
-   "projected": 490
+   "projected": 489
   },
   "17": {
    "sites": [
@@ -158,15 +158,15 @@
     "espn"
    ],
    "players": 661,
-   "projected": 491
+   "projected": 490
   },
   "nm_scale": {
-   "QB": 1.087,
-   "RB": 0.999,
-   "WR": 1.065,
-   "TE": 1.201,
-   "K": 1.038,
-   "DST": 1.108
+   "QB": 1.088,
+   "RB": 0.997,
+   "WR": 1.062,
+   "TE": 1.184,
+   "K": 1.039,
+   "DST": 1.109
   }
  },
  "scorecard": "week 12: 451 pre-kickoff projections saved",
