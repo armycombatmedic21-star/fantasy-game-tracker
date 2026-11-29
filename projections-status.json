@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T07:21:04+00:00",
+ "at": "2026-11-29T21:02:22+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "71",
-    "RB": "135",
-    "WR": "224",
-    "TE": "135"
+    "QB": "69",
+    "RB": "131",
+    "WR": "218",
+    "TE": "131"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 468,
-   "secs": 3.8,
+   "records": 474,
+   "secs": 3.4,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 646,
     "K": 157,
     "DST": 32,
-    "injury_flags": 252
+    "injury_flags": 267
    }
   },
   "espn": {
    "ok": true,
-   "records": 426,
+   "records": 427,
    "secs": 0.5,
    "info": {
     "players": 1063,
-    "kept": 426,
+    "kept": 427,
     "dropped": {
      "pos": 0,
      "team": 328,
-     "no_week_proj": 309
+     "no_week_proj": 308
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 168,
-   "secs": 29.1,
+   "records": 165,
+   "secs": 34.8,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 23
+    "no_projection": 26
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Kirk Cousins MIN",
-  "Jalen Coker CAR",
-  "KC Concepcion CLE",
-  "Rashee Rice KC",
-  "Brian Thomas Jr. JAX",
-  "Josh Johnson ARI",
-  "Mason Rudolph PIT",
-  "Anthony Richardson IND",
-  "Sam Darnold SEA",
-  "Fernando Mendoza LV",
+  "Travis Etienne NO",
+  "Matthew Stafford LA",
+  "Saquon Barkley PHI",
   "Jakobi Meyers JAX",
-  "Geno Smith NYJ",
-  "Samaje Perine CIN",
-  "Rhamondre Stevenson NE",
-  "Ashton Jeanty LV",
-  "Kyler Murray MIN",
-  "Adonai Mitchell NYJ",
-  "David Montgomery HOU",
-  "Ollie Gordon II MIA",
+  "Jalen Coker CAR",
+  "Brock Bowers LV",
+  "Woody Marks HOU",
+  "Jacory Croskey-Merritt WAS",
+  "Bo Nix DEN",
+  "Emeka Egbuka TB",
   "Braelon Allen NYJ",
-  "Omarion Hampton LAC",
-  "Jameson Williams DET",
-  "Rome Odunze CHI",
+  "Samaje Perine CIN",
+  "Adonai Mitchell NYJ",
+  "Rashee Rice KC",
+  "Tetairoa McMillan CAR",
+  "Ashton Jeanty LV",
+  "Jaylen Warren PIT",
+  "Quinshon Judkins CLE",
+  "Blake Corum LA",
   "Mike Evans SF",
-  "Woody Marks HOU"
+  "Jordan Mason MIN",
+  "Kirk Cousins MIN",
+  "Sam Darnold SEA",
+  "Xavier Hutchinson HOU",
+  "Caleb Douglas MIA"
  ],
  "fp_unmatched_5plus_count": 84,
  "future": {
@@ -126,7 +126,7 @@
     "espn"
    ],
    "players": 657,
-   "projected": 423
+   "projected": 419
   },
   "14": {
    "sites": [
@@ -161,31 +161,31 @@
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.084,
-   "RB": 0.998,
-   "WR": 1.065,
-   "TE": 1.173,
-   "K": 1.038,
-   "DST": 1.109
+   "QB": 1.076,
+   "RB": 0.995,
+   "WR": 1.068,
+   "TE": 1.225,
+   "K": 1.023,
+   "DST": 1.119
   }
  },
- "scorecard": "week 12: 451 pre-kickoff projections saved",
+ "scorecard": "week 12: 204 pre-kickoff projections saved",
  "consensus": {
-  "used": 419,
-  "fallback": 49,
-  "single_source_blend": 35,
-  "out_by_injury": 91,
-  "no_source_zero": 99,
+  "used": 418,
+  "fallback": 50,
+  "single_source_blend": 34,
+  "out_by_injury": 104,
+  "no_source_zero": 86,
   "added_from_sites": 3,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 5.2",
-   "Zonovan Knight ARI RB 4.8"
+   "Zonovan Knight ARI RB 4.9"
   ],
   "sources_per_player": {
-   "0": 186,
-   "1": 52,
-   "2": 255,
-   "3": 123,
+   "0": 185,
+   "1": 53,
+   "2": 259,
+   "3": 119,
    "4": 42
   },
   "min_sources": 2
