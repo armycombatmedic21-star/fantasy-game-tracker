@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T21:02:22+00:00",
+ "at": "2026-11-29T22:25:05+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 474,
-   "secs": 3.4,
+   "records": 473,
+   "secs": 3.3,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 646,
     "K": 157,
     "DST": 32,
-    "injury_flags": 267
+    "injury_flags": 271
    }
   },
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.5,
+   "secs": 0.4,
    "info": {
-    "players": 1063,
+    "players": 1064,
     "kept": 427,
     "dropped": {
      "pos": 0,
      "team": 328,
-     "no_week_proj": 308
+     "no_week_proj": 309
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 165,
-   "secs": 34.8,
+   "secs": 30.6,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Travis Etienne NO",
-  "Matthew Stafford LA",
-  "Saquon Barkley PHI",
+  "Josh Johnson ARI",
+  "Garrett Wilson NYJ",
+  "Geno Smith NYJ",
   "Jakobi Meyers JAX",
-  "Jalen Coker CAR",
-  "Brock Bowers LV",
-  "Woody Marks HOU",
-  "Jacory Croskey-Merritt WAS",
-  "Bo Nix DEN",
   "Emeka Egbuka TB",
-  "Braelon Allen NYJ",
-  "Samaje Perine CIN",
-  "Adonai Mitchell NYJ",
-  "Rashee Rice KC",
-  "Tetairoa McMillan CAR",
-  "Ashton Jeanty LV",
-  "Jaylen Warren PIT",
-  "Quinshon Judkins CLE",
-  "Blake Corum LA",
-  "Mike Evans SF",
-  "Jordan Mason MIN",
-  "Kirk Cousins MIN",
+  "Woody Marks HOU",
   "Sam Darnold SEA",
+  "Jameis Winston NYG",
+  "Zach Charbonnet SEA",
+  "Dylan Sampson CLE",
+  "Mike Gesicki CIN",
+  "KC Concepcion CLE",
+  "Bo Nix DEN",
+  "Brock Bowers LV",
+  "Blake Corum LA",
+  "Braelon Allen NYJ",
+  "Zay Flowers BAL",
+  "Jordyn Tyson NO",
+  "Jordan Love GB",
   "Xavier Hutchinson HOU",
-  "Caleb Douglas MIA"
+  "Quinshon Judkins CLE",
+  "Omarion Hampton LAC",
+  "Saquon Barkley PHI",
+  "Carnell Tate TEN",
+  "Ladd McConkey LAC"
  ],
  "fp_unmatched_5plus_count": 84,
  "future": {
@@ -162,14 +162,14 @@
   },
   "nm_scale": {
    "QB": 1.076,
-   "RB": 0.995,
+   "RB": 0.999,
    "WR": 1.068,
-   "TE": 1.225,
-   "K": 1.023,
-   "DST": 1.119
+   "TE": 1.218,
+   "K": 1.021,
+   "DST": 1.122
   }
  },
- "scorecard": "week 12: 204 pre-kickoff projections saved",
+ "scorecard": "week 12: 77 pre-kickoff projections saved",
  "consensus": {
   "used": 418,
   "fallback": 50,
@@ -185,8 +185,8 @@
    "0": 185,
    "1": 53,
    "2": 259,
-   "3": 119,
-   "4": 42
+   "3": 120,
+   "4": 41
   },
   "min_sources": 2
  },
