@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T23:17:11+00:00",
+ "at": "2026-11-30T01:54:37+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -11,8 +11,8 @@
    "total_available": {
     "QB": "69",
     "RB": "131",
-    "WR": "218",
-    "TE": "131"
+    "WR": "216",
+    "TE": "130"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 473,
+   "records": 471,
    "secs": 3.7,
    "info": {
     "QB": 355,
@@ -54,7 +54,7 @@
     "TE": 646,
     "K": 157,
     "DST": 32,
-    "injury_flags": 273
+    "injury_flags": 280
    }
   },
   "espn": {
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 165,
-   "secs": 30.2,
+   "records": 163,
+   "secs": 40.5,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 26
+    "no_projection": 28
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Garrett Wilson NYJ",
-  "Chuba Hubbard CAR",
-  "Dylan Sampson CLE",
-  "Luther Burden III CHI",
-  "Brian Thomas Jr. JAX",
-  "DJ Moore BUF",
-  "Tetairoa McMillan CAR",
-  "D'Andre Swift CHI",
-  "Mike Gesicki CIN",
-  "Jordan Mason MIN",
+  "Jameson Williams DET",
+  "Sam Darnold SEA",
   "Aaron Jones MIN",
-  "Derrick Henry BAL",
-  "Tyler Allgeier ARI",
-  "Carnell Tate TEN",
-  "Anthony Richardson IND",
-  "Bryce Young CAR",
-  "Omarion Hampton LAC",
-  "Caleb Douglas MIA",
-  "Woody Marks HOU",
-  "Zach Charbonnet SEA",
-  "Tommy DeVito NE",
-  "Kyler Murray MIN",
+  "Tetairoa McMillan CAR",
+  "KC Concepcion CLE",
+  "Mike Gesicki CIN",
+  "Luther Burden III CHI",
+  "Kyle McCord MIA",
   "DeVonta Smith PHI",
-  "Kimani Vidal LAC",
-  "Bo Nix DEN"
+  "Braelon Allen NYJ",
+  "Jordyn Tyson NO",
+  "Mike Evans SF",
+  "Jordan Love GB",
+  "Zach Charbonnet SEA",
+  "Dylan Sampson CLE",
+  "DJ Moore BUF",
+  "Jacory Croskey-Merritt WAS",
+  "Chase Brown CIN",
+  "Bryce Young CAR",
+  "Brian Thomas Jr. JAX",
+  "Emeka Egbuka TB",
+  "Kyren Williams LA",
+  "Stefon Diggs WAS",
+  "Rashee Rice KC",
+  "Derrick Henry BAL"
  ],
- "fp_unmatched_5plus_count": 84,
+ "fp_unmatched_5plus_count": 83,
  "future": {
   "13": {
    "sites": [
@@ -126,7 +126,7 @@
     "espn"
    ],
    "players": 657,
-   "projected": 419
+   "projected": 422
   },
   "14": {
    "sites": [
@@ -161,32 +161,31 @@
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.073,
-   "RB": 0.996,
+   "QB": 1.074,
+   "RB": 0.999,
    "WR": 1.067,
-   "TE": 1.211,
+   "TE": 1.214,
    "K": 1.022,
-   "DST": 1.121
+   "DST": 1.119
   }
  },
- "scorecard": "week 12: 77 pre-kickoff projections saved",
+ "scorecard": "week 12: 40 pre-kickoff projections saved",
  "consensus": {
-  "used": 418,
-  "fallback": 50,
-  "single_source_blend": 34,
-  "out_by_injury": 104,
+  "used": 416,
+  "fallback": 48,
+  "single_source_blend": 32,
+  "out_by_injury": 108,
   "no_source_zero": 86,
   "added_from_sites": 3,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 5.2",
-   "Zonovan Knight ARI RB 4.9"
+   "Chigoziem Okonkwo WAS TE 5.2"
   ],
   "sources_per_player": {
-   "0": 185,
-   "1": 53,
-   "2": 259,
-   "3": 120,
-   "4": 41
+   "0": 187,
+   "1": 51,
+   "2": 260,
+   "3": 118,
+   "4": 42
   },
   "min_sources": 2
  },
