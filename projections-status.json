@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T01:54:37+00:00",
+ "at": "2026-11-30T07:55:20+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 471,
-   "secs": 3.7,
+   "secs": 3.2,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 32,
-    "injury_flags": 280
+    "injury_flags": 284
    }
   },
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.5,
+   "secs": 0.4,
    "info": {
     "players": 1064,
     "kept": 427,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 163,
-   "secs": 40.5,
+   "secs": 26.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jameson Williams DET",
-  "Sam Darnold SEA",
-  "Aaron Jones MIN",
-  "Tetairoa McMillan CAR",
-  "KC Concepcion CLE",
-  "Mike Gesicki CIN",
-  "Luther Burden III CHI",
-  "Kyle McCord MIA",
-  "DeVonta Smith PHI",
-  "Braelon Allen NYJ",
-  "Jordyn Tyson NO",
-  "Mike Evans SF",
-  "Jordan Love GB",
-  "Zach Charbonnet SEA",
-  "Dylan Sampson CLE",
-  "DJ Moore BUF",
-  "Jacory Croskey-Merritt WAS",
-  "Chase Brown CIN",
-  "Bryce Young CAR",
-  "Brian Thomas Jr. JAX",
-  "Emeka Egbuka TB",
+  "Michael Penix Jr. ATL",
+  "Breece Hall NYJ",
   "Kyren Williams LA",
+  "Anthony Richardson IND",
+  "DJ Uiagalelei LAC",
+  "Zach Charbonnet SEA",
+  "Jordan Love GB",
+  "J.J. McCarthy NYG",
+  "Brian Thomas Jr. JAX",
+  "Garrett Wilson NYJ",
+  "Brenton Strange JAX",
+  "Rhamondre Stevenson NE",
+  "Ashton Jeanty LV",
+  "Tetairoa McMillan CAR",
+  "Jordan Mason MIN",
+  "Jacory Croskey-Merritt WAS",
+  "Kirk Cousins MIN",
   "Stefon Diggs WAS",
-  "Rashee Rice KC",
-  "Derrick Henry BAL"
+  "Omarion Hampton LAC",
+  "Woody Marks HOU",
+  "Bryce Young CAR",
+  "Jonathan Taylor IND",
+  "Saquon Barkley PHI",
+  "Caleb Douglas MIA",
+  "Josh Cameron JAX"
  ],
  "fp_unmatched_5plus_count": 83,
  "future": {
@@ -126,7 +126,7 @@
     "espn"
    ],
    "players": 657,
-   "projected": 422
+   "projected": 421
   },
   "14": {
    "sites": [
@@ -161,11 +161,11 @@
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.074,
+   "QB": 1.076,
    "RB": 0.999,
-   "WR": 1.067,
-   "TE": 1.214,
-   "K": 1.022,
+   "WR": 1.069,
+   "TE": 1.227,
+   "K": 1.023,
    "DST": 1.119
   }
  },
