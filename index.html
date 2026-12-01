@@ -1569,7 +1569,8 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .lane{display:grid;grid-template-columns:32px repeat(6,minmax(0,1fr));align-items:start;padding:8px 0 6px;border-top:1px solid var(--hair)}
 .lane .cf{font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--faint);padding-top:13px;padding-left:2px}
 .coin{display:flex;flex-direction:column;align-items:center;gap:5px;padding:3px 0 2px;border-radius:12px;position:relative;min-height:44px;min-width:0}
-.coin .cl{position:relative;width:40px;height:40px;transition:transform .18s ease}
+.coin .cl{position:relative;display:block;width:40px;height:40px;transition:transform .18s ease}
+.coin .cl .badge{display:grid;position:absolute;left:0;top:0}
 .coin .cl .badge{width:40px;height:40px;border-radius:12px;font-size:11px}
 .coin .csd{position:absolute;left:-5px;top:-5px;min-width:16px;height:16px;border-radius:8px;background:#0a1222;border:1px solid var(--hair2);font-size:9.5px;font-weight:800;display:grid;place-items:center;color:var(--muted);padding:0 3px;z-index:1}
 .coin .cst{font-size:9px;font-weight:800;letter-spacing:.9px;line-height:1;padding-top:3px;position:relative;white-space:nowrap}
@@ -1724,7 +1725,7 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .bgb .btl.l .badge img{filter:grayscale(1)}
 .bgb .btl.tbd .badge{border-style:dashed;background:rgba(255,255,255,.02)}
 .bgb .btl.tbd .bnm{color:var(--faint);font-weight:700;font-size:12px}
-.bgb .btl.me .bnm{color:#8db6ff}
+.bgb .btl.bme .bnm{color:#8db6ff}
 .bgb.mine{border-color:rgba(var(--acc-rgb),.6);box-shadow:0 0 0 1px rgba(var(--acc-rgb),.18),0 0 14px rgba(var(--acc-rgb),.18)}
 .bgb .bft{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 5px;border-top:1px solid var(--hair);font-size:9px;font-weight:800;letter-spacing:1px;color:var(--faint);text-transform:uppercase}
 .bgb .bft .lv{color:var(--amber);display:inline-flex;align-items:center;gap:4px}
@@ -1737,8 +1738,8 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .bgy > div{display:flex;justify-content:space-between;gap:4px}
 .bgy span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--muted)}
 .bgy span .badge{width:30px;height:30px;border-radius:9px;font-size:9px}
-.bgy span.me .badge{border-color:var(--acc);box-shadow:0 0 8px rgba(var(--acc-rgb),.6)}
-.bgy span.me{color:#8db6ff}
+.bgy span.bme .badge{border-color:var(--acc);box-shadow:0 0 8px rgba(var(--acc-rgb),.6)}
+.bgy span.bme{color:#8db6ff}
 .sbx{position:relative;z-index:1;margin:16px auto;max-width:300px;border:1px solid rgba(var(--gold-rgb),.55);border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,rgba(var(--gold-rgb),.16),transparent 70%),#0d1220;padding:12px;text-align:center;overflow:hidden;box-shadow:0 0 24px rgba(var(--gold-rgb),.14)}
 .sbx::after{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:conic-gradient(from var(--poa,0deg),transparent 0 70%,rgba(255,236,170,.9) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:poSpin 5s linear infinite;pointer-events:none}
 @property --poa{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -3605,6 +3606,8 @@ function poStatus(id, W){
   if(s <= 5) return { c: 'wc', tag: 'WC', a: 'Off this week', b: 'Next: <b>Wk 14 Wild Card</b> vs ' + sdn(s === 4 ? sIds[4] : sIds[3]) + ' <em>· ' + SUN(14) + '</em>', nx: 14, no: s === 4 ? sIds[4] : sIds[3] };
   return { c: 'out', tag: 'OUT', a: 'Season over', b: '' };
 }
+// Tuesday 6 AM ET right after an NFL week (2026: after Week 13 = Tue Dec 8). The 2026 calendar; update next season.
+function poTuesday(w){ return Date.UTC(2026, 11, 8 + (num(w) - 13) * 7, 11); }
 // Sunday of an NFL week (2026: Week 13 Sunday = Dec 6)
 function poSunday(w){ const d = new Date(Date.UTC(2026, 11, 6 + (num(w) - 13) * 7, 17)); return 'Sun ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }
 function poDates(w){ const a = new Date(Date.UTC(2026, 11, 3 + (num(w) - 13) * 7, 17)), b = new Date(Date.UTC(2026, 11, 7 + (num(w) - 13) * 7, 17)), f = function(d){ return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }); }; return f(a) + ' – ' + f(b); }
@@ -3804,7 +3807,7 @@ function bkView(){
   let h = '<div class="ppe pq bkp"><div class="mhead pqtop"><button class="back" id="ppeBack">‹ Standings</button><span class="mtitle pqtt">Playoffs</span><span></span></div>' + poBanner(true);
   if(!B) return h + '<div class="empty">Getting standings from CBS…</div></div>';
   const sc = function(v){ return v == null ? '' : (Math.round(v * 10) / 10).toFixed(1); };
-  const tl = function(k, v, cls, tbd){ return '<div class="btl' + (cls ? ' ' + cls : '') + (k && k === me ? ' me' : '') + (k ? '' : ' tbd') + '"><span class="blg">' + (k ? poBadge(k) + '<span class="bsd">' + B.sd.seed[k].s + '</span>' : poBadge(null)) + '</span><span class="bnm">' +
+  const tl = function(k, v, cls, tbd){ return '<div class="btl' + (cls ? ' ' + cls : '') + (k && k === me ? ' bme' : '') + (k ? '' : ' tbd') + '"><span class="blg">' + (k ? poBadge(k) + '<span class="bsd">' + B.sd.seed[k].s + '</span>' : poBadge(null)) + '</span><span class="bnm">' +
     (k ? esc(teamName(k)) : tbd ? 'Winner of ' + tbd.map(function(x){ return String(x).split('/').map(function(y){ return esc(poT(y).code); }).join(' / '); }).join(' / ') : 'TBD') + '</span><span class="bsc">' + sc(v) + '</span></div>'; };
   const gbox = function(id, g, to, one){
     const r = g.res || { st: 'up' }, fin = r.st === 'fin' && r.win, wa = fin && r.win === g.a, wb = fin && r.win === g.b;
@@ -3812,7 +3815,7 @@ function bkView(){
     const ft = live ? '<span class="lv">Live</span><span>Wk ' + g.w + '</span>' : fin ? '<span class="fn">Final</span><span></span>' : '<span>' + poSunday(g.w) + '</span><span></span>';
     return '<div class="bgb' + (one ? ' one' : '') + (mine ? ' mine' : '') + (live ? ' live' : '') + '" id="' + id + '"' + (to ? ' data-to="' + to + '"' : '') + (fin ? ' data-win="1"' : '') + ' data-key="' + id + '">' +
       tl(g.a, r.st !== 'up' ? r.pa : null, wa ? 'w' : wb ? 'l' : '', g.ta) + tl(g.b, r.st !== 'up' ? r.pb : null, wb ? 'w' : wa ? 'l' : '', g.tb) + '<div class="bft">' + ft + '</div></div>'; };
-  const bye = function(d){ return '<div class="bgy" data-key="bye-' + esc(d.id) + '"><small>BYE · WK 14</small><div>' + d.ids.slice(0, 3).map(function(k){ return '<span' + (k === me ? ' class="me"' : '') + '>' + poBadge(k) + B.sd.seed[k].s + ' ' + esc(poT(k).code) + '</span>'; }).join('') + '</div></div>'; };
+  const bye = function(d){ return '<div class="bgy" data-key="bye-' + esc(d.id) + '"><small>BYE · WK 14</small><div>' + d.ids.slice(0, 3).map(function(k){ return '<span' + (k === me ? ' class="bme"' : '') + '>' + poBadge(k) + B.sd.seed[k].s + ' ' + esc(poT(k).code) + '</span>'; }).join('') + '</div></div>'; };
   const lane = function(d, P, dir){ const v = B.dv[d.id];
     const r1 = '<div class="brl"><span>Wild Card <em>· Wk 14</em></span></div><div class="brw">' + bye(d) + gbox(P + 'w', v.wc, P + 's1:' + dir) + '</div>';
     const r2 = '<div class="brl"><span>Semifinals <em>· Wk 15</em></span></div><div class="brw">' + gbox(P + 's1', v.s1, P + 'f:' + dir) + gbox(P + 's2', v.s2, P + 'f:' + dir) + '</div>';
@@ -5154,7 +5157,9 @@ function effWeek(P){
     let posted = false;
     if(w < PO_FIRST && Array.isArray(d)) d.forEach(function(x){ (x.teams || []).forEach(function(t){ if(num(t.wins) + num(t.losses) + num(t.ties) >= w) posted = true; }); });
     const sv = savedFinal(w);
-    if(posted || (sv && Date.now() >= next6amET(sv.at))) w++; else break;
+    // playoffs: CBS's own week can lag behind, so the calendar also rolls the week (Tuesday 6 AM ET after its Monday game)
+    const cal = w >= PO_FIRST - 1 && Date.now() >= poTuesday(w);
+    if(posted || cal || (sv && Date.now() >= next6amET(sv.at))) w++; else break;
   }
   return w;
 }
