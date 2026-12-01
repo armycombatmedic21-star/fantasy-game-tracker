@@ -1,18 +1,18 @@
 {
- "at": "2026-12-01T03:21:47+00:00",
+ "at": "2026-12-01T15:51:16+00:00",
  "ok": true,
  "runner": "github-actions",
- "week": 12,
+ "week": 13,
  "fp_fetch": {
   "code": 0,
   "info": {
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "69",
-    "RB": "131",
-    "WR": "215",
-    "TE": "130"
+    "QB": "79",
+    "RB": "146",
+    "WR": "231",
+    "TE": "136"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -30,7 +30,7 @@
     "scrimage_yards_100",
     "scrimage_yards_200"
    ],
-   "api_week": 12,
+   "api_week": 13,
    "by_pos": {
     "QB": 10,
     "RB": 10,
@@ -45,40 +45,40 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 462,
-   "secs": 3.4,
+   "records": 431,
+   "secs": 3.5,
    "info": {
     "QB": 355,
     "RB": 752,
     "WR": 1365,
     "TE": 646,
     "K": 157,
-    "DST": 32,
-    "injury_flags": 285
+    "DST": 28,
+    "injury_flags": 286
    }
   },
   "espn": {
    "ok": true,
-   "records": 427,
-   "secs": 0.6,
+   "records": 376,
+   "secs": 0.5,
    "info": {
     "players": 1064,
-    "kept": 427,
+    "kept": 376,
     "dropped": {
      "pos": 0,
-     "team": 328,
-     "no_week_proj": 309
+     "team": 327,
+     "no_week_proj": 361
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 162,
-   "secs": 30.8,
+   "records": 159,
+   "secs": 29.7,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 29
+    "no_projection": 32
    }
   },
   "fp": {
@@ -87,53 +87,45 @@
   }
  },
  "checks": {
-  "players": 677,
+  "players": 671,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Adonai Mitchell NYJ",
-  "Mac Jones SF",
-  "Breece Hall NYJ",
-  "Kimani Vidal LAC",
-  "Caleb Douglas MIA",
-  "Baker Mayfield TB",
-  "Tommy DeVito NE",
-  "Rhamondre Stevenson NE",
-  "Tyler Allgeier ARI",
-  "Bo Nix DEN",
-  "Jameson Williams DET",
-  "Woody Marks HOU",
-  "Rashee Rice KC",
-  "Drake London ATL",
-  "Kyle McCord MIA",
-  "Blake Corum LA",
-  "Mason Rudolph PIT",
-  "Tetairoa McMillan CAR",
-  "Brian Thomas Jr. JAX",
-  "Braelon Allen NYJ",
+  "Luther Burden III CHI",
+  "Jordan Mason MIN",
+  "Dallas Goedert PHI",
   "Rome Odunze CHI",
-  "Travis Etienne NO",
-  "Derrick Henry BAL",
-  "Carnell Tate TEN",
-  "Josh Johnson ARI"
+  "Jacory Croskey-Merritt WAS",
+  "Chase Brown CIN",
+  "Jaylen Waddle DEN",
+  "Kyle McCord MIA",
+  "Mason Rudolph PIT",
+  "Tommy DeVito NE",
+  "Jalen Coker CAR",
+  "Mike Evans SF",
+  "Bryce Young CAR",
+  "Michael Penix Jr. ATL",
+  "DK Metcalf PIT",
+  "Matthew Stafford LA",
+  "Jaylen Warren PIT",
+  "Khalil Shakir BUF",
+  "Chris Olave NO",
+  "Rashee Rice KC",
+  "Kyle Monangai CHI",
+  "David Montgomery HOU",
+  "Treylon Burks WAS",
+  "Jakobi Meyers JAX",
+  "Malik Nabers NYG"
  ],
- "fp_unmatched_5plus_count": 82,
+ "fp_unmatched_5plus_count": 71,
  "future": {
-  "13": {
-   "sites": [
-    "sleeper",
-    "espn"
-   ],
-   "players": 673,
-   "projected": 418
-  },
   "14": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 675,
+   "players": 669,
    "projected": 453
   },
   "15": {
@@ -141,58 +133,59 @@
     "sleeper",
     "espn"
    ],
-   "players": 677,
-   "projected": 485
+   "players": 671,
+   "projected": 484
   },
   "16": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 677,
-   "projected": 488
+   "players": 671,
+   "projected": 486
   },
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 677,
-   "projected": 490
+   "players": 671,
+   "projected": 488
   },
   "nm_scale": {
-   "QB": 1.085,
-   "RB": 1.02,
-   "WR": 1.076,
-   "TE": 1.247,
-   "K": 1.023,
-   "DST": 1.12
+   "QB": 1.048,
+   "RB": 0.889,
+   "WR": 1.054,
+   "TE": 1.175,
+   "K": 1.046,
+   "DST": 1.074
   }
  },
- "scorecard": "week 12: 0 pre-kickoff projections saved",
+ "scorecard": "week 13: 589 pre-kickoff projections saved",
  "consensus": {
-  "used": 417,
+  "used": 367,
   "fallback": 48,
-  "single_source_blend": 31,
-  "out_by_injury": 109,
-  "no_source_zero": 101,
-  "added_from_sites": 2,
+  "single_source_blend": 37,
+  "out_by_injury": 78,
+  "no_source_zero": 92,
+  "added_from_sites": 4,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 5.2"
+   "Chigoziem Okonkwo WAS TE 5.8",
+   "Justin Tucker KC K 7.9"
   ],
   "sources_per_player": {
-   "0": 205,
-   "1": 50,
-   "2": 260,
-   "3": 118,
-   "4": 42
+   "0": 151,
+   "1": 62,
+   "2": 218,
+   "3": 114,
+   "4": 40
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 677,
+ "players": 671,
  "spread_k": 1.05,
  "spread_rho": 0.06,
- "no_games_yet": 17
+ "no_games_yet": 1
 }
