@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T07:55:20+00:00",
+ "at": "2026-12-01T03:21:47+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 12,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "69",
     "RB": "131",
-    "WR": "216",
+    "WR": "215",
     "TE": "130"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 471,
-   "secs": 3.2,
+   "records": 462,
+   "secs": 3.4,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 32,
-    "injury_flags": 284
+    "injury_flags": 285
    }
   },
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.4,
+   "secs": 0.6,
    "info": {
     "players": 1064,
     "kept": 427,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 163,
-   "secs": 26.9,
+   "records": 162,
+   "secs": 30.8,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 28
+    "no_projection": 29
    }
   },
   "fp": {
@@ -87,61 +87,61 @@
   }
  },
  "checks": {
-  "players": 661,
+  "players": 677,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Michael Penix Jr. ATL",
+  "Adonai Mitchell NYJ",
+  "Mac Jones SF",
   "Breece Hall NYJ",
-  "Kyren Williams LA",
-  "Anthony Richardson IND",
-  "DJ Uiagalelei LAC",
-  "Zach Charbonnet SEA",
-  "Jordan Love GB",
-  "J.J. McCarthy NYG",
-  "Brian Thomas Jr. JAX",
-  "Garrett Wilson NYJ",
-  "Brenton Strange JAX",
-  "Rhamondre Stevenson NE",
-  "Ashton Jeanty LV",
-  "Tetairoa McMillan CAR",
-  "Jordan Mason MIN",
-  "Jacory Croskey-Merritt WAS",
-  "Kirk Cousins MIN",
-  "Stefon Diggs WAS",
-  "Omarion Hampton LAC",
-  "Woody Marks HOU",
-  "Bryce Young CAR",
-  "Jonathan Taylor IND",
-  "Saquon Barkley PHI",
+  "Kimani Vidal LAC",
   "Caleb Douglas MIA",
-  "Josh Cameron JAX"
+  "Baker Mayfield TB",
+  "Tommy DeVito NE",
+  "Rhamondre Stevenson NE",
+  "Tyler Allgeier ARI",
+  "Bo Nix DEN",
+  "Jameson Williams DET",
+  "Woody Marks HOU",
+  "Rashee Rice KC",
+  "Drake London ATL",
+  "Kyle McCord MIA",
+  "Blake Corum LA",
+  "Mason Rudolph PIT",
+  "Tetairoa McMillan CAR",
+  "Brian Thomas Jr. JAX",
+  "Braelon Allen NYJ",
+  "Rome Odunze CHI",
+  "Travis Etienne NO",
+  "Derrick Henry BAL",
+  "Carnell Tate TEN",
+  "Josh Johnson ARI"
  ],
- "fp_unmatched_5plus_count": 83,
+ "fp_unmatched_5plus_count": 82,
  "future": {
   "13": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 657,
-   "projected": 421
+   "players": 673,
+   "projected": 418
   },
   "14": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 659,
-   "projected": 454
+   "players": 675,
+   "projected": 453
   },
   "15": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 661,
+   "players": 677,
    "projected": 485
   },
   "16": {
@@ -149,7 +149,7 @@
     "sleeper",
     "espn"
    ],
-   "players": 661,
+   "players": 677,
    "projected": 488
   },
   "17": {
@@ -157,32 +157,32 @@
     "sleeper",
     "espn"
    ],
-   "players": 661,
-   "projected": 489
+   "players": 677,
+   "projected": 490
   },
   "nm_scale": {
-   "QB": 1.076,
-   "RB": 0.999,
-   "WR": 1.069,
-   "TE": 1.227,
+   "QB": 1.085,
+   "RB": 1.02,
+   "WR": 1.076,
+   "TE": 1.247,
    "K": 1.023,
-   "DST": 1.119
+   "DST": 1.12
   }
  },
- "scorecard": "week 12: 40 pre-kickoff projections saved",
+ "scorecard": "week 12: 0 pre-kickoff projections saved",
  "consensus": {
-  "used": 416,
+  "used": 417,
   "fallback": 48,
-  "single_source_blend": 32,
-  "out_by_injury": 108,
-  "no_source_zero": 86,
-  "added_from_sites": 3,
+  "single_source_blend": 31,
+  "out_by_injury": 109,
+  "no_source_zero": 101,
+  "added_from_sites": 2,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 5.2"
   ],
   "sources_per_player": {
-   "0": 187,
-   "1": 51,
+   "0": 205,
+   "1": 50,
    "2": 260,
    "3": 118,
    "4": 42
@@ -191,8 +191,8 @@
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 661,
+ "players": 677,
  "spread_k": 1.05,
  "spread_rho": 0.06,
- "no_games_yet": 0
+ "no_games_yet": 17
 }
