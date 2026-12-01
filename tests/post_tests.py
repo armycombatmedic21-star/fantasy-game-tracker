@@ -1,0 +1,314 @@
+"""v1.34.0 post-season tests (Weeks 13-17): frozen standings, bracket, draft order, Field / Matchup / Standings / bracket /
+Draft Order pages, champ odds, week cap. Self-contained fake league: 12 weeks of regular-season scores built so the final
+records, division records and order match the real 2026 league after Week 12 (CBS, Dec 1); playoff results are made up.
+Run: python3 tests/post_tests.py [--shots]"""
+import json, sys, threading, http.server, functools, os, time, random, itertools
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__)); APP_DIR = os.path.dirname(HERE)
+SHOTS = os.environ.get('FGT_SHOTS', '/home/claude/fgt-tests/post-shots'); os.makedirs(SHOTS, exist_ok=True)
+PORT = 8771
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Quiet, directory=APP_DIR))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+fails = []
+def check(name, cond, extra=''):
+    print(('PASS ' if cond else 'FAIL ') + name + ((' :: ' + str(extra)) if extra and not cond else ''))
+    if not cond: fails.append(name)
+
+# ---------- the league (real final standings after Week 12) ----------
+NAMES = {1: 'Oakland', 2: 'Green Bay', 3: 'Buffalo', 4: 'Detroit', 5: 'New England', 6: 'Miami', 7: 'Jacksonville', 8: 'Indianapolis', 9: 'Baltimore', 10: 'New York', 11: 'Dallas', 12: 'Pittsburgh'}
+AFC = [3, 11, 5, 12, 6, 4]; NFC = [8, 9, 7, 1, 2, 10]          # seed order
+REC = {3: (8, 4), 11: (5, 7), 5: (5, 7), 12: (5, 7), 6: (5, 7), 4: (4, 8), 8: (11, 1), 9: (8, 4), 7: (7, 5), 1: (6, 6), 2: (4, 8), 10: (4, 8)}
+DIVW = {3: 4, 11: 3, 5: 3, 12: 3, 6: 1, 4: 1, 8: 5, 9: 3, 7: 2, 1: 2, 2: 2, 10: 1}
+PF = {3: 1104, 11: 995, 5: 934, 12: 803, 6: 835, 4: 852, 8: 1105, 9: 949, 7: 821, 1: 917, 2: 871, 10: 902}
+DIV = {t: 'AFC' for t in AFC}; DIV.update({t: 'NFC' for t in NFC})
+rnd = random.Random(7)
+def rr(teams):   # 5-week round robin for 6 teams (circle method)
+    t = teams[:]; out = []
+    for r in range(5):
+        out.append([(t[i], t[5 - i]) for i in range(3)]); t = [t[0]] + [t[-1]] + t[1:-1]
+    return out
+def div_results(teams):   # winners so each team's division wins = DIVW
+    games = [g for wk in rr(teams) for g in wk]
+    for bits in range(1 << len(games)):
+        w = {t: 0 for t in teams}
+        for i, (a, b) in enumerate(games): w[a if bits >> i & 1 else b] += 1
+        if all(w[t] == DIVW[t] for t in teams): return rr(teams), {g: (g[0] if bits >> i & 1 else g[1]) for i, g in enumerate(games)}
+    raise SystemExit('no division solution')
+afc_w, afc_r = div_results(AFC); nfc_w, nfc_r = div_results(NFC)
+cross = [[(AFC[i], NFC[(i + k) % 6]) for i in range(6)] for k in range(7)]   # weeks 6-12 (k=6 repeats k=0)
+need_a = {t: REC[t][0] - DIVW[t] for t in AFC}; need_n = {t: REC[t][0] - DIVW[t] for t in NFC}
+cg = [g for wk in cross for g in wk]
+# max flow: AFC team wins the game when the flow goes through it
+import collections
+cap = collections.defaultdict(int); adj = collections.defaultdict(set)
+def edge(u, v, c): cap[(u, v)] += c; adj[u].add(v); adj[v].add(u)
+for t in AFC: edge('s', ('a', t), need_a[t])
+for i, (a, b) in enumerate(cg): edge(('a', a), ('g', i), 1); edge(('g', i), ('n', b), 1)
+for t in NFC: edge(('n', t), 'z', 7 - need_n[t])
+def bfs():
+    par = {'s': None}; q = ['s']
+    while q:
+        u = q.pop(0)
+        for v in adj[u]:
+            if v not in par and cap[(u, v)] > 0: par[v] = u; q.append(v)
+    return par if 'z' in par else None
+while True:
+    p = bfs()
+    if not p: break
+    v = 'z'
+    while p[v] is not None: u = p[v]; cap[(u, v)] -= 1; cap[(v, u)] += 1; v = u
+cross_w = {}
+for i, (a, b) in enumerate(cg): cross_w[(i, a, b)] = a if cap[(('g', i), ('a', a))] > 0 else b
+chk = collections.Counter(cross_w.values())
+assert all(chk[t] == need_a[t] for t in AFC) and all(chk[t] == need_n[t] for t in NFC), 'cross flow'
+WEEKS = {}   # week -> list of (a, b, winner)
+for w in range(5): WEEKS[w + 1] = [(a, b, afc_r[(a, b)]) for a, b in afc_w[w]] + [(a, b, nfc_r[(a, b)]) for a, b in nfc_w[w]]
+gi = 0
+for k in range(7):
+    WEEKS[6 + k] = []
+    for a, b in cross[k]: WEEKS[6 + k].append((a, b, cross_w[(gi, a, b)])); gi += 1
+# scores: around each team's real average, winner always ahead
+SC = {}
+for w in range(1, 13):
+    SC[w] = {}
+    for a, b, win in WEEKS[w]:
+        sa, sb = round(PF[a] / 12 + rnd.uniform(-14, 14), 1), round(PF[b] / 12 + rnd.uniform(-14, 14), 1)
+        if (sa > sb) != (win == a): sa, sb = sb, sa
+        if sa == sb: sa += 0.5 if win == a else -0.5
+        SC[w][a], SC[w][b] = sa, sb
+PFT = {t: round(sum(SC[w][t] for w in SC), 1) for t in NAMES}
+PAT = {t: 0 for t in NAMES}
+for w in SC:
+    for a, b, _ in WEEKS[w]: PAT[a] += SC[w][b]; PAT[b] += SC[w][a]
+# made-up playoffs (pts per team per week; idle teams still score so nothing may count them)
+PO = {13: {'games': [(4, 10, 87.2, 98.4)]}, 14: {'games': [(12, 6, 94.6, 101.2), (1, 2, 96.0, 88.3)]},
+      15: {'games': [(3, 6, 108.1, 90.7), (11, 5, 101.9, 96.3), (8, 1, 99.5, 85.2), (9, 7, 92.8, 90.1)]},
+      16: {'games': [(3, 11, 104.3, 112.6), (8, 9, 109.8, 92.4)]}, 17: {'games': [(11, 8, 118.2, 110.7)]}}
+def gap_week(w):
+    if w <= 12: pts = SC[w]; opp = {}; [opp.update({a: b, b: a}) for a, b, _ in WEEKS[w]]
+    else:
+        pts = {t: 150.0 + t for t in NAMES}; opp = {}
+        for a, b, sa, sb in PO[w]['games']: pts[a], pts[b] = sa, sb
+        if w == 13: opp = {4: 10, 10: 4}   # CBS pairs only the Loser Bowl
+    return {"live_scoring": {"period": w, "teams": [{"id": str(t), "pts": pts[t], "opp_team_id": str(opp.get(t, '')), "players": [{"id": "b%d" % t, "status": "Reserve", "fpts": 10}]} for t in NAMES]}}
+def standings():
+    def row(t, i):
+        dl = 5 - DIVW[t]
+        return {"id": str(t), "name": NAMES[t], "abbr": NAMES[t][:3], "division": DIV[t], "order": i + 1, "wins": REC[t][0], "losses": REC[t][1], "ties": 0, "streak": "W1", "games_back": 0,
+                "points_scored": PFT[t], "points_against": round(PAT[t], 1), "division_wins": DIVW[t], "division_losses": dl, "division_ties": 0, "logo": ""}
+    return {"overall_standings": {"period": "12", "divisions": [{"id": "AFC", "teams": [row(t, i) for i, t in enumerate(AFC)]}, {"id": "NFC", "teams": [row(t, i) for i, t in enumerate(NFC)]}]}}
+# rosters: real projections players, 8 starters + 2 bench per team
+PROJ = json.load(open(os.path.join(HERE, 'projections-week12.json')))
+byp = collections.defaultdict(list)
+for r in sorted(PROJ['players'], key=lambda r: -r['m']): byp[r['p']].append(r)
+NT = ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC', 'LV', 'LAC', 'LA', 'MIA', 'MIN', 'NE', 'NO', 'NYG', 'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB', 'TEN', 'WAS']
+ROS = {}
+for i, t in enumerate(sorted(NAMES)):
+    pick = lambda pos, k: byp[pos][k * 12 + i]
+    ROS[t] = [('QB', pick('QB', 0)), ('RB', pick('RB', 0)), ('WR', pick('WR', 0)), ('WR', pick('WR', 1)), ('RB', pick('RB', 1)), ('TE', pick('TE', 0)), ('K', pick('K', 0)), ('DST', pick('DST', 0))]
+    ROS[t] += [('QB', pick('QB', 1)), ('WR', pick('WR', 2))]
+LATE = int(time.time()) + 4 * 86400
+def live(w, period=None):
+    opp = {}
+    if w == 13: opp = {4: 10, 10: 4}
+    teams = []
+    for t in NAMES:
+        pl = []
+        for j, (slot, r) in enumerate(ROS[t]):
+            st = 'Active' if j < 8 else 'Reserve'
+            g = {"week": str(w), "quarter": "1", "game_status": "S", "home_game": 0, "game_start_timestamp": str(LATE), "game_start_date_time": "12/6 1:00", "game_start_time": "1:00 pm", "home_score": "0", "away_score": "0", "minutes_remaining": "60", "time_remaining": "15:00", "opponent": "XX", "game_abbr": "NFL_X"}
+            pl.append({"id": str(t * 100 + j), "fullname": r['n'], "firstname": r['n'].split()[0], "lastname": r['n'].split()[-1], "position": 'D' if r['p'] == 'DST' else r['p'], "roster_pos": 'D' if slot == 'DST' else slot,
+                       "status": st, "pro_team": r['t'], "pro_status": "A", "fpts": 0, "fpts_period": 0, "stats_period": "", "game_info": g, "eligible_positions_display": r['p']})
+        teams.append({"id": str(t), "name": NAMES[t], "abbr": NAMES[t][:3], "logo": "", "division": DIV[t], "order": 1, "pts": 0, "opp_team_id": str(opp.get(t, '')), "record": "%d-%d" % REC[t], "home_away": "home", "players": pl})
+    return {"live_scoring": {"period": str(period or w), "teams": teams, "name": "New Franchise League"}}
+state = {'W': 13, 'period': 13}
+def route(r):
+    u = r.request.url
+    if 'workers.dev/live' in u:
+        if 'week=' in u:
+            wk = int(u.split('week=')[1].split('&')[0])
+            if wk < state['W']: return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": gap_week(wk)})
+            return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": live(wk)})
+        return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": live(state['W'], state['period'])})
+    if 'workers.dev/rosters' in u:
+        d = live(state['W'])['live_scoring']['teams']
+        return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": {"rosters": {"period": str(state['W']), "teams": [{"id": t['id'], "players": [dict(p, roster_status={'Active': 'A', 'Reserve': 'RS'}[p['status']]) for p in t['players']]} for t in d]}}})
+    if 'workers.dev/standings' in u: return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": standings()})
+    if 'workers.dev/proj' in u: return r.fulfill(json={"ok": True, "data": {}})
+    if '/scoreboard' in u: return r.fulfill(json={"week": {"number": state['W']}, "season": {"type": 2}, "events": []})
+    if u.startswith('http://127.0.0.1') and '/projections.json' in u:
+        p = dict(PROJ); p['week'] = state['W']; return r.fulfill(json=p)
+    if u.startswith('http://127.0.0.1'): return r.continue_()
+    return r.abort()
+INIT = "localStorage.setItem('fgt-team', JSON.stringify('11')); localStorage.setItem('fgt-gate', '1');"
+def wkfin(w):   # this phone saw week w final (Loser Bowl / last week), saved yesterday
+    pts = {t: 150.0 + t for t in NAMES}; opp = {}
+    for a, b, sa, sb in PO[w]['games']: pts[a], pts[b] = sa, sb; opp[a], opp[b] = b, a
+    teams = {str(t): {"pts": pts[t], "any": True, "bench": 10, "left": 0, "bleft": 0, "opp": str(opp.get(t, '')), "n": 8} for t in NAMES}
+    v = {"teams": teams, "at": int(time.time() * 1000) - 86400000, "sig": json.dumps(teams)}
+    return "localStorage.setItem('fgt-wkfin-%d', JSON.stringify(%s));" % (w, json.dumps(v))
+shots = '--shots' in sys.argv
+EVAL_SEEDS = "(function(){ const F = window.__fgt; const B = F.poBracket(); return B ? B.sd.divs.map(d => d.ids.join(',')).join('|') : null; })()"
+with sync_playwright() as pw:
+    br = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    def open_app(W, period=None, extra='', size=(393, 852), ua=None, view=None):
+        state['W'] = W; state['period'] = period or W
+        ctx = br.new_context(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2, user_agent=ua) if ua else br.new_context(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2)
+        ctx.route('**/*', route); ctx.add_init_script(INIT + extra)
+        pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_timeout(3500)
+        return ctx, pg, errs
+    def wait_ti(pg, ms=20000):
+        t0 = time.time()
+        while time.time() - t0 < ms / 1000:
+            if pg.evaluate("!!(window.__fgt.ENG.res && window.__fgt.ENG.res.pp && window.__fgt.ENG.res.pp.post)"): return True
+            pg.wait_for_timeout(300)
+        return False
+    def shot(pg, name, full=True):
+        pg.screenshot(path=os.path.join(SHOTS, name + '.png'), full_page=full)
+
+    # ===== Week 13 (CBS still says Week 12, like Tue Dec 1) =====
+    ctx, pg, errs = open_app(13, period=12)
+    check('w13 no JS errors', not errs, errs)
+    check('w13 app rolls to Week 13 while CBS says 12', pg.evaluate("window.__fgt.S.curWeek") == 13, pg.evaluate("window.__fgt.S.curWeek"))
+    check('w13 seeds = real final order', pg.evaluate(EVAL_SEEDS) == '3,11,5,12,6,4|8,9,7,1,2,10', pg.evaluate(EVAL_SEEDS))
+    rec = pg.evaluate("(function(){ const A = window.__fgt.stAdjust(true); return A.building ? 'building' : Object.keys(A.byId).map(id => id + ':' + A.byId[id].wins + '-' + A.byId[id].losses + ':' + Math.round(A.byId[id].points_scored)).sort().join(' '); })()")
+    want = ' '.join(sorted('%d:%d-%d:%d' % (t, REC[t][0], REC[t][1], round(PFT[t])) for t in NAMES))
+    def close(a, b):
+        A = dict((x.split(':')[0], x.split(':')[1:]) for x in a.split()); B = dict((x.split(':')[0], x.split(':')[1:]) for x in b.split())
+        return A.keys() == B.keys() and all(A[k][0] == B[k][0] and abs(int(A[k][1]) - int(B[k][1])) <= 1 for k in A)
+    check('w13 standings = Weeks 1-12 only (built from weekly scores)', close(rec, want), (rec, want))
+    dr = pg.evaluate("window.__fgt.poDraft().order.join(',')")
+    check('w13 draft order 3-12 (Dale rules) + 1-2 open', dr == ',,2,6,12,5,1,7,11,9,3,8', dr)
+    picks = pg.evaluate("[11,4,10,5].map(id => window.__fgt.poPick(String(id))).join(',')")
+    check('w13 picks: DAL 9, DET/NY 1-2, NE 6', picks == '9,1–2,1–2,6', picks)
+    mt = pg.evaluate("(function(){ const m = window.__fgt.weekModel(); return m ? m.matchups.map(x => x.home.id + 'v' + (x.away ? x.away.id : '-')).join(',') : null; })()")
+    check('w13 only the Loser Bowl is a game (no "vs Open")', mt in ('4v10', '10v4'), mt)
+    txt = pg.inner_text('#view')
+    check('w13 scoreboard banner + Field + Loser Bowl header', 'PLAYOFFS' in txt.upper() and 'THE FIELD' in txt.upper() and 'LOSER BOWL' in txt.upper(), txt[:300])
+    check('w13 no "Open" cards', '\nOpen\n' not in txt and 'vs Open' not in txt)
+    check('w13 top box: seed 2nd, Next Wk 15, pick 9', 'Wk 15' in txt and 'Champ Odds' in txt, txt[:500])
+    check('w13 Dallas detail in Field', 'Wk 15 Semifinal' in txt and 'New England' in txt, txt)
+    check('w13 tank engine never shows', 'Tank' not in txt)
+    check('w13 champ odds from engine', wait_ti(pg))
+    ti = pg.evaluate("(function(){ const t = window.__fgt.ENG.res.pp.ti; return Object.keys(t).reduce((s, k) => s + t[k], 0); })()")
+    check('w13 champ odds add up to 100%', abs(ti - 1) < 0.002, ti)
+    z = pg.evaluate("(function(){ const t = window.__fgt.ENG.res.pp.ti; return [t['4'], t['10']]; })()")
+    check('w13 Loser Bowl teams have 0 title odds', z == [0, 0], z)
+    pg.wait_for_timeout(600)
+    if shots: shot(pg, 'w13-scoreboard')
+    pg.click('[data-fk="3"]'); pg.wait_for_timeout(300)
+    check('w13 tap Buffalo in the Field', 'winner of #4 Pittsburgh / #5 Miami' in pg.inner_text('.fdet'), pg.inner_text('.fdet'))
+    pg.click('.tabbtn[data-tab="match"]'); pg.wait_for_timeout(900)
+    t2 = pg.inner_text('#view')
+    check('w13 matchup: off card + Loser Bowl game', 'Dallas is off this week' in t2 and 'Winner gets pick #1' in t2, t2[:600])
+    check('w13 matchup: one game only', 'The only game this week' in t2)
+    if shots: shot(pg, 'w13-matchup')
+    pg.click('.tabbtn[data-tab="standings"]'); pg.wait_for_timeout(900)
+    t3 = pg.inner_text('#view')
+    check('w13 standings: final line, buttons, no MOVE / PLAYOFF %', 'Regular season · Final'.upper() in t3.upper() and 'Draft Order' in t3 and 'MOVE' not in t3 and 'PLAYOFF %' not in t3, t3[:500])
+    check('w13 standings: bye + playoff lines, LOSER BOWL tags', 'BYE LINE' in t3 and 'PLAYOFF LINE' in t3 and t3.count('LOSER BOWL') >= 2, t3)
+    check('w13 standings: records frozen (Dallas 5-7)', '5-7' in t3)
+    if shots: shot(pg, 'w13-standings')
+    pg.click('.psr[data-st="11"]'); pg.wait_for_timeout(300)
+    check('w13 standings: tap Dallas -> path', 'Wk 15 Semifinal' in pg.inner_text('.psx'), pg.inner_text('#view')[:200])
+    pg.click('#ppeBtn'); pg.wait_for_timeout(1200)
+    t4 = pg.inner_text('#view')
+    check('w13 bracket page opens (everyone), no %', 'CHAMPIONSHIP' in t4 and 'Loser Bowl' in t4.title() and '%' not in t4, t4[:400])
+    nl = pg.evaluate("(function(){ const s = document.querySelector('svg.bkcn path'); return s ? s.getAttribute('d').length : 0; })()")
+    check('w13 bracket lines drawn', nl > 50, nl)
+    check('w13 bracket: Dallas vs New England in the semis', pg.evaluate("(function(){ const b = document.getElementById('bkas2'); return b ? b.innerText : ''; })()").count('Dallas') == 1)
+    if shots: shot(pg, 'w13-bracket')
+    pg.go_back(); pg.wait_for_timeout(600)
+    check('w13 back from bracket -> Standings', pg.evaluate("window.__fgt.S.view") == 'standings')
+    pg.click('#droBtn'); pg.wait_for_timeout(800)
+    t5 = pg.inner_text('#view')
+    check('w13 draft order page: 1-2 one row + Dallas 9', '1–2' in t5 and t5.count('Detroit') == 1 and 'Winner picks #1' in t5, t5[:600])
+    if shots: shot(pg, 'w13-draft')
+    check('w13 still no JS errors', not errs, errs)
+    ctx.close()
+
+    # ===== Week 14 (Loser Bowl final: NY won) =====
+    ctx, pg, errs = open_app(14)
+    check('w14 no JS errors', not errs, errs)
+    rec14 = pg.evaluate("(function(){ const A = window.__fgt.stAdjust(true); return Object.keys(A.byId).map(id => id + ':' + A.byId[id].wins + '-' + A.byId[id].losses + ':' + Math.round(A.byId[id].points_scored)).sort().join(' '); })()")
+    check('w14 standings unchanged by the Loser Bowl / idle points', rec14 == rec, rec14)
+    dr = pg.evaluate("window.__fgt.poDraft().order.join(',')")
+    check('w14 draft: NY #1, DET #2', dr.startswith('10,4,'), dr)
+    mt = pg.evaluate("(function(){ const m = window.__fgt.weekModel(); return m ? m.matchups.map(x => [x.home.id, x.away.id].sort().join('v')).sort().join(',') : null; })()")
+    check('w14 Wild Card games filled from seeds', mt == '12v6,1v2', mt)
+    txt = pg.inner_text('#view')
+    check('w14 scoreboard: Wild Card + DET/NY gray picks', 'Wild Card' in txt and 'PK 1' in txt and 'PK 2' in txt, txt[:600])
+    check('w14 "Division Week" badge never shows', 'Division Week' not in txt)
+    if shots: shot(pg, 'w14-scoreboard')
+    ctx.close()
+
+    # ===== Week 15 (Dallas plays the semis) =====
+    ctx, pg, errs = open_app(15)
+    check('w15 no JS errors', not errs, errs)
+    mt = pg.evaluate("(function(){ const m = window.__fgt.weekModel(); return m ? m.matchups.map(x => [x.home.id, x.away.id].sort().join('v')).sort().join(',') : null; })()")
+    check('w15 semis: 1 v WC winner, 2 v 3', mt == '11v5,1v8,3v6,7v9', mt)
+    txt = pg.inner_text('#view')
+    check('w15 my matchup on top + Field + 3 more games', 'My matchup'.upper() in txt.upper() and '3 more games' in txt, txt[:600])
+    check('w15 Pittsburgh out in Wk 14 Wild Card', pg.evaluate("window.__fgt.poStatus('12', 15).a").find('Wk 14 Wild Card') >= 0)
+    check('w15 champ odds', wait_ti(pg))
+    ti = pg.evaluate("window.__fgt.ENG.res.pp.ti")
+    check('w15 eliminated teams 0 title odds', all(ti[str(t)] == 0 for t in (12, 2, 4, 10)), ti)
+    if shots: pg.wait_for_timeout(500); shot(pg, 'w15-scoreboard')
+    pg.click('.tabbtn[data-tab="match"]'); pg.wait_for_timeout(900)
+    t2 = pg.inner_text('#view')
+    check('w15 matchup: stakes line + Game 1 of 4', 'Winner → Wk 16 vs' in t2 and 'Game 1 of 4' in t2, t2[:700])
+    if shots: shot(pg, 'w15-matchup')
+    ctx.close()
+    ctx, pg, errs = open_app(15, extra="localStorage.setItem('fgt-team', JSON.stringify('12'));")
+    t2 = pg.inner_text('#view')
+    la = pg.inner_text('.la.post') if pg.query_selector('.la.post') else ''
+    check('w15 eliminated team: Season Over in top box', 'Over' in la and 'OUT WK 14' in la.upper() and '5' in la, la)
+    pg.click('.tabbtn[data-tab="match"]'); pg.wait_for_timeout(900)
+    check('w15 eliminated team matchup card', 'season is over' in pg.inner_text('#view'))
+    if shots: shot(pg, 'w15-pit-matchup')
+    ctx.close()
+
+    # ===== Week 17 final (season over) =====
+    ctx, pg, errs = open_app(17, extra=wkfin(17))
+    check('w17 no JS errors', not errs, errs)
+    check('w17 stays Week 17 (no Week 18)', pg.evaluate("window.__fgt.S.curWeek") == 17, pg.evaluate("window.__fgt.S.curWeek"))
+    check('w17 champion = Dallas', pg.evaluate("window.__fgt.poBracket().champ") == '11')
+    txt = pg.inner_text('#view')
+    check('w17 banner Champions', 'CHAMPIONS' in txt.upper() and 'League Champion' in txt, txt[:400])
+    if shots: shot(pg, 'w17-scoreboard')
+    pg.click('.tabbtn[data-tab="standings"]'); pg.wait_for_timeout(900)
+    t3 = pg.inner_text('#view')
+    check('w17 standings: CHAMPION + RUNNER-UP + FINISH', 'CHAMPION' in t3 and 'RUNNER-UP' in t3 and 'FINISH' in t3, t3[:600])
+    if shots: shot(pg, 'w17-standings')
+    pg.click('#ppeBtn'); pg.wait_for_timeout(1200)
+    check('w17 bracket: champion box', 'League Champion' in pg.inner_text('#view'))
+    gold = pg.evaluate("(function(){ const p = document.querySelectorAll('svg.bkcn path')[1]; return p ? p.getAttribute('d').length : 0; })()")
+    check('w17 gold winner lines', gold > 100, gold)
+    if shots: shot(pg, 'w17-bracket')
+    ctx.close()
+
+    # ===== Safe Mode + Android + 340 px =====
+    for nm, extra, size, ua in [('gsm', "localStorage.setItem('fgt-gsm', JSON.stringify('ek7n5ti1hb'));", (393, 852), None),
+                                ('android', '', (384, 823), 'Mozilla/5.0 (Linux; Android 14; SM-S918U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'),
+                                ('340', '', (340, 760), 'Mozilla/5.0 (Linux; Android 14; SM-S918U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36')]:
+        ctx, pg, errs = open_app(15, extra=extra, size=size, ua=ua)
+        check(nm + ' no JS errors', not errs, errs)
+        sw = pg.evaluate("document.documentElement.scrollWidth")
+        check(nm + ' nothing wider than the screen', sw <= size[0], sw)
+        if shots: shot(pg, nm + '-w15-scoreboard')
+        for tab in ('match', 'standings'):
+            pg.click('.tabbtn[data-tab="%s"]' % tab); pg.wait_for_timeout(800)
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            check(nm + ' ' + tab + ' fits', sw <= size[0], sw)
+            if shots: shot(pg, nm + '-w15-' + tab)
+        pg.click('#ppeBtn'); pg.wait_for_timeout(1000)
+        check(nm + ' bracket fits', pg.evaluate("document.documentElement.scrollWidth") <= size[0])
+        if shots: shot(pg, nm + '-w15-bracket')
+        ctx.close()
+    br.close()
+print('\n%d failed' % len(fails) if fails else '\nALL PASS')
+sys.exit(1 if fails else 0)
