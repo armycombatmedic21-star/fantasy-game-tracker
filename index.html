@@ -1913,6 +1913,9 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .prow.pkrow{cursor:default}
 .prow.pkrow .ppt b{font-size:17px}
 .pside.pkfill .pnm{color:var(--faint)}
+.pklist + .pklist{margin-top:12px}
+.pktag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.6px;color:#ff8a96;border:1px solid rgba(255,59,78,.4);background:rgba(255,59,78,.08);border-radius:6px;padding:2px 6px;text-transform:uppercase}
+.pside.pkout .pnm{opacity:.6}
 .pknote{margin:12px 2px 0;font-size:12px;font-weight:600;color:var(--faint);line-height:1.45;text-align:center}
 @media (prefers-reduced-motion:reduce){.ypeye,.ypeye.opening .lid,.ypeye.opening .eo,.ypeye.opening::after,.ypeye.closing .eo,.ypeye.closing .lid{animation:none}.ypeye.opening .lid{opacity:0}.ypeye.opening .eo{opacity:1;transform:none}}
 </style>
@@ -1986,10 +1989,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.35.0';
+const APP_VERSION = '1.35.1';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.35.1', 'Playoff odds: a healthy player parked in the IR slot now counts for future weeks (he can be moved back), for every team.'],
   ['1.35.0', 'Bye weeks: when your team is off in the playoffs, the Matchup tab opens on your team anyway, your lineup with live points and projections, and no opponent. Swipe for this week\u2019s games, then every other team that\u2019s off, each on its own page.'],
   ['1.34.0', 'Playoffs! The app now has a post-season look. Scoreboard: a gold Playoffs banner, a new top box (seed, next game, title odds, locked draft pick), and The Field, every team in seed order with what it\u2019s doing this week (tap a team for its next game). Only real games get a card, no more \u201cvs Open\u201d. Matchup: round name on the game card, seeds, what the winner gets, and a short card when your team is off. Standings: the final regular-season standings (they stop at Week 12), title odds, the real draft pick, and status tags (bye, Wild Card, out\u2026). New Playoffs page (the live bracket, open to everyone) and Draft Order page. Fixes: the Loser Bowl and playoff points no longer count toward the standings, no more endless loading bars on Tuesday mornings before the new week\u2019s projections, and the season ends with Week 17.'],
   ['1.33.0', 'Online strip: Dallas now shows each owner on their own phone, \u201cDallas (Wes)\u201d and \u201cDallas (Rick)\u201d, so you can see who has the app open.'],
@@ -4010,7 +4014,8 @@ function pathRows(t, pp){
     let n = 0, wn = 0; const opps = Object.keys(o).map(function(b){ n += o[b][0]; wn += o[b][0] * o[b][1]; return { id: b, n: o[b][0], win: o[b][1] }; });
     if(n < 0.0005) return;
     opps.forEach(function(x){ x.p = x.n / n; }); opps.sort(function(a, b){ return b.p - a.p; });
-    out.push({ w: w, win: wn / n, opps: opps, reach: n });
+    // v1.35.1 (Wes): the row's number = win % vs the most likely opponent (the team the row names; same as Sneak Peek)
+    out.push({ w: w, win: opps[0].win, all: wn / n, opps: opps, reach: n });
   });
   return out;
 }
@@ -4142,7 +4147,16 @@ function peekView(){
     '<div class="wl"><b>' + wa + '%</b><span>Win probability</span><b class="lo">' + (100 - wa) + '%</b></div><div class="wb"><i class="me" style="flex:' + wa + '"></i><i class="op" style="flex:' + (100 - wa) + '"></i></div></div>';
   h += '<div class="plist pklist"><div class="bnr st"><span class="sd l"></span><span class="mid"><h3>Best lineups</h3></span><span class="sd r"></span></div>' +
     SL.map(function(s, i){ return '<div class="prow pkrow">' + side(A[i], s, false) + '<span class="ctr"><span class="chip ' + s + '">' + s + '</span></span>' + side(Bl[i], s, true) + '</div>'; }).join('') + '</div>';
-  h += '<p class="pknote">Not a real game. Each team’s best healthy lineup for Week ' + w + ' (skips IR and NFL byes), using Sleeper + ESPN Week ' + w + ' projections — the same lineups the engine plays for the ' + wa + '%.</p>';
+  // v1.35.1 (Wes): bench only (no IR section) — the rest of each roster, with that week's projection or why he can't play
+  const BN = pp.bn && pp.bn[w] || {}, bA = BN[t] || [], bB = BN[b] || [], nb = Math.max(bA.length, bB.length);
+  const bside = function(x, rt){
+    if(!x) return '<div class="pside' + (rt ? ' r' : '') + '"></div>';
+    const p = peekPlayer(x[0]); if(!p) return '<div class="pside' + (rt ? ' r' : '') + '"></div>';
+    return '<div class="pside' + (rt ? ' r' : '') + (x[2] ? ' pkout' : '') + '"><div class="ptop"><span class="nfl">' + img(nflLogo(p.nfl), p.nfl) + '</span><span class="ppos ' + esc(p.pos) + '">' + esc(p.pos) + '</span><span class="ppt">' + (x[2] ? '<span class="pktag">' + esc(x[2]) + '</span>' : '<b>' + (x[1] != null ? x[1].toFixed(1) : '–') + '</b>') + '</span></div>' + pnmHtml(p, null, rt) + '</div>'; };
+  if(nb){ h += '<div class="plist benchlist pklist"><div class="bnr bn"><span class="sd l"></span><span class="mid"><h3>Bench</h3><small>Wk ' + w + ' projections</small></span><span class="sd r"></span></div>';
+    for(let i = 0; i < nb; i++) h += '<div class="prow bench pkrow">' + bside(bA[i], false) + '<span class="ctr"><span class="chip">BN</span></span>' + bside(bB[i], true) + '</div>';
+    h += '</div>'; }
+  h += '<p class="pknote">Not a real game. Each team’s best healthy lineup for Week ' + w + ' (skips injured players and NFL byes; a healthy player in the IR slot counts), using Sleeper + ESPN Week ' + w + ' projections — the same lineups the engine plays for the ' + wa + '%.</p>';
   return h;
 }
 function peekPaint(){ if(peekSheet) try{ morph(peekSheet, peekView()); }catch(e){} }
@@ -5921,7 +5935,10 @@ function engineWorker(){
   // best lineup by neutral mean for a future week (Drop 1 §4.5)
   function futureTeam(T, wk){
     const bye = BYES[wk] || [], pool = { QB: [], RB: [], WR: [], TE: [], K: [], DST: [] };
-    T.roster.forEach(function(q){ const r = P[q.key]; if(!r || irOut(q, wk) || bye.indexOf(q.nfl) >= 0 || !pool[q.pos]) return; const v = futVal(q, r, wk); v.pid = q.pid; pool[q.pos].push(v); });   // v1.35.0: pid for Sneak Peek
+    const outs = [];   // v1.35.1: who can't play that week (Sneak Peek bench tags)
+    T.roster.forEach(function(q){ const r = P[q.key]; if(!pool[q.pos]) return;
+      if(!r || irOut(q, wk) || bye.indexOf(q.nfl) >= 0){ outs.push({ pid: q.pid, pos: q.pos, m: null, tag: irOut(q, wk) ? 'Out' : bye.indexOf(q.nfl) >= 0 ? 'Bye' : '' }); return; }
+      const v = futVal(q, r, wk); v.pid = q.pid; v.pos = q.pos; pool[q.pos].push(v); });   // v1.35.0: pid for Sneak Peek
     Object.keys(pool).forEach(function(k){ pool[k].sort(function(a, b){ return b.m - a.m; }); });
     const rf = REPLF[wk] || {};
     const take = function(k){ return pool[k].length ? pool[k].shift() : (rf[k] || REPLN[k] || { m: 0, v: 0 }); };
@@ -5931,7 +5948,12 @@ function engineWorker(){
     let bm = 0, bv = 0; Object.keys(pool).forEach(function(k){ pool[k].forEach(function(x){ bm += x.m; bv += x.v; }); });
     // v1.35.0: the lineup itself, in screen order QB RB WR WR FLEX TE K DST ([pid or '' for a waiver fill, mean])
     const lu = [L[0], L[1], L[2], L[3], L[7], L[4], L[5], L[6]].map(function(x){ return [x.pid || '', Math.round(x.m * 10) / 10]; });
-    return { m: m, s: SPREAD_K * Math.sqrt(v), bm: bm, bs: SPREAD_K * Math.sqrt(bv), lu: lu };
+    // v1.35.1: bench = everyone else on the roster (healthy ones with that week's projection, then who can't play)
+    const PO = { QB: 0, RB: 1, WR: 2, TE: 3, K: 4, DST: 5 }, bn = [];
+    Object.keys(pool).forEach(function(k){ pool[k].forEach(function(x){ if(x.pid) bn.push([x.pid, Math.round(x.m * 10) / 10, '', PO[k]]); }); });
+    outs.forEach(function(x){ if(x.pid) bn.push([x.pid, null, x.tag, PO[x.pos]]); });
+    bn.sort(function(a, b){ return (a[2] ? 1 : 0) - (b[2] ? 1 : 0) || a[3] - b[3] || (b[1] || 0) - (a[1] || 0); });
+    return { m: m, s: SPREAD_K * Math.sqrt(v), bm: bm, bs: SPREAD_K * Math.sqrt(bv), lu: lu, bn: bn.map(function(x){ return x.slice(0, 3); }) };
   }
   // v1.5.3 (Wes, Nov 10): playoff odds play every team's best lineup this week, not the one set on CBS right now
   // (an owner who hasn't set his lineup yet still will). Players whose game has started stay where CBS has them
@@ -6139,8 +6161,9 @@ function engineWorker(){
     const path = {}, lu = {};
     Object.keys(PT).forEach(function(w){ path[w] = {}; Object.keys(PT[w]).forEach(function(t){ const u = PT[w][t], o = path[w][t] = {};
       Object.keys(u).forEach(function(b){ o[b] = [Math.round(u[b][0] / N * 10000) / 10000, Math.round(u[b][1] / u[b][0] * 10000) / 10000]; }); }); });
-    PO_WEEKS.forEach(function(w){ if(w >= msg.week && w > 13){ lu[w] = {}; ids.forEach(function(id){ lu[w][id] = pw[w][id].lu; }); } });
-    return { post: true, ti: f(ti), sb: f(sbc), fin: f(fin), semi: f(semi), lbw: f(lbw), nxw: f(nxw), w: msg.week, path: path, lu: lu };
+    const bn = {};
+    PO_WEEKS.forEach(function(w){ if(w >= msg.week && w > 13){ lu[w] = {}; bn[w] = {}; ids.forEach(function(id){ lu[w][id] = pw[w][id].lu; bn[w][id] = pw[w][id].bn; }); } });
+    return { post: true, ti: f(ti), sb: f(sbc), fin: f(fin), semi: f(semi), lbw: f(lbw), nxw: f(nxw), w: msg.week, path: path, lu: lu, bn: bn };
   }
   function seasonSim(msg, wk, ov, prog){
     const S = msg.season; if(!S) return null;
@@ -6495,7 +6518,7 @@ function engineTick(){
                   bench: t.bench.filter(function(p){ return !p.ir; }).map(function(p){ const i = t.bench.indexOf(p); return engState(p, lv && lv.bench[i]); }),
                   // v1.30.0 (Wes, Nov 23): league-IR-slot players get a projection too (shown only; never in totals, win % or lineups)
                   ir: t.bench.filter(function(p){ return p.ir; }).map(function(p){ const i = t.bench.indexOf(p); return engState(p, lv && lv.bench[i]); }),
-                  roster: t.lineup.concat(t.bench).filter(Boolean).map(function(p){ const r = projFor(p); return { key: r ? r.k : '', pos: p.pos, nfl: nvTeam(p.nfl), ir: !!p.ir, ret: irRet(p), pid: p.id }; }) };
+                  roster: t.lineup.concat(t.bench).filter(Boolean).map(function(p){ const r = projFor(p); return { key: r ? r.k : '', pos: p.pos, nfl: nvTeam(p.nfl), ir: !!p.ir && !!cbsInj(p), ret: irRet(p), pid: p.id }; }) };   // v1.35.1: a healthy player parked in the IR slot can be moved back -> counts for future weeks
   });
   const matchups = m.matchups.map(function(x){ return { key: x.key, a: x.home ? x.home.id : x.away.id, b: x.home && x.away ? x.away.id : null }; });
   soloTeams(m).forEach(function(id){ matchups.push({ key: 'solo-' + id, a: id, b: null }); });   // v1.35.0: idle playoff teams (own projections only)

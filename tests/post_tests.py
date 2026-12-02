@@ -110,6 +110,7 @@ for i, t in enumerate(sorted(NAMES)):
     pick = lambda pos, k: byp[pos][k * 12 + i]
     ROS[t] = [('QB', pick('QB', 0)), ('RB', pick('RB', 0)), ('WR', pick('WR', 0)), ('WR', pick('WR', 1)), ('RB', pick('RB', 1)), ('TE', pick('TE', 0)), ('K', pick('K', 0)), ('DST', pick('DST', 0))]
     ROS[t] += [('QB', pick('QB', 1)), ('WR', pick('WR', 2))]
+ROS[11].append(('DST', byp['DST'][12]))   # v1.35.1: a healthy D/ST parked in Dallas's IR slot (no injury tag)
 LATE = int(time.time()) + 4 * 86400
 def live(w, period=None):
     opp = {}
@@ -118,7 +119,7 @@ def live(w, period=None):
     for t in NAMES:
         pl = []
         for j, (slot, r) in enumerate(ROS[t]):
-            st = 'Active' if j < 8 else 'Reserve'
+            st = 'Active' if j < 8 else ('Injured' if j >= 10 else 'Reserve')
             g = {"week": str(w), "quarter": "1", "game_status": "S", "home_game": 0, "game_start_timestamp": str(LATE), "game_start_date_time": "12/6 1:00", "game_start_time": "1:00 pm", "home_score": "0", "away_score": "0", "minutes_remaining": "60", "time_remaining": "15:00", "opponent": "XX", "game_abbr": "NFL_X"}
             pl.append({"id": str(t * 100 + j), "fullname": r['n'], "firstname": r['n'].split()[0], "lastname": r['n'].split()[-1], "position": 'D' if r['p'] == 'DST' else r['p'], "roster_pos": 'D' if slot == 'DST' else slot,
                        "status": st, "pro_team": r['t'], "pro_status": "A", "fpts": 0, "fpts_period": 0, "stats_period": "", "game_info": g, "eligible_positions_display": r['p']})
@@ -135,7 +136,7 @@ def route(r):
         return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": live(state['W'], state['period'])})
     if 'workers.dev/rosters' in u:
         d = live(state['W'])['live_scoring']['teams']
-        return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": {"rosters": {"period": str(state['W']), "teams": [{"id": t['id'], "players": [dict(p, roster_status={'Active': 'A', 'Reserve': 'RS'}[p['status']]) for p in t['players']]} for t in d]}}})
+        return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": {"rosters": {"period": str(state['W']), "teams": [{"id": t['id'], "players": [dict(p, roster_status={'Active': 'A', 'Reserve': 'RS', 'Injured': 'I'}[p['status']]) for p in t['players']]} for t in d]}}})
     if 'workers.dev/standings' in u: return r.fulfill(json={"ok": True, "source": "cbs", "at": int(time.time() * 1000), "data": standings()})
     if 'workers.dev/proj' in u: return r.fulfill(json={"ok": True, "data": {}})
     if '/scoreboard' in u: return r.fulfill(json={"week": {"number": state['W']}, "season": {"type": 2}, "events": []})
@@ -249,10 +250,16 @@ with sync_playwright() as pw:
     sh = pg.evaluate("(function(){ const pp = window.__fgt.ENG.res.pp, o = pp.path[16]['11']; return Object.keys(o).reduce((s, k) => s + o[k][0], 0); })()")
     check('w13 admin: Wk 16 opponent shares = chance Dallas gets there', abs(sh - pg.evaluate("window.__fgt.ENG.res.pp.fin['11']")) < 0.002, sh)
     check('w13 admin: 3 eye chips', pg.locator('[data-peek]').count() == 3)
+    rw = pg.evaluate("(function(){ const r = document.querySelectorAll('.ypr')[1]; return r ? r.querySelector('.ypw b').textContent : ''; })()")
     if shots: shot(pg, 'w13-admin-path')
     pg.locator('[data-peek]').nth(1).click(); pg.wait_for_timeout(1200)
     pk = pg.inner_text('#peekOv .sheet') if pg.query_selector('#peekOv.show') else ''
-    check('w13 admin: Sneak Peek opens (Wk 16, IF IT’S chips, 8 rows)', 'Sneak Peek' in pk and 'IF IT’S' in pk and pg.locator('#peekOv .pkrow').count() == 8, pk[:300])
+    check('w13 admin: Sneak Peek opens (Wk 16, IF IT’S chips, 8 rows)', 'Sneak Peek' in pk and 'IF IT’S' in pk and pg.locator('#peekOv .pkrow:not(.bench)').count() == 8, pk[:300])
+    check('w13 admin: Sneak Peek shows a Bench, no IR section', 'BENCH' in pk.upper() and 'INJURED RESERVE' not in pk.upper() and pg.locator('#peekOv .pkrow.bench').count() >= 2, pk[-400:])
+    bn = pg.evaluate("window.__fgt.ENG.res.pp.bn[15]['11']")
+    check('w13 admin: healthy IR-slot D/ST counts for future weeks (on the bench, no Out tag)', any(x[0] == '1110' and x[2] == '' and x[1] is not None for x in bn), bn)
+    pkw = pg.evaluate("(document.querySelector('#peekOv .pkm .wl b') || {}).textContent || ''")
+    check('w13 admin: Path row % = Sneak Peek % vs the likely opponent', rw.replace('%', '') == pkw.replace('%', '') and pkw != '', (rw, pkw))
     check('w13 admin: eye open while Sneak Peek is up', pg.evaluate("!!document.querySelector('[data-peek=\"16\"].open')"))
     if shots: shot(pg, 'w13-admin-peek')
     pg.go_back(); pg.wait_for_timeout(900)
