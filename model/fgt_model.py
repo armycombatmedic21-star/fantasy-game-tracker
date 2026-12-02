@@ -658,23 +658,30 @@ def fold(n):
 
 
 def last_counts(players):
-    """v1.36 (Wes, Dec 1): first initials of OUR players per (last name, team, position). The last-name fallback in find()
-    is skipped when another of our players there has a DIFFERENT first initial: Kyle Allen (BUF backup QB, no site line)
-    was matched to Josh Allen by "allen|BUF|QB" and got the starter's projection. Same initial = usually the same man
-    under two name forms (Chig / Chigoziem Okonkwo), so that fallback still works."""
+    """v1.36 (Wes, Dec 1): OUR players' full names per (last name, team, position), for the last-name fallback below."""
     c = {}
     for r in players:
         if not r.get("n") or r.get("p") == "DST":
             continue
         f = fold(r["n"])
-        c.setdefault((f.split(" ")[-1], r.get("t"), r.get("p")), set()).add(f[:1])
+        c.setdefault((f.split(" ")[-1], r.get("t"), r.get("p")), set()).add(f)
     return c
 
 
-def other_man(ours, key):
-    """True when another of our players shares this last name + team + position with a different first initial."""
+def by_last_pick(by_last, ours, key):
+    """Last-name + team + position fallback (nicknames: Bill / Jacory Croskey-Merritt, Chig / Chigoziem Okonkwo).
+    v1.36 (Wes, Dec 1): refused when the one site player found is really ANOTHER of our players with a different first
+    name — Kyle Allen (BUF backup, no site line) took Josh Allen's projection, Brian Robinson took Bijan's."""
     last = key[0].split(" ")[-1] if key[0] else ""
-    return bool(ours.get((last, key[1], key[2]), set()) - {key[0][:1]})
+    same = by_last.get((last, key[1], key[2]), set())
+    if len(same) != 1:
+        return None
+    c = next(iter(same))
+    if c[0] != key[0] and c[0] in ours.get((last, key[1], key[2]), set()):
+        a, b = key[0].split(" ")[0], c[0].split(" ")[0]
+        if not (a.startswith(b) or b.startswith(a)):
+            return None
+    return c
 
 
 def load_sources(path):
@@ -782,11 +789,7 @@ def apply_consensus(out, dst, src_file, opp_of=None, playing=None):
         same = by_name.get((key[0], key[2]), set())           # traded player: a site may still list his old team
         if len(same) == 1:
             return next(iter(same))
-        last = key[0].split(" ")[-1] if key[0] else ""
-        if other_man(ours, key):                              # another of OUR players there (Josh / Kyle Allen): no guessing
-            return None
-        same = by_last.get((last, key[1], key[2]), set())     # nickname (Bill / Jacory, Chig / Chigoziem): last name + team
-        return next(iter(same)) if len(same) == 1 else None
+        return by_last_pick(by_last, ours, key)               # nickname (Bill / Jacory, Chig / Chigoziem): last name + team
 
     ours = last_counts(out)
     for rec in out + dst:
@@ -895,11 +898,7 @@ def future_proj(players, src_file):
         same = by_name.get((key[0], key[2]), set())
         if len(same) == 1:
             return next(iter(same))
-        last = key[0].split(" ")[-1] if key[0] else ""
-        if other_man(ours, key):                              # v1.36: Josh / Kyle Allen — no last-name guess
-            return None
-        same = by_last.get((last, key[1], key[2]), set())
-        return next(iter(same)) if len(same) == 1 else None
+        return by_last_pick(by_last, ours, key)               # v1.36: no Josh / Kyle Allen mix-ups
 
     ours = last_counts(players)
     out = {}
@@ -940,12 +939,9 @@ def future_extras(players, src_files):
             same = by_name.get((key[0], pos), set())
             if len(same) == 1:
                 matched.add(next(iter(same))); continue
-            last = key[0].split(" ")[-1] if key[0] else ""
-            if other_man(ours, key):
-                continue
-            same = by_last.get((last, key[1], pos), set())
-            if len(same) == 1:
-                matched.add(next(iter(same)))
+            c = by_last_pick(by_last, ours, key)
+            if c:
+                matched.add(c)
         for k_, srcs in idx.items():
             if k_ in matched or k_[0] == "DST" or k_[2] not in ("QB", "RB", "WR", "TE", "K"):
                 continue
