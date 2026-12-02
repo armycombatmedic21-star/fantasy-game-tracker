@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T05:00:48+00:00",
+ "at": "2026-12-02T05:03:38+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 430,
-   "secs": 3.3,
+   "secs": 3.7,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 374,
-   "secs": 1.0,
+   "secs": 0.5,
    "info": {
     "players": 1064,
     "kept": 374,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 158,
-   "secs": 21.3,
+   "secs": 27.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Chase Brown CIN",
-  "J.J. McCarthy NYG",
-  "Bryce Young CAR",
-  "Josh Cameron JAX",
-  "Kyren Williams LA",
-  "D'Andre Swift CHI",
-  "Mike Evans SF",
-  "Javonte Williams DAL",
-  "Saquon Barkley PHI",
-  "Malik Nabers NYG",
-  "Deebo Samuel Sr. SF",
-  "Kyle McCord MIA",
-  "Baker Mayfield TB",
-  "Aaron Jones MIN",
-  "Carson Beck ARI",
-  "Cam Ward TEN",
-  "Luther Burden III CHI",
-  "Justin Herbert LAC",
-  "Jakobi Meyers JAX",
-  "Bhayshul Tuten JAX",
-  "Tommy DeVito NE",
+  "Jacory Croskey-Merritt WAS",
+  "Rome Odunze CHI",
   "Chris Rodriguez Jr. JAX",
-  "Joe Milton III PHI",
-  "David Montgomery HOU",
-  "Jameis Winston NYG"
+  "Aaron Jones MIN",
+  "Bo Nix DEN",
+  "Carnell Tate TEN",
+  "Cam Skattebo NYG",
+  "Bryce Young CAR",
+  "Jadarian Price SEA",
+  "Rhamondre Stevenson NE",
+  "Stefon Diggs WAS",
+  "Josh Cameron JAX",
+  "Emeka Egbuka TB",
+  "Kyle McCord MIA",
+  "Tetairoa McMillan CAR",
+  "Dak Prescott DAL",
+  "Emmett Johnson KC",
+  "Kirk Cousins MIN",
+  "Saquon Barkley PHI",
+  "J.J. McCarthy NYG",
+  "DK Metcalf PIT",
+  "Ladd McConkey LAC",
+  "Deebo Samuel Sr. SF",
+  "D'Andre Swift CHI",
+  "Jalen Coker CAR"
  ],
- "fp_unmatched_5plus_count": 72,
+ "fp_unmatched_5plus_count": 71,
  "future": {
   "added_for_future": [],
   "14": {
@@ -127,7 +127,7 @@
     "espn"
    ],
    "players": 669,
-   "projected": 450
+   "projected": 449
   },
   "15": {
    "sites": [
@@ -154,20 +154,20 @@
    "projected": 486
   },
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.888,
+   "QB": 1.029,
+   "RB": 0.861,
    "WR": 1.086,
-   "TE": 1.134,
+   "TE": 1.128,
    "K": 1.049,
-   "DST": 1.076
+   "DST": 1.081
   }
  },
  "scorecard": "week 13: 589 pre-kickoff projections saved",
  "consensus": {
-  "used": 362,
+  "used": 361,
   "fallback": 46,
   "single_source_blend": 35,
-  "out_by_injury": 83,
+  "out_by_injury": 84,
   "no_source_zero": 94,
   "added_from_sites": 4,
   "added_4plus": [
@@ -175,11 +175,11 @@
    "Justin Tucker KC K 8.3"
   ],
   "sources_per_player": {
-   "0": 154,
+   "0": 155,
    "1": 63,
    "2": 217,
    "3": 111,
-   "4": 40
+   "4": 39
   },
   "min_sources": 2
  },
