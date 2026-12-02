@@ -4,6 +4,9 @@ name: FA check
 on:
   push:
     branches: [fa-test]
+    paths-ignore: ["fa-out/**"]
+permissions:
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -28,7 +31,10 @@ jobs:
           mkdir -p out
           python model/run_projections.py || true
           cp projections.json projections-status.json out/ || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fa-check
-          path: out
+      - name: Save results to this test branch only (never main)
+        run: |
+          mkdir -p fa-out && cp out/* fa-out/ || true
+          git config user.name "fgt-bot"; git config user.email "fgt-bot@users.noreply.github.com"
+          git add fa-out
+          git commit -m "fa-check results [skip ci]" || exit 0
+          git push -q origin HEAD:fa-test
