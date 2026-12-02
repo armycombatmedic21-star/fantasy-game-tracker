@@ -128,7 +128,7 @@ def live(w, period=None):
             if qbout: pl[-1]["icons"] = {"injury": "Knee: Injured Reserve"}
         teams.append({"id": str(t), "name": NAMES[t], "abbr": NAMES[t][:3], "logo": "", "division": DIV[t], "order": 1, "pts": 0, "opp_team_id": str(opp.get(t, '')), "record": "%d-%d" % REC[t], "home_away": "home", "players": pl})
     return {"live_scoring": {"period": str(period or w), "teams": teams, "name": "New Franchise League"}}
-state = {'W': 13, 'period': 13}
+state = {'W': 13, 'period': 13, 'fb': 200, 'puts': []}
 def route(r):
     u = r.request.url
     if 'workers.dev/live' in u:
@@ -145,6 +145,10 @@ def route(r):
     if '/scoreboard' in u: return r.fulfill(json={"week": {"number": state['W']}, "season": {"type": 2}, "events": []})
     if u.startswith('http://127.0.0.1') and '/projections.json' in u:
         p = dict(PROJ); p['week'] = state['W']; return r.fulfill(json=p)
+    if 'firebaseio.com/fgt/path' in u:   # v1.36.1: trend saves (state['fb'] = status the database answers)
+        if r.request.method == 'PUT': state['puts'].append(state['fb'])
+        if state['fb'] != 200: return r.fulfill(status=state['fb'], json={"error": "Permission denied"})
+        return r.fulfill(json={} if r.request.method == 'GET' else {"ok": 1})
     if u.startswith('http://127.0.0.1'): return r.continue_()
     return r.abort()
 INIT = "localStorage.setItem('fgt-team', JSON.stringify('11')); localStorage.setItem('fgt-gate', '1');"
@@ -250,6 +254,11 @@ with sync_playwright() as pw:
     yp = pg.inner_text('.yp') if pg.query_selector('.yp') else ''
     check('w13 admin: Dallas’s Path with Wk 15-17 rows', 'DALLAS’S PATH' in yp.upper() and 'WK 15' in yp.upper() and 'WK 16' in yp.upper() and 'WK 17' in yp.upper() and 'vs New England' in yp, yp)
     check('w13 admin: Wk 15 opponent set, trend starts tomorrow', '#3 AFC · set' in yp and 'Trend starts tomorrow' in yp, yp)
+    check('w13 admin: trend save sent and accepted (no error shown)', 200 in state['puts'] and 'not saving' not in yp, (state['puts'], yp[:120]))
+    state['fb'] = 401; pg.evaluate("window.__fgt.pathForce()"); pg.wait_for_timeout(1200)
+    check('w13 admin: a refused save shows “Trend not saving”', 'Trend not saving (error 401)' in pg.inner_text('.yp'), pg.inner_text('.yp')[:160])
+    state['fb'] = 200; pg.evaluate("window.__fgt.pathForce()"); pg.wait_for_timeout(1200)
+    check('w13 admin: next good save clears it', 'not saving' not in pg.inner_text('.yp') and 'Updated' in pg.inner_text('.yp'), pg.inner_text('.yp')[:160])
     sh = pg.evaluate("(function(){ const pp = window.__fgt.ENG.res.pp, o = pp.path[16]['11']; return Object.keys(o).reduce((s, k) => s + o[k][0], 0); })()")
     check('w13 admin: Wk 16 opponent shares = chance Dallas gets there', abs(sh - pg.evaluate("window.__fgt.ENG.res.pp.fin['11']")) < 0.002, sh)
     check('w13 admin: 3 eye chips', pg.locator('[data-peek]').count() == 3)

@@ -1818,6 +1818,7 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .yph .ypt{display:flex;align-items:center;gap:7px;min-width:0;font-size:11px;font-weight:800;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yph .ypt svg{width:11px;height:11px;flex:none;color:rgba(var(--gold-rgb),.7)}
 .yph .ypu{font-size:10.5px;font-weight:700;color:var(--faint);white-space:nowrap;flex:none}
+.yph .ypu.yperr{color:#ff8a96}
 .yp .badge{width:30px;height:30px;border-radius:9px;font-size:10px}
 .ypr{display:grid;grid-template-columns:22px minmax(0,1fr) 92px;gap:0 10px;padding:0 14px}
 .ypn{position:relative;display:flex;justify-content:center}
@@ -1993,10 +1994,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.36.0';
+const APP_VERSION = '1.36.1';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.36.1', 'Small reliability fix behind the scenes.'],
   ['1.36.0', 'Playoff odds: when a team has nobody healthy at a spot (a QB on IR, a benched kicker), the odds now assume they pick up the best free agent in our league that week. Also fixed a name mix-up that gave a backup QB (Kyle Allen) Josh Allen\u2019s projections.'],
   ['1.35.2', 'The Field: the #1 seeds now say BYE like the other bye teams (tap them to see who they play next).'],
   ['1.35.1', 'Playoff odds: a healthy player parked in the IR slot now counts for future weeks (he can be moved back), for every team.'],
@@ -4037,7 +4039,10 @@ function pathSync(){
   if(pp && now - PATH.wroteAt > 600000){   // save today's numbers (at most every 10 min, only when they changed)
     const snap = pathSnap(pp), sig = day + JSON.stringify(snap);
     if(sig !== PATH.wrote && Object.keys(snap).length){ PATH.wrote = sig; PATH.wroteAt = now;
-      fetch(DB + '/fgt/path/' + SEASON + '/' + day + '.json', { method: 'PUT', body: JSON.stringify({ t: snap, at: { '.sv': 'timestamp' } }) }).catch(function(){}); }
+      // v1.36.1 (Dec 2): check the save actually worked (Dec 1–2 every save was refused by the database rules, silently)
+      const fail = function(why){ PATH.err = why; PATH.wrote = ''; PATH.wroteAt = now - 540000; if(S.view === 'ppe') render(); };   // retry in ~1 min
+      fetch(DB + '/fgt/path/' + SEASON + '/' + day + '.json', { method: 'PUT', body: JSON.stringify({ t: snap, at: { '.sv': 'timestamp' } }) })
+        .then(function(r){ if(r.ok){ if(PATH.err){ PATH.err = ''; if(S.view === 'ppe') render(); } } else fail('error ' + r.status); }).catch(function(){ fail('offline'); }); }
   }
   if(S.view === 'ppe' && now - PATH.histAt > 300000){   // read the last week of saved days
     PATH.histAt = now;
@@ -4077,7 +4082,7 @@ function pathCard(){
   const ttl = '<span class="ypt">' + PATH_LOCK + esc(nm) + '’s Path</span>';
   if(!pp) return '<section class="yp" data-key="yp"><div class="yph">' + ttl + '<span class="ypu">Calculating…</span></div></section>';
   const rows = pathRows(t, pp), at = ENG.at ? new Date(ENG.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
-  let h = '<section class="yp" data-key="yp"><div class="yph">' + ttl + (at ? '<span class="ypu">Updated ' + at + '</span>' : '') + '</div>';
+  let h = '<section class="yp" data-key="yp"><div class="yph">' + ttl + (PATH.err ? '<span class="ypu yperr">Trend not saving (' + esc(PATH.err) + ')</span>' : at ? '<span class="ypu">Updated ' + at + '</span>' : '') + '</div>';
   rows.forEach(function(r, i){
     const o = r.opps[0], set = o.p >= 0.999, sd = seedOf(o.id) || {}, sl = '#' + sd.s + ' ' + esc(sd.div || '');
     const tr = pathTrend(t, r.w, r.win), open = PATH.eye && PATH.eye.t === t && PATH.eye.w === r.w ? PATH.eye.st : '';
@@ -6840,7 +6845,7 @@ var chatHook = function(){ placePane(); paintBadge(); };
 ['gesturestart', 'gesturechange'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false }); });
 document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
-window.__fgt = { S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
+window.__fgt = { pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
 try{ history.replaceState({}, ''); }catch(e){}
 // reopen where you were (4 h); a week other than the current one only holds 10 minutes (Pick'em 4.5.5)
 (function restoreView(){
