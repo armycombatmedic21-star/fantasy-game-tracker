@@ -113,7 +113,7 @@ def main():
 def add_future(week, res, last=17):
     """res["fut"][week] = {"srcs": [...], "p": {key: [mean, sd, sites]}} for every week after this one through the
     Super Bowl (Week 17), and res["nm_scale"] (our model's calibration for anyone the sites miss)."""
-    fut, info = {}, {}
+    fut, info, paths = {}, {}, {}
     for w in range(week + 1, last + 1):
         try:
             recs, sst = fetch_sources.fetch_all(w, only=["sleeper", "espn"])
@@ -126,6 +126,15 @@ def add_future(week, res, last=17):
             continue
         path = os.path.join(CACHE, f"future-week{w}.json")
         json.dump({"week": w, "at": now(), "status": sst, "records": recs}, open(path, "w"), separators=(",", ":"))
+        paths[w] = (path, ok)
+    # v1.36 (Wes, Dec 1): players the sites project later but who aren't in our list yet (Aiyuk) -> add them first
+    try:
+        extra = M.future_extras(res["players"], [v[0] for v in paths.values()])
+        res["players"].extend(extra)
+        info["added_for_future"] = sorted(f"{r['n']} {r['t']} {r['p']}" for r in extra)[:60]
+    except Exception as e:
+        info["added_for_future"] = f"{type(e).__name__}: {e}"[:200]
+    for w, (path, ok) in paths.items():
         f = M.future_proj(res["players"], path)
         f["at"] = now()
         fut[str(w)] = f
@@ -162,8 +171,8 @@ def snapshot(week, res):
     n = 0
     for p in res["players"]:
         k = kick.get(p.get("t"))
-        if p.get("bye") or k is None or t_now >= k:
-            continue                      # no game, or his game already started: keep the pre-kickoff snapshot
+        if p.get("bye") or k is None or t_now >= k or any("FUTURE WEEKS ONLY" in f for f in p.get("f", [])):
+            continue                      # v1.36: future-only additions have no projection this week -> not graded                      # no game, or his game already started: keep the pre-kickoff snapshot
         e = {"m": p.get("m"), "pos": p.get("p")}
         for f in ("fp", "own", "fps", "sp", "cs"):
             if p.get(f) is not None:

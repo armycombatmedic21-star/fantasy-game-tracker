@@ -886,10 +886,12 @@ with sync_playwright() as pw:
           const G = [...document.querySelectorAll('.pqbk .pqg')].map(g => [...g.querySelectorAll('.gt .c')].map(c => c.textContent.trim()));
           const A = G.slice(0, 4), N = G.slice(4, 8), bad = [];
           const nxt = (box, k) => { const a = id[box[0]], b = id[box[1]]; if(!a || !b) return null; return pp[k][a] >= pp[k][b] ? box[0] : box[1]; };
-          if(nxt(A[0], 'semi') && A[1].indexOf(nxt(A[0], 'semi')) < 0) bad.push('afc wc'); if(nxt(A[1], 'fin') && A[3].indexOf(nxt(A[1], 'fin')) < 0) bad.push('afc s1'); if(nxt(A[2], 'fin') && A[3].indexOf(nxt(A[2], 'fin')) < 0) bad.push('afc s2');
-          if(nxt(N[3], 'semi') && N[1].indexOf(nxt(N[3], 'semi')) < 0) bad.push('nfc wc'); if(nxt(N[1], 'fin') && N[0].indexOf(nxt(N[1], 'fin')) < 0) bad.push('nfc s1'); if(nxt(N[2], 'fin') && N[0].indexOf(nxt(N[2], 'fin')) < 0) bad.push('nfc s2');
+          // v1.32.0 rule (Dec 2 test update): who moves on = who WINS that game (wcw / hfa / hfb), not who's likelier to reach the
+          // next round overall (those odds mix paths; the old check only passed by luck)
+          if(nxt(A[0], 'wcw') && A[1].indexOf(nxt(A[0], 'wcw')) < 0) bad.push('afc wc'); if(nxt(A[1], 'hfa') && A[3].indexOf(nxt(A[1], 'hfa')) < 0) bad.push('afc s1'); if(nxt(A[2], 'hfb') && A[3].indexOf(nxt(A[2], 'hfb')) < 0) bad.push('afc s2');
+          if(nxt(N[3], 'wcw') && N[1].indexOf(nxt(N[3], 'wcw')) < 0) bad.push('nfc wc'); if(nxt(N[1], 'hfa') && N[0].indexOf(nxt(N[1], 'hfa')) < 0) bad.push('nfc s1'); if(nxt(N[2], 'hfb') && N[0].indexOf(nxt(N[2], 'hfb')) < 0) bad.push('nfc s2');
           return { bad: bad, ids: Object.keys(id).length }; })()""")
-        check(f'[{tag}] bracket v1.22: who moves on = the team more likely to reach the next round', not adv['bad'] and adv['ids'] >= 10, adv)
+        check(f'[{tag}] bracket v1.32: who moves on = the team that wins that game (wcw / hfa / hfb)', not adv['bad'] and adv['ids'] >= 10, adv)
         if pp:
             pp2 = page.evaluate("window.__fgt.ENG.res.pp")
             hv = (pp2.get('sc') or {}).get('rec', {}).get('11')
