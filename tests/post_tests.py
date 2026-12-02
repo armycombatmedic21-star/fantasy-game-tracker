@@ -120,9 +120,12 @@ def live(w, period=None):
         pl = []
         for j, (slot, r) in enumerate(ROS[t]):
             st = 'Active' if j < 8 else ('Injured' if j >= 10 else 'Reserve')
+            qbout = t == 7 and slot == 'QB'   # v1.36: Jacksonville has no healthy QB (both on IR) -> best free agent fills it
+            if qbout: st = 'Injured'
             g = {"week": str(w), "quarter": "1", "game_status": "S", "home_game": 0, "game_start_timestamp": str(LATE), "game_start_date_time": "12/6 1:00", "game_start_time": "1:00 pm", "home_score": "0", "away_score": "0", "minutes_remaining": "60", "time_remaining": "15:00", "opponent": "XX", "game_abbr": "NFL_X"}
             pl.append({"id": str(t * 100 + j), "fullname": r['n'], "firstname": r['n'].split()[0], "lastname": r['n'].split()[-1], "position": 'D' if r['p'] == 'DST' else r['p'], "roster_pos": 'D' if slot == 'DST' else slot,
-                       "status": st, "pro_team": r['t'], "pro_status": "A", "fpts": 0, "fpts_period": 0, "stats_period": "", "game_info": g, "eligible_positions_display": r['p']})
+                       "status": st, "pro_team": r['t'], "pro_status": "IR" if qbout else "A", "fpts": 0, "fpts_period": 0, "stats_period": "", "game_info": g, "eligible_positions_display": r['p']})
+            if qbout: pl[-1]["icons"] = {"injury": "Knee: Injured Reserve"}
         teams.append({"id": str(t), "name": NAMES[t], "abbr": NAMES[t][:3], "logo": "", "division": DIV[t], "order": 1, "pts": 0, "opp_team_id": str(opp.get(t, '')), "record": "%d-%d" % REC[t], "home_away": "home", "players": pl})
     return {"live_scoring": {"period": str(period or w), "teams": teams, "name": "New Franchise League"}}
 state = {'W': 13, 'period': 13}
@@ -269,6 +272,18 @@ with sync_playwright() as pw:
     check('w13 admin: picker lists the 10 playoff teams only', 'Buffalo' in dd and 'Detroit' not in dd and 'New York' not in dd, dd)
     pg.click('[data-pt="3"]'); pg.wait_for_timeout(500)
     check('w13 admin: pick Buffalo -> Buffalo’s Path', 'BUFFALO’S PATH' in pg.inner_text('.yp').upper())
+    fa = pg.evaluate("(function(){ const pp = window.__fgt.ENG.res.pp; return [pp.lu[15]['7'][0][0], pp.lu[15]['7'][0][1], (pp.bn[15]['7'] || []).filter(x => x[2] === 'Out').length]; })()")
+    check('w13 admin: Jacksonville (no healthy QB) gets the best free-agent QB in Wk 15', str(fa[0]).startswith('fa:') and fa[1] > 5 and fa[2] >= 2, fa)
+    ros_keys = pg.evaluate("(function(){ const F = window.__fgt, m = F.weekModel(), o = []; Object.keys(m.teams).forEach(id => m.teams[id].lineup.concat(m.teams[id].bench).forEach(p => { const r = p && F.projFor(p); if(r) o.push(r.k); })); return o; })()")
+    check('w13 admin: that free agent is on no roster', str(fa[0])[3:] not in ros_keys, fa[0])
+    used = pg.evaluate("(function(){ const pp = window.__fgt.ENG.res.pp, c = {}; Object.keys(pp.lu[15]).forEach(t => pp.lu[15][t].forEach(x => { if(String(x[0]).indexOf('fa:') === 0) c[x[0]] = (c[x[0]] || 0) + 1; })); return Object.values(c).every(v => v === 1); })()")
+    check('w13 admin: each free agent used by one team at most (Wk 15)', used)
+    pg.click('#ppeSelBtn'); pg.wait_for_timeout(300); pg.click('[data-pt="7"]'); pg.wait_for_timeout(500)
+    pg.locator('[data-peek="15"]').click(); pg.wait_for_timeout(1200)
+    pk2 = pg.inner_text('#peekOv .sheet') if pg.query_selector('#peekOv.show') else ''
+    check('w13 admin: Sneak Peek shows the FREE AGENT pill + note', pk2.count('FREE AGENT') >= 2, pk2[:400])
+    if shots: shot(pg, 'w13-admin-peek-fa')
+    pg.go_back(); pg.wait_for_timeout(700)
     check('w13 admin: no JS errors', not errs, errs)
     ctx.close()
     ctx, pg, errs = open_app(13, period=12, extra="localStorage.setItem('fgt-gsm', JSON.stringify('ek7n5ti1hb'));")

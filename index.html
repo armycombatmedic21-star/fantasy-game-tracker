@@ -1916,6 +1916,10 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .pklist + .pklist{margin-top:12px}
 .pktag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.6px;color:#ff8a96;border:1px solid rgba(255,59,78,.4);background:rgba(255,59,78,.08);border-radius:6px;padding:2px 6px;text-transform:uppercase}
 .pside.pkout .pnm{opacity:.6}
+.pkfap{display:inline-block;margin-top:5px;font-size:9.5px;font-weight:800;letter-spacing:1px;color:#cfe0ff;background:rgba(var(--acc-rgb),.18);border:1px solid rgba(var(--acc-rgb),.7);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.pside.r .pkfap{align-self:flex-end}
+.pknote.pkfan{margin-top:14px;color:var(--muted)}
+.pknote.pkfan .pkfap{margin:0 4px 0 0;vertical-align:1px}
 .pknote{margin:12px 2px 0;font-size:12px;font-weight:600;color:var(--faint);line-height:1.45;text-align:center}
 @media (prefers-reduced-motion:reduce){.ypeye,.ypeye.opening .lid,.ypeye.opening .eo,.ypeye.opening::after,.ypeye.closing .eo,.ypeye.closing .lid{animation:none}.ypeye.opening .lid{opacity:0}.ypeye.opening .eo{opacity:1;transform:none}}
 </style>
@@ -1989,10 +1993,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.35.2';
+const APP_VERSION = '1.36.0';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.36.0', 'Playoff odds: when a team has nobody healthy at a spot (a QB on IR, a benched kicker), the odds now assume they pick up the best free agent in our league that week. Also fixed a name mix-up that gave a backup QB (Kyle Allen) Josh Allen\u2019s projections.'],
   ['1.35.2', 'The Field: the #1 seeds now say BYE like the other bye teams (tap them to see who they play next).'],
   ['1.35.1', 'Playoff odds: a healthy player parked in the IR slot now counts for future weeks (he can be moved back), for every team.'],
   ['1.35.0', 'Bye weeks: when your team is off in the playoffs, the Matchup tab opens on your team anyway, your lineup with live points and projections, and no opponent. Swipe for this week\u2019s games, then every other team that\u2019s off, each on its own page.'],
@@ -4124,6 +4129,10 @@ function peekOpen(w){
   }, reduce ? 0 : 560);
 }
 function peekPlayer(pid){
+  if(pid && pid.indexOf('fa:') === 0){   // v1.36: best free agent the engine plugged in
+    const r = S.proj && S.proj.byKey && S.proj.byKey[pid.slice(3)]; if(!r) return null;
+    return { id: pid, name: r.n, nfl: r.t, pos: r.p, fa: true };
+  }
   const m = weekModel(); if(!m || !pid) return null;
   let f = null; Object.keys(m.teams).some(function(id){ const T = m.teams[id]; f = T.lineup.concat(T.bench).find(function(p){ return p && p.id === pid; }) || null; return !!f; });
   return f;
@@ -4139,7 +4148,7 @@ function peekView(){
   const side = function(x, slot, rt){
     const p = x && x[0] ? peekPlayer(x[0]) : null, pos = p ? p.pos : slot === 'FLEX' ? 'RB' : slot;
     if(!p) return '<div class="pside' + (rt ? ' r' : '') + ' pkfill"><div class="ptop"><span class="ppos ' + esc(pos) + '">' + esc(pos) + '</span><span class="ppt"><b>' + (x ? x[1].toFixed(1) : '–') + '</b></span></div><span class="pnm">Waiver fill<small>nobody healthy</small></span></div>';
-    return '<div class="pside' + (rt ? ' r' : '') + '"><div class="ptop"><span class="nfl">' + img(nflLogo(p.nfl), p.nfl) + '</span><span class="ppos ' + esc(p.pos) + '">' + esc(p.pos) + '</span><span class="ppt"><b>' + x[1].toFixed(1) + '</b></span></div>' + pnmHtml(p, null, rt) + '</div>'; };
+    return '<div class="pside' + (rt ? ' r' : '') + (p.fa ? ' pkfa' : '') + '"><div class="ptop"><span class="nfl">' + img(nflLogo(p.nfl), p.nfl) + '</span><span class="ppos ' + esc(p.pos) + '">' + esc(p.pos) + '</span><span class="ppt"><b>' + x[1].toFixed(1) + '</b></span></div>' + pnmHtml(p, null, rt) + (p.fa ? '<span class="pkfap">FREE AGENT</span>' : '') + '</div>'; };
   let h = '<div class="pkhd"><div class="t"><span class="ey">' + EYE_OPEN + '</span><div><h2>Sneak Peek</h2><small>Projected matchup · Wk ' + w + ' · ' + poSunday(w).replace('Sun ', '') + '</small></div></div><button class="pkx" data-close="peekOv" aria-label="Close">×</button></div>';
   if(r.opps.length > 1) h += '<div class="pkch"><span>IF IT’S</span>' + r.opps.slice(0, 5).map(function(x){ return '<button class="pkc' + (x.id === b ? ' on' : '') + '" data-pkb="' + esc(x.id) + '">' + esc(poT(x.id).code) + ' <em>' + poPct(x.p) + '%</em></button>'; }).join('') + '</div>';
   h += '<div class="pkm"><span class="tag">BEST LINEUPS · WK ' + w + ' PROJECTIONS</span><div class="row"><div class="tm">' + poBadge(t) + '<b>' + esc(teamName(t)) + '</b><small>' + sdl(t) + '</small></div>' +
@@ -4157,6 +4166,7 @@ function peekView(){
   if(nb){ h += '<div class="plist benchlist pklist"><div class="bnr bn"><span class="sd l"></span><span class="mid"><h3>Bench</h3><small>Wk ' + w + ' projections</small></span><span class="sd r"></span></div>';
     for(let i = 0; i < nb; i++) h += '<div class="prow bench pkrow">' + bside(bA[i], false) + '<span class="ctr"><span class="chip">BN</span></span>' + bside(bB[i], true) + '</div>';
     h += '</div>'; }
+  if([A, Bl].some(function(L){ return L.some(function(x){ return x && String(x[0]).indexOf('fa:') === 0; }); })) h += '<p class="pknote pkfan"><span class="pkfap">FREE AGENT</span> = a spot that team can’t fill that week, so the best free agent in our league is plugged in (each one used once).</p>';
   h += '<p class="pknote">Not a real game. Each team’s best healthy lineup for Week ' + w + ' (skips injured players and NFL byes; a healthy player in the IR slot counts), using Sleeper + ESPN Week ' + w + ' projections — the same lineups the engine plays for the ' + wa + '%.</p>';
   return h;
 }
@@ -5934,24 +5944,61 @@ function engineWorker(){
     return res;
   }
   // best lineup by neutral mean for a future week (Drop 1 §4.5)
-  function futureTeam(T, wk){
+  // v1.36 (Wes, Dec 1): the best FREE AGENT for a spot a team can't fill that week (nobody healthy, or only players the
+  // sites project at almost nothing: Jacksonville's QBs, Pittsburgh's benched kicker). Free agents = every projected
+  // player on no CBS roster in our league (msg.ros). Each free agent goes to ONE team per week, worst seed first.
+  function faPools(ros){
+    const taken = {}; (ros || []).forEach(function(k){ if(k) taken[k] = 1; });
+    const by = {};
+    return function(wk){
+      if(by[wk]) return by[wk];
+      const o = { QB: [], RB: [], WR: [], TE: [], K: [], DST: [], used: {} }, bye = BYES[wk] || [];
+      Object.keys(P).forEach(function(k){ const r = P[k]; if(!r || taken[k] || !o[r.p] || k === 'used' || bye.indexOf(r.t) >= 0) return;
+        const v = futVal({ key: k, pos: r.p }, r, wk); if(!(v.m > 0)) return; v.fa = k; v.pos = r.p; o[r.p].push(v); });
+      ['QB', 'RB', 'WR', 'TE', 'K', 'DST'].forEach(function(p){ o[p].sort(function(a, b){ return b.m - a.m; }); o[p] = o[p].slice(0, 16); });
+      return by[wk] = o;
+    };
+  }
+  // waiver priority stand-in: post-season worst seed first (6s, then 5s, …); regular season fewest wins first
+  function faOrder(S, ids){
+    if(S && S.post && S.seeds){ const o = []; for(let k = 5; k >= 0; k--) S.seeds.forEach(function(d){ if(d[k] != null) o.push(String(d[k])); });
+      ids.forEach(function(id){ if(o.indexOf(String(id)) < 0) o.push(id); }); return o.filter(function(id){ return ids.indexOf(id) >= 0; }); }
+    return ids.slice().sort(function(a, b){ return ((S.teams[a] || {}).w || 0) - ((S.teams[b] || {}).w || 0); });
+  }
+  const PLAYABLE = 0.4;   // v1.36: below 40% of a waiver-level player at his position = not really playing (backup / benched)
+  function futureTeam(T, wk, FA){
     const bye = BYES[wk] || [], pool = { QB: [], RB: [], WR: [], TE: [], K: [], DST: [] };
-    const outs = [];   // v1.35.1: who can't play that week (Sneak Peek bench tags)
+    const outs = [], low = [];   // v1.35.1: who can't play that week (Sneak Peek bench tags); v1.36: too low to start
+    const rf = REPLF[wk] || {};
     T.roster.forEach(function(q){ const r = P[q.key]; if(!pool[q.pos]) return;
       if(!r || irOut(q, wk) || bye.indexOf(q.nfl) >= 0){ outs.push({ pid: q.pid, pos: q.pos, m: null, tag: irOut(q, wk) ? 'Out' : bye.indexOf(q.nfl) >= 0 ? 'Bye' : '' }); return; }
-      const v = futVal(q, r, wk); v.pid = q.pid; v.pos = q.pos; pool[q.pos].push(v); });   // v1.35.0: pid for Sneak Peek
+      const v = futVal(q, r, wk); v.pid = q.pid; v.pos = q.pos;   // v1.35.0: pid for Sneak Peek
+      if(!(v.m > 0)){ outs.push({ pid: q.pid, pos: q.pos, m: null, tag: 'Out' }); return; }   // v1.36: sites have him at 0 that week
+      const lv = rf[q.pos] || REPLN[q.pos];
+      if(lv && v.m < PLAYABLE * lv.m){ low.push(v); return; }
+      pool[q.pos].push(v); });
     Object.keys(pool).forEach(function(k){ pool[k].sort(function(a, b){ return b.m - a.m; }); });
-    const rf = REPLF[wk] || {};
-    const take = function(k){ return pool[k].length ? pool[k].shift() : (rf[k] || REPLN[k] || { m: 0, v: 0 }); };
+    const fa = FA ? FA(wk) : null;
+    const peekFA = function(k){ if(!fa) return null; const L = fa[k] || []; for(let i = 0; i < L.length; i++) if(!fa.used[L[i].fa]) return L[i]; return null; };
+    const take = function(k){
+      if(pool[k].length) return pool[k].shift();
+      const x = peekFA(k); if(x){ fa.used[x.fa] = 1; return x; }
+      return rf[k] || REPLN[k] || { m: 0, v: 0 }; };
     const L = [take('QB'), take('RB'), take('WR'), take('WR'), take('TE'), take('K'), take('DST')];
-    const fx = (pool.RB[0] || { m: -1 }).m >= (pool.WR[0] || { m: -1 }).m ? take('RB') : take('WR'); L.push(fx);
+    let fx;
+    if(pool.RB.length || pool.WR.length) fx = (pool.RB[0] || { m: -1 }).m >= (pool.WR[0] || { m: -1 }).m ? take('RB') : take('WR');
+    else { const a = peekFA('RB'), b = peekFA('WR'); fx = a && (!b || a.m >= b.m) ? take('RB') : take('WR'); }
+    L.push(fx);
     let m = 0, v = 0; L.forEach(function(x){ m += x.m; v += x.v; });
     let bm = 0, bv = 0; Object.keys(pool).forEach(function(k){ pool[k].forEach(function(x){ bm += x.m; bv += x.v; }); });
-    // v1.35.0: the lineup itself, in screen order QB RB WR WR FLEX TE K DST ([pid or '' for a waiver fill, mean])
-    const lu = [L[0], L[1], L[2], L[3], L[7], L[4], L[5], L[6]].map(function(x){ return [x.pid || '', Math.round(x.m * 10) / 10]; });
+    low.forEach(function(x){ bm += x.m; bv += x.v; });
+    // v1.35.0: the lineup itself, in screen order QB RB WR WR FLEX TE K DST ([pid, 'fa:<key>' for a free agent, or '' for a
+    // generic waiver fill; mean])
+    const lu = [L[0], L[1], L[2], L[3], L[7], L[4], L[5], L[6]].map(function(x){ return [x.pid || (x.fa ? 'fa:' + x.fa : ''), Math.round(x.m * 10) / 10]; });
     // v1.35.1: bench = everyone else on the roster (healthy ones with that week's projection, then who can't play)
     const PO = { QB: 0, RB: 1, WR: 2, TE: 3, K: 4, DST: 5 }, bn = [];
     Object.keys(pool).forEach(function(k){ pool[k].forEach(function(x){ if(x.pid) bn.push([x.pid, Math.round(x.m * 10) / 10, '', PO[k]]); }); });
+    low.forEach(function(x){ if(x.pid) bn.push([x.pid, Math.round(x.m * 10) / 10, '', PO[x.pos]]); });
     outs.forEach(function(x){ if(x.pid) bn.push([x.pid, null, x.tag, PO[x.pos]]); });
     bn.sort(function(a, b){ return (a[2] ? 1 : 0) - (b[2] ? 1 : 0) || a[3] - b[3] || (b[1] || 0) - (a[1] || 0); });
     return { m: m, s: SPREAD_K * Math.sqrt(v), bm: bm, bs: SPREAD_K * Math.sqrt(bv), lu: lu, bn: bn.map(function(x){ return x.slice(0, 3); }) };
@@ -6069,7 +6116,8 @@ function engineWorker(){
     const ids = Object.keys(S.teams), R = RNG('season|' + msg.week + '|' + (wk ? 'live' : 'pre') + (draft ? '|draft' : ''));
     const cnt = {}; ids.forEach(function(id){ cnt[id] = 0; });
     const dp = {}; if(draft) ids.forEach(function(id){ dp[id] = new Array(ids.length).fill(0); });
-    const fut = {}; S.future.forEach(function(F){ fut[F.w] = {}; ids.forEach(function(id){ fut[F.w][id] = futureTeam(msg.teams[id] || { roster: [] }, F.w); }); });
+    const FA = faPools(msg.ros), fo0 = faOrder(S, ids);   // v1.36: best free agent for spots nobody can fill
+    const fut = {}; S.future.forEach(function(F){ fut[F.w] = {}; fo0.forEach(function(id){ fut[F.w][id] = futureTeam(msg.teams[id] || { roster: [] }, F.w, FA); }); });
     const W = {}, DW = {}, PF = {}, PAg = {};
     // league tiebreakers (CBS): win %, division record, total points, head to head, points against.
     // Head to head is skipped: simulated total points never tie, so it would never be reached.
@@ -6135,7 +6183,8 @@ function engineWorker(){
     const S = msg.season, ids = Object.keys(S.teams), R = RNG('post|' + msg.week + '|live');
     const z = function(){ const o = {}; ids.forEach(function(id){ o[id] = 0; }); return o; };
     const ti = z(), sbc = z(), fin = z(), semi = z(), lbw = z(), nxw = z();
-    const pw = {}; PO_WEEKS.forEach(function(w){ pw[w] = {}; ids.forEach(function(id){ pw[w][id] = futureTeam(msg.teams[id] || { roster: [] }, w); }); });
+    const FA = faPools(msg.ros), fo0 = faOrder(S, ids);   // v1.36: best free agent for spots nobody can fill
+    const pw = {}; PO_WEEKS.forEach(function(w){ pw[w] = {}; fo0.forEach(function(id){ pw[w][id] = futureTeam(msg.teams[id] || { roster: [] }, w, FA); }); });
     const cur = {}; (S.curPairs || []).forEach(function(p){ cur[p[0]] = p[1]; cur[p[1]] = p[0]; });
     const play = function(A, B){ const sa = Math.round(A.m + A.s * R.n()), sb = Math.round(B.m + B.s * R.n()), ba = A.bm + A.bs * R.n(), bb = B.bm + B.bs * R.n(), u = R.u();
       return sa > sb ? 1 : sa < sb ? 0 : ba > bb ? 1 : ba < bb ? 0 : u < 0.5 ? 1 : 0; };
@@ -6185,8 +6234,9 @@ function engineWorker(){
     const cnt = z(), bye = z(), lbc = z(), lbw = z(), semi = z(), fin = z(), sbc = z(), ti = z(), wsum = z(), nxw = z(), mo = z();
     const wcw = z(), hfa = z(), hfb = z();   // v1.32.0 (Wes, Nov 23): who actually wins the Wild Card game / each semifinal (bracket placement)
     const seed = {}, dp = {}, wd = {}, fo = {}, LS = {}, w12 = {}; ids.forEach(function(id){ seed[id] = [0, 0, 0, 0, 0, 0]; dp[id] = new Array(n).fill(0); wd[id] = {}; w12[id] = {}; });
-    const fut = {}; S.future.forEach(function(F){ fut[F.w] = {}; ids.forEach(function(id){ fut[F.w][id] = futureTeam(msg.teams[id] || { roster: [] }, F.w); }); });
-    const pw = {}; PO_WEEKS.forEach(function(w){ pw[w] = {}; ids.forEach(function(id){ pw[w][id] = futureTeam(msg.teams[id] || { roster: [] }, w); }); });
+    const FA = faPools(msg.ros), fo0 = faOrder(S, ids);   // v1.36: best free agent for spots nobody can fill
+    const fut = {}; S.future.forEach(function(F){ fut[F.w] = {}; fo0.forEach(function(id){ fut[F.w][id] = futureTeam(msg.teams[id] || { roster: [] }, F.w, FA); }); });
+    const pw = {}; PO_WEEKS.forEach(function(w){ pw[w] = {}; fo0.forEach(function(id){ pw[w][id] = futureTeam(msg.teams[id] || { roster: [] }, w, FA); }); });
     const W = {}, DW = {}, PF = {}, PAg = {};
     const rank = function(a, b){ return (W[b] - W[a]) || (DW[b] - DW[a]) || (PF[b] - PF[a]) || (PAg[b] - PAg[a]); };
     const apply = function(a, b, sa, sb, x){ W[a] += x; W[b] += 1 - x; PF[a] += sa; PF[b] += sb; PAg[a] += sb; PAg[b] += sa; if(S.teams[a].div === S.teams[b].div){ DW[a] += x; DW[b] += 1 - x; } };
@@ -6524,7 +6574,9 @@ function engineTick(){
   const matchups = m.matchups.map(function(x){ return { key: x.key, a: x.home ? x.home.id : x.away.id, b: x.home && x.away ? x.away.id : null }; });
   soloTeams(m).forEach(function(id){ matchups.push({ key: 'solo-' + id, a: id, b: null }); });   // v1.35.0: idle playoff teams (own projections only)
   const season = seasonInputs(m);
-  const msg = { type: 'run', week: m.week, teams: teams, matchups: matchups, season: season, admin: !!ADMIN };
+  // v1.36: every player on a CBS roster in our league (so the engine knows who's a free agent)
+  const ros = []; Object.keys(m.teams).forEach(function(id){ const t = m.teams[id]; t.lineup.concat(t.bench).forEach(function(p){ const r = p && projFor(p); if(r && r.k) ros.push(r.k); }); });
+  const msg = { type: 'run', week: m.week, teams: teams, matchups: matchups, season: season, admin: !!ADMIN, ros: ros };
   const sig = JSON.stringify([msg.teams, season, S.proj.raw.generated, !!ADMIN]);
   if(sig === ENG.sig) return;
   const keep = {};
