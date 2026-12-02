@@ -1577,7 +1577,7 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .coin .cst::before{content:"";position:absolute;left:50%;top:-2px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:currentColor;opacity:.9}
 .coin.bye .cst{color:var(--green)}
 .coin.wc .cst{color:var(--acc)}
-.coin.wait .cst{color:#9cb7d6}
+.coin.wait .cst{color:var(--green)}
 .coin.now .cst{color:var(--amber)}
 .coin.champ .cst{color:var(--gold)}
 .coin.now .cl .badge{border-color:rgba(255,176,32,.7);box-shadow:0 0 0 2px rgba(255,176,32,.18),0 0 14px rgba(255,176,32,.35)}
@@ -1989,10 +1989,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.35.1';
+const APP_VERSION = '1.35.2';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.35.2', 'The Field: the #1 seeds now say BYE like the other bye teams (tap them to see who they play next).'],
   ['1.35.1', 'Playoff odds: a healthy player parked in the IR slot now counts for future weeks (he can be moved back), for every team.'],
   ['1.35.0', 'Bye weeks: when your team is off in the playoffs, the Matchup tab opens on your team anyway, your lineup with live points and projections, and no opponent. Swipe for this week\u2019s games, then every other team that\u2019s off, each on its own page.'],
   ['1.34.0', 'Playoffs! The app now has a post-season look. Scoreboard: a gold Playoffs banner, a new top box (seed, next game, title odds, locked draft pick), and The Field, every team in seed order with what it\u2019s doing this week (tap a team for its next game). Only real games get a card, no more \u201cvs Open\u201d. Matchup: round name on the game card, seeds, what the winner gets, and a short card when your team is off. Standings: the final regular-season standings (they stop at Week 12), title odds, the real draft pick, and status tags (bye, Wild Card, out\u2026). New Playoffs page (the live bracket, open to everyone) and Draft Order page. Fixes: the Loser Bowl and playoff points no longer count toward the standings, no more endless loading bars on Tuesday mornings before the new week\u2019s projections, and the season ends with Week 17.'],
@@ -3743,7 +3744,7 @@ function poStatus(id, W){
   }
   // alive and idle (Weeks 13-14): byes and Wild Card teams
   const s = me.s;
-  if(s === 1) return { c: 'wait', tag: 'WAIT', a: '<span class="g">Bye</span> this week' + (W === 13 ? ' and next' : ''), b: 'Next: <b>Wk 15 Semifinal</b> vs winner of ' + sdn(sIds[3]) + ' / ' + sdn(sIds[4]) + ' <em>· ' + SUN(15) + '</em>', nx: 15 };
+  if(s === 1) return { c: 'wait', tag: 'BYE', a: '<span class="g">Bye</span> this week' + (W === 13 ? ' and next' : ''), b: 'Next: <b>Wk 15 Semifinal</b> vs winner of ' + sdn(sIds[3]) + ' / ' + sdn(sIds[4]) + ' <em>· ' + SUN(15) + '</em>', nx: 15 };
   if(s <= 3) return { c: 'bye', tag: 'BYE', a: '<span class="g">Bye</span> this week' + (W === 13 ? ' and next' : ''), b: 'Next: <b>Wk 15 Semifinal</b> vs ' + sdn(s === 2 ? sIds[2] : sIds[1]) + ' <em>· ' + SUN(15) + '</em>', nx: 15, no: s === 2 ? sIds[2] : sIds[1] };
   if(s <= 5) return { c: 'wc', tag: 'WC', a: 'Off this week', b: 'Next: <b>Wk 14 Wild Card</b> vs ' + sdn(s === 4 ? sIds[4] : sIds[3]) + ' <em>· ' + SUN(14) + '</em>', nx: 14, no: s === 4 ? sIds[4] : sIds[3] };
   return { c: 'out', tag: 'OUT', a: 'Season over', b: '' };
