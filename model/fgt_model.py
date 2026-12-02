@@ -656,6 +656,19 @@ def fold(n):
     return norm_name(unicodedata.normalize("NFKD", str(n or "")).encode("ascii", "ignore").decode())
 
 
+
+def last_counts(players):
+    """v1.36 (Wes, Dec 1): our players per (last name, team, position). The last-name fallback in find() is only safe when
+    that combination is unique on OUR side too: Kyle Allen (BUF backup QB, no site line) was matched to Josh Allen by
+    "allen|BUF|QB" and got the starter's projection."""
+    c = {}
+    for r in players:
+        if not r.get("n") or r.get("p") == "DST":
+            continue
+        k = (fold(r["n"]).split(" ")[-1], r.get("t"), r.get("p"))
+        c[k] = c.get(k, 0) + 1
+    return c
+
 def load_sources(path):
     j = json.load(open(path))
     idx, by_name, by_last, inj = {}, {}, {}, {}
@@ -762,9 +775,12 @@ def apply_consensus(out, dst, src_file, opp_of=None, playing=None):
         if len(same) == 1:
             return next(iter(same))
         last = key[0].split(" ")[-1] if key[0] else ""
+        if ours.get((last, key[1], key[2]), 0) > 1:          # two of OUR players share it (Josh / Kyle Allen): no guessing
+            return None
         same = by_last.get((last, key[1], key[2]), set())     # nickname (Bill / Jacory, Chig / Chigoziem): last name + team
         return next(iter(same)) if len(same) == 1 else None
 
+    ours = last_counts(out)
     for rec in out + dst:
         pos = rec.get("p")
         if rec.get("bye") or not rec.get("c") or pos not in ("QB", "RB", "WR", "TE", "K", "DST"):
@@ -872,9 +888,12 @@ def future_proj(players, src_file):
         if len(same) == 1:
             return next(iter(same))
         last = key[0].split(" ")[-1] if key[0] else ""
+        if ours.get((last, key[1], key[2]), 0) > 1:          # v1.36: Josh / Kyle Allen — no last-name guess
+            return None
         same = by_last.get((last, key[1], key[2]), set())
         return next(iter(same)) if len(same) == 1 else None
 
+    ours = last_counts(players)
     out = {}
     for rec in players:
         pos = rec.get("p")
@@ -891,6 +910,48 @@ def future_proj(players, src_file):
         out[rec["k"]] = [round(m, 2), round(LAST_SD[0], 2) if m > 0 else 0, len(srcs)]
     return {"srcs": healthy, "p": out}
 
+
+
+def future_extras(players, src_files):
+    """v1.36 (Wes, Dec 1): players the sites project for a FUTURE week (1+ pt) who aren't in our list at all (no NFL game
+    yet this season: Brandon Aiyuk WAS, a rookie backup). Returned as minimal player records with nothing for this week
+    (m 0, no simulation), so the app can match them to CBS rosters and future_proj() can give them that week's number."""
+    have = {r["k"] for r in players if r.get("k")}
+    ours = last_counts(players)
+    found = {}
+    for path in src_files:
+        idx, by_name, by_last, inj, status = load_sources(path)
+        matched = set()
+        for rec in players:
+            pos = rec.get("p")
+            if pos not in ("QB", "RB", "WR", "TE", "K") or not rec.get("k"):
+                continue
+            key = (fold(rec["n"]), rec["t"], pos)
+            if key in idx:
+                matched.add(key); continue
+            same = by_name.get((key[0], pos), set())
+            if len(same) == 1:
+                matched.add(next(iter(same))); continue
+            last = key[0].split(" ")[-1] if key[0] else ""
+            if ours.get((last, key[1], pos), 0) > 1:
+                continue
+            same = by_last.get((last, key[1], pos), set())
+            if len(same) == 1:
+                matched.add(next(iter(same)))
+        for k_, srcs in idx.items():
+            if k_ in matched or k_[0] == "DST" or k_[2] not in ("QB", "RB", "WR", "TE", "K"):
+                continue
+            pts = [v for v in (src_points(k_[2], st) for st in srcs.values() if st) if v is not None]
+            if not pts or max(pts) < 1:
+                continue
+            name, tm, pos = NAMES.get(k_, k_[0]), k_[1], k_[2]
+            rk = norm_name(name) + "|" + tm
+            if rk in have or rk in found:
+                continue
+            found[rk] = {"k": rk, "n": name, "t": tm, "p": pos, "o": None, "pp": 0.0, "m": 0, "lo": 0, "hi": 0, "c": [],
+                         "nm": 0, "ns": 0, "f": ["FUTURE WEEKS ONLY (no NFL game yet; the sites project him later)"],
+                         "b": "No projection this week; the sites project him in a later week"}
+    return list(found.values())
 
 def nm_scale(players):
     """Calibration for our own model's neutral numbers (future-week fallback only): this week's consensus / our model,
