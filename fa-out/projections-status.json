@@ -1,0 +1,192 @@
+{
+ "at": "2026-12-02T04:57:19+00:00",
+ "ok": true,
+ "runner": "github-actions",
+ "week": 13,
+ "fp_fetch": {
+  "code": 0,
+  "info": {
+   "source": "api",
+   "requests": 4,
+   "total_available": {
+    "QB": "79",
+    "RB": "146",
+    "WR": "232",
+    "TE": "136"
+   },
+   "endpoint": "https://api.fantasypros.com/public/v2",
+   "stat_keys": [
+    "2pt_tds",
+    "fumbles",
+    "points",
+    "points_half",
+    "points_ppr",
+    "rec_rec",
+    "rec_tds",
+    "rec_yds",
+    "rec_yds_100",
+    "rec_yds_200",
+    "ret_tds",
+    "scrimage_yards_100",
+    "scrimage_yards_200"
+   ],
+   "api_week": 13,
+   "by_pos": {
+    "QB": 10,
+    "RB": 10,
+    "WR": 10,
+    "TE": 10
+   },
+   "truncated": true
+  }
+ },
+ "fp_source": "api",
+ "fp": "fresh",
+ "sources": {
+  "sleeper": {
+   "ok": true,
+   "records": 430,
+   "secs": 3.5,
+   "info": {
+    "QB": 355,
+    "RB": 752,
+    "WR": 1365,
+    "TE": 646,
+    "K": 157,
+    "DST": 28,
+    "injury_flags": 286
+   }
+  },
+  "espn": {
+   "ok": true,
+   "records": 374,
+   "secs": 0.7,
+   "info": {
+    "players": 1064,
+    "kept": 374,
+    "dropped": {
+     "pos": 0,
+     "team": 328,
+     "no_week_proj": 362
+    }
+   }
+  },
+  "cbs": {
+   "ok": true,
+   "records": 158,
+   "secs": 30.9,
+   "info": {
+    "rostered": 191,
+    "calls": 5,
+    "no_projection": 33
+   }
+  },
+  "fp": {
+   "ok": true,
+   "records": 40
+  }
+ },
+ "checks": {
+  "players": 671,
+  "week_ok": true,
+  "outliers": []
+ },
+ "fp_unmatched_5plus": [
+  "Carson Beck ARI",
+  "D'Andre Swift CHI",
+  "Shedeur Sanders CLE",
+  "Mason Rudolph PIT",
+  "Chris Rodriguez Jr. JAX",
+  "Samaje Perine CIN",
+  "Michael Penix Jr. ATL",
+  "DJ Moore BUF",
+  "Baker Mayfield TB",
+  "Travis Etienne NO",
+  "Blake Corum LA",
+  "Aaron Jones MIN",
+  "David Montgomery HOU",
+  "Treylon Burks WAS",
+  "Bhayshul Tuten JAX",
+  "George Pickens DAL",
+  "DK Metcalf PIT",
+  "Jordan Mason MIN",
+  "Kyren Williams LA",
+  "Rashee Rice KC",
+  "Ollie Gordon II MIA",
+  "Jordan Addison MIN",
+  "Chase Brown CIN",
+  "Quinshon Judkins CLE",
+  "Dak Prescott DAL"
+ ],
+ "fp_unmatched_5plus_count": 72,
+ "future": {
+  "added_for_future": [],
+  "14": {
+   "sites": [
+    "sleeper",
+    "espn"
+   ],
+   "players": 669,
+   "projected": 448
+  },
+  "15": {
+   "sites": [
+    "sleeper",
+    "espn"
+   ],
+   "players": 671,
+   "projected": 482
+  },
+  "16": {
+   "sites": [
+    "sleeper",
+    "espn"
+   ],
+   "players": 671,
+   "projected": 484
+  },
+  "17": {
+   "sites": [
+    "sleeper",
+    "espn"
+   ],
+   "players": 671,
+   "projected": 485
+  },
+  "nm_scale": {
+   "QB": 1.03,
+   "RB": 0.861,
+   "WR": 1.085,
+   "TE": 1.13,
+   "K": 1.051,
+   "DST": 1.078
+  }
+ },
+ "scorecard": "week 13: 589 pre-kickoff projections saved",
+ "consensus": {
+  "used": 361,
+  "fallback": 46,
+  "single_source_blend": 35,
+  "out_by_injury": 84,
+  "no_source_zero": 94,
+  "added_from_sites": 4,
+  "added_4plus": [
+   "Chigoziem Okonkwo WAS TE 5.8",
+   "Justin Tucker KC K 8.3"
+  ],
+  "sources_per_player": {
+   "0": 155,
+   "1": 63,
+   "2": 217,
+   "3": 111,
+   "4": 39
+  },
+  "min_sources": 2
+ },
+ "fp_blended": true,
+ "fp_matched": 40,
+ "players": 671,
+ "spread_k": 1.05,
+ "spread_rho": 0.06,
+ "no_games_yet": 1
+}
