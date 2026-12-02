@@ -658,16 +658,24 @@ def fold(n):
 
 
 def last_counts(players):
-    """v1.36 (Wes, Dec 1): our players per (last name, team, position). The last-name fallback in find() is only safe when
-    that combination is unique on OUR side too: Kyle Allen (BUF backup QB, no site line) was matched to Josh Allen by
-    "allen|BUF|QB" and got the starter's projection."""
+    """v1.36 (Wes, Dec 1): first initials of OUR players per (last name, team, position). The last-name fallback in find()
+    is skipped when another of our players there has a DIFFERENT first initial: Kyle Allen (BUF backup QB, no site line)
+    was matched to Josh Allen by "allen|BUF|QB" and got the starter's projection. Same initial = usually the same man
+    under two name forms (Chig / Chigoziem Okonkwo), so that fallback still works."""
     c = {}
     for r in players:
         if not r.get("n") or r.get("p") == "DST":
             continue
-        k = (fold(r["n"]).split(" ")[-1], r.get("t"), r.get("p"))
-        c[k] = c.get(k, 0) + 1
+        f = fold(r["n"])
+        c.setdefault((f.split(" ")[-1], r.get("t"), r.get("p")), set()).add(f[:1])
     return c
+
+
+def other_man(ours, key):
+    """True when another of our players shares this last name + team + position with a different first initial."""
+    last = key[0].split(" ")[-1] if key[0] else ""
+    return bool(ours.get((last, key[1], key[2]), set()) - {key[0][:1]})
+
 
 def load_sources(path):
     j = json.load(open(path))
@@ -775,7 +783,7 @@ def apply_consensus(out, dst, src_file, opp_of=None, playing=None):
         if len(same) == 1:
             return next(iter(same))
         last = key[0].split(" ")[-1] if key[0] else ""
-        if ours.get((last, key[1], key[2]), 0) > 1:          # two of OUR players share it (Josh / Kyle Allen): no guessing
+        if other_man(ours, key):                              # another of OUR players there (Josh / Kyle Allen): no guessing
             return None
         same = by_last.get((last, key[1], key[2]), set())     # nickname (Bill / Jacory, Chig / Chigoziem): last name + team
         return next(iter(same)) if len(same) == 1 else None
@@ -888,7 +896,7 @@ def future_proj(players, src_file):
         if len(same) == 1:
             return next(iter(same))
         last = key[0].split(" ")[-1] if key[0] else ""
-        if ours.get((last, key[1], key[2]), 0) > 1:          # v1.36: Josh / Kyle Allen — no last-name guess
+        if other_man(ours, key):                              # v1.36: Josh / Kyle Allen — no last-name guess
             return None
         same = by_last.get((last, key[1], key[2]), set())
         return next(iter(same)) if len(same) == 1 else None
@@ -933,7 +941,7 @@ def future_extras(players, src_files):
             if len(same) == 1:
                 matched.add(next(iter(same))); continue
             last = key[0].split(" ")[-1] if key[0] else ""
-            if ours.get((last, key[1], pos), 0) > 1:
+            if other_man(ours, key):
                 continue
             same = by_last.get((last, key[1], pos), set())
             if len(same) == 1:

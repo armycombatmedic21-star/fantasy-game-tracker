@@ -31,6 +31,14 @@ jobs:
           mkdir -p out
           python model/run_projections.py || true
           cp projections.json projections-status.json out/ || true
+          python - <<'PY' > out/debug.txt || true
+          import json, glob
+          for f in sorted(glob.glob('fp-cache/*week1[4-7]*.json')):
+              j = json.load(open(f))
+              hits = [(r.get('src'), r.get('name'), r.get('team'), r.get('pos'), {k: v for k, v in (r.get('stats') or {}).items() if v}) for r in j.get('records', [])
+                      if any(n in str(r.get('name', '')).lower() for n in ('aiyuk', 'ty simpson', 'stribling', 'brazzell', 'kyle allen', 'okonkwo'))]
+              print(f, len(j.get('records', [])), hits)
+          PY
       - name: Save results to this test branch only (never main)
         run: |
           mkdir -p fa-out && cp out/* fa-out/ || true
