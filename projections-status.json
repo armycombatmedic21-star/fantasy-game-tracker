@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T15:51:16+00:00",
+ "at": "2026-12-02T05:21:28+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "79",
     "RB": "146",
-    "WR": "231",
+    "WR": "232",
     "TE": "136"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 431,
-   "secs": 3.5,
+   "records": 430,
+   "secs": 4.5,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -59,26 +59,26 @@
   },
   "espn": {
    "ok": true,
-   "records": 376,
+   "records": 374,
    "secs": 0.5,
    "info": {
     "players": 1064,
-    "kept": 376,
+    "kept": 374,
     "dropped": {
      "pos": 0,
-     "team": 327,
-     "no_week_proj": 361
+     "team": 328,
+     "no_week_proj": 362
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 159,
-   "secs": 29.7,
+   "records": 158,
+   "secs": 20.5,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 32
+    "no_projection": 33
    }
   },
   "fp": {
@@ -92,41 +92,42 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Luther Burden III CHI",
-  "Jordan Mason MIN",
-  "Dallas Goedert PHI",
-  "Rome Odunze CHI",
-  "Jacory Croskey-Merritt WAS",
-  "Chase Brown CIN",
-  "Jaylen Waddle DEN",
-  "Kyle McCord MIA",
-  "Mason Rudolph PIT",
-  "Tommy DeVito NE",
-  "Jalen Coker CAR",
-  "Mike Evans SF",
-  "Bryce Young CAR",
-  "Michael Penix Jr. ATL",
-  "DK Metcalf PIT",
-  "Matthew Stafford LA",
-  "Jaylen Warren PIT",
-  "Khalil Shakir BUF",
+  "Quinshon Judkins CLE",
+  "D'Andre Swift CHI",
+  "Jadarian Price SEA",
+  "Rhamondre Stevenson NE",
   "Chris Olave NO",
-  "Rashee Rice KC",
-  "Kyle Monangai CHI",
-  "David Montgomery HOU",
-  "Treylon Burks WAS",
-  "Jakobi Meyers JAX",
-  "Malik Nabers NYG"
+  "Justin Herbert LAC",
+  "George Pickens DAL",
+  "Jalen Coker CAR",
+  "Tyler Allgeier ARI",
+  "Tommy DeVito NE",
+  "Jameson Williams DET",
+  "DJ Moore BUF",
+  "Luther Burden III CHI",
+  "Deebo Samuel Sr. SF",
+  "Chris Rodriguez Jr. JAX",
+  "Samaje Perine CIN",
+  "Jaylen Warren PIT",
+  "Travis Etienne NO",
+  "Jameis Winston NYG",
+  "Bhayshul Tuten JAX",
+  "Bo Nix DEN",
+  "Mason Rudolph PIT",
+  "J.J. McCarthy NYG",
+  "Josh Cameron JAX",
+  "Ladd McConkey LAC"
  ],
  "fp_unmatched_5plus_count": 71,
  "future": {
+  "added_for_future": [],
   "14": {
    "sites": [
     "sleeper",
     "espn"
    ],
    "players": 669,
-   "projected": 453
+   "projected": 449
   },
   "15": {
    "sites": [
@@ -134,7 +135,7 @@
     "espn"
    ],
    "players": 671,
-   "projected": 484
+   "projected": 483
   },
   "16": {
    "sites": [
@@ -142,7 +143,7 @@
     "espn"
    ],
    "players": 671,
-   "projected": 486
+   "projected": 485
   },
   "17": {
    "sites": [
@@ -150,35 +151,35 @@
     "espn"
    ],
    "players": 671,
-   "projected": 488
+   "projected": 486
   },
   "nm_scale": {
-   "QB": 1.048,
-   "RB": 0.889,
-   "WR": 1.054,
-   "TE": 1.175,
-   "K": 1.046,
-   "DST": 1.074
+   "QB": 1.029,
+   "RB": 0.866,
+   "WR": 1.087,
+   "TE": 1.128,
+   "K": 1.048,
+   "DST": 1.076
   }
  },
  "scorecard": "week 13: 589 pre-kickoff projections saved",
  "consensus": {
-  "used": 367,
-  "fallback": 48,
-  "single_source_blend": 37,
-  "out_by_injury": 78,
-  "no_source_zero": 92,
+  "used": 361,
+  "fallback": 46,
+  "single_source_blend": 35,
+  "out_by_injury": 84,
+  "no_source_zero": 94,
   "added_from_sites": 4,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 5.8",
-   "Justin Tucker KC K 7.9"
+   "Justin Tucker KC K 8.3"
   ],
   "sources_per_player": {
-   "0": 151,
-   "1": 62,
-   "2": 218,
-   "3": 114,
-   "4": 40
+   "0": 155,
+   "1": 63,
+   "2": 217,
+   "3": 111,
+   "4": 39
   },
   "min_sources": 2
  },
