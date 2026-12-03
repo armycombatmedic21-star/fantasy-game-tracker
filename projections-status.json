@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T11:27:32+00:00",
+ "at": "2026-12-03T15:24:47+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -9,7 +9,7 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "81",
+    "QB": "82",
     "RB": "146",
     "WR": "232",
     "TE": "135"
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 430,
-   "secs": 3.8,
+   "records": 428,
+   "secs": 3.4,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 254
+    "injury_flags": 274
    }
   },
   "espn": {
    "ok": true,
-   "records": 374,
+   "records": 373,
    "secs": 0.5,
    "info": {
     "players": 1064,
-    "kept": 374,
+    "kept": 373,
     "dropped": {
      "pos": 0,
      "team": 328,
-     "no_week_proj": 362
+     "no_week_proj": 363
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 157,
-   "secs": 23.6,
+   "records": 156,
+   "secs": 32.9,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 34
+    "no_projection": 35
    }
   },
   "fp": {
@@ -87,62 +87,64 @@
   }
  },
  "checks": {
-  "players": 671,
+  "players": 672,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Luther Burden III CHI",
-  "Joe Milton III PHI",
-  "David Montgomery HOU",
-  "Bo Nix DEN",
+  "Deebo Samuel Sr. SF",
   "Kyler Murray MIN",
-  "Samaje Perine CIN",
-  "Cam Ward TEN",
-  "Chimere Dike TEN",
-  "Jalen Coker CAR",
-  "Chris Rodriguez Jr. JAX",
-  "Kirk Cousins MIN",
-  "Omarion Hampton LAC",
-  "Ladd McConkey LAC",
   "Tetairoa McMillan CAR",
   "Tee Higgins CIN",
-  "Michael Penix Jr. ATL",
-  "J.J. McCarthy NYG",
-  "Jameis Winston NYG",
-  "Dak Prescott DAL",
-  "Jakobi Meyers JAX",
-  "Jaylen Warren PIT",
-  "Chris Olave NO",
-  "Rashee Rice KC",
-  "Matthew Stafford LA",
-  "Kyle McCord MIA"
+  "Stefon Diggs WAS",
+  "Baker Mayfield TB",
+  "Quinshon Judkins CLE",
+  "Jacory Croskey-Merritt WAS",
+  "Cam Skattebo NYG",
+  "Tyler Allgeier ARI",
+  "Spencer Rattler NO",
+  "Javonte Williams DAL",
+  "Bo Nix DEN",
+  "Saquon Barkley PHI",
+  "Khalil Shakir BUF",
+  "Ladd McConkey LAC",
+  "Tommy DeVito NE",
+  "Rhamondre Stevenson NE",
+  "Bryce Young CAR",
+  "Jadarian Price SEA",
+  "Jameson Williams DET",
+  "Ollie Gordon II MIA",
+  "Jaylen Waddle DEN",
+  "Josh Cameron JAX",
+  "DK Metcalf PIT"
  ],
- "fp_unmatched_5plus_count": 73,
+ "fp_unmatched_5plus_count": 68,
  "future": {
-  "added_for_future": [],
+  "added_for_future": [
+   "De'Zhaun Stribling SF WR"
+  ],
   "14": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 669,
-   "projected": 449
+   "players": 671,
+   "projected": 448
   },
   "15": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 671,
-   "projected": 483
+   "players": 673,
+   "projected": 481
   },
   "16": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 671,
+   "players": 673,
    "projected": 485
   },
   "17": {
@@ -150,42 +152,42 @@
     "sleeper",
     "espn"
    ],
-   "players": 671,
-   "projected": 486
+   "players": 673,
+   "projected": 487
   },
   "nm_scale": {
-   "QB": 1.034,
-   "RB": 0.867,
-   "WR": 1.081,
-   "TE": 1.13,
-   "K": 1.049,
-   "DST": 1.076
+   "QB": 1.027,
+   "RB": 0.882,
+   "WR": 1.076,
+   "TE": 1.131,
+   "K": 1.046,
+   "DST": 1.078
   }
  },
- "scorecard": "week 13: 589 pre-kickoff projections saved",
+ "scorecard": "week 13: 590 pre-kickoff projections saved",
  "consensus": {
-  "used": 367,
-  "fallback": 60,
-  "single_source_blend": 47,
-  "out_by_injury": 57,
+  "used": 365,
+  "fallback": 58,
+  "single_source_blend": 44,
+  "out_by_injury": 61,
   "no_source_zero": 101,
-  "added_from_sites": 4,
+  "added_from_sites": 5,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 5.8",
-   "Justin Tucker KC K 8.3"
+   "Justin Tucker KC K 8.2"
   ],
   "sources_per_player": {
-   "0": 155,
-   "1": 63,
-   "2": 217,
-   "3": 112,
-   "4": 38
+   "0": 159,
+   "1": 61,
+   "2": 216,
+   "3": 110,
+   "4": 39
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 671,
+ "players": 673,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 1
