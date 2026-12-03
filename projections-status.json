@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T15:24:47+00:00",
+ "at": "2026-12-03T21:12:56+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -9,9 +9,9 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "82",
-    "RB": "146",
-    "WR": "232",
+    "QB": "81",
+    "RB": "145",
+    "WR": "230",
     "TE": "135"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 428,
-   "secs": 3.4,
+   "records": 429,
+   "secs": 4.0,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 274
+    "injury_flags": 280
    }
   },
   "espn": {
@@ -66,15 +66,15 @@
     "kept": 373,
     "dropped": {
      "pos": 0,
-     "team": 328,
-     "no_week_proj": 363
+     "team": 329,
+     "no_week_proj": 362
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 156,
-   "secs": 32.9,
+   "secs": 27.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Deebo Samuel Sr. SF",
-  "Kyler Murray MIN",
-  "Tetairoa McMillan CAR",
-  "Tee Higgins CIN",
-  "Stefon Diggs WAS",
-  "Baker Mayfield TB",
-  "Quinshon Judkins CLE",
-  "Jacory Croskey-Merritt WAS",
+  "Kirk Cousins MIN",
   "Cam Skattebo NYG",
-  "Tyler Allgeier ARI",
-  "Spencer Rattler NO",
+  "Kedon Slovis ARI",
+  "Deebo Samuel Sr. SF",
+  "D'Andre Swift CHI",
+  "Chris Rodriguez Jr. JAX",
+  "C.J. Stroud HOU",
+  "Michael Penix Jr. ATL",
   "Javonte Williams DAL",
-  "Bo Nix DEN",
-  "Saquon Barkley PHI",
-  "Khalil Shakir BUF",
-  "Ladd McConkey LAC",
-  "Tommy DeVito NE",
-  "Rhamondre Stevenson NE",
+  "Omarion Hampton LAC",
   "Bryce Young CAR",
-  "Jadarian Price SEA",
-  "Jameson Williams DET",
-  "Ollie Gordon II MIA",
-  "Jaylen Waddle DEN",
-  "Josh Cameron JAX",
-  "DK Metcalf PIT"
+  "DJ Moore BUF",
+  "J.J. McCarthy NYG",
+  "Tetairoa McMillan CAR",
+  "Rashee Rice KC",
+  "Kyren Williams LA",
+  "Justin Herbert LAC",
+  "Jordan Addison MIN",
+  "Stefon Diggs WAS",
+  "Rome Odunze CHI",
+  "Jameis Winston NYG",
+  "DK Metcalf PIT",
+  "Baker Mayfield TB",
+  "Mason Rudolph PIT",
+  "Kyle Monangai CHI"
  ],
  "fp_unmatched_5plus_count": 68,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 671,
-   "projected": 448
+   "projected": 447
   },
   "15": {
    "sites": [
@@ -156,31 +156,31 @@
    "projected": 487
   },
   "nm_scale": {
-   "QB": 1.027,
-   "RB": 0.882,
-   "WR": 1.076,
-   "TE": 1.131,
-   "K": 1.046,
-   "DST": 1.078
+   "QB": 1.015,
+   "RB": 0.878,
+   "WR": 1.081,
+   "TE": 1.124,
+   "K": 1.04,
+   "DST": 1.091
   }
  },
  "scorecard": "week 13: 590 pre-kickoff projections saved",
  "consensus": {
   "used": 365,
-  "fallback": 58,
-  "single_source_blend": 44,
+  "fallback": 57,
+  "single_source_blend": 43,
   "out_by_injury": 61,
-  "no_source_zero": 101,
+  "no_source_zero": 102,
   "added_from_sites": 5,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 5.8",
+   "Chigoziem Okonkwo WAS TE 5.6",
    "Justin Tucker KC K 8.2"
   ],
   "sources_per_player": {
-   "0": 159,
-   "1": 61,
-   "2": 216,
-   "3": 110,
+   "0": 160,
+   "1": 60,
+   "2": 215,
+   "3": 111,
    "4": 39
   },
   "min_sources": 2
