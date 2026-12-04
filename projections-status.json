@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T10:49:41+00:00",
+ "at": "2026-12-04T13:24:23+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 429,
-   "secs": 3.8,
+   "secs": 3.6,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 372,
-   "secs": 0.7,
+   "secs": 0.4,
    "info": {
     "players": 1064,
     "kept": 372,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 155,
-   "secs": 32.5,
+   "secs": 25.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Bryce Young CAR",
-  "Javonte Williams DAL",
-  "Josh Cameron JAX",
-  "Michael Penix Jr. ATL",
-  "Matthew Stafford LA",
-  "Jameson Williams DET",
-  "Jakobi Meyers JAX",
-  "Jalen Coker CAR",
-  "Baker Mayfield TB",
-  "Saquon Barkley PHI",
-  "Khalil Shakir BUF",
-  "Zach Charbonnet SEA",
-  "Kyle McCord MIA",
+  "Jordan Addison MIN",
   "J.J. McCarthy NYG",
+  "Javonte Williams DAL",
+  "Kyle McCord MIA",
+  "Mason Rudolph PIT",
+  "Stefon Diggs WAS",
+  "David Montgomery HOU",
+  "Deebo Samuel Sr. SF",
+  "DJ Moore BUF",
+  "Rhamondre Stevenson NE",
+  "Tee Higgins CIN",
+  "Jacory Croskey-Merritt WAS",
+  "D'Andre Swift CHI",
+  "Jaylen Warren PIT",
+  "Chase Brown CIN",
+  "Khalil Shakir BUF",
+  "Jakobi Meyers JAX",
   "Rashee Rice KC",
-  "Nico Collins HOU",
-  "Kirk Cousins MIN",
-  "Quinshon Judkins CLE",
+  "Samaje Perine CIN",
+  "Bo Nix DEN",
+  "Jaylen Waddle DEN",
+  "Tommy DeVito NE",
+  "Jalen Coker CAR",
   "Tyler Allgeier ARI",
-  "Tetairoa McMillan CAR",
-  "Chris Olave NO",
-  "Shedeur Sanders CLE",
-  "Aaron Jones MIN",
-  "Joe Milton III PHI",
-  "Kedon Slovis ARI"
+  "Jameson Williams DET"
  ],
  "fp_unmatched_5plus_count": 68,
  "future": {
@@ -156,11 +156,11 @@
    "projected": 487
   },
   "nm_scale": {
-   "QB": 1.018,
+   "QB": 1.016,
    "RB": 0.869,
-   "WR": 1.078,
-   "TE": 1.138,
-   "K": 1.038,
+   "WR": 1.075,
+   "TE": 1.14,
+   "K": 1.039,
    "DST": 1.089
   }
  },
@@ -179,9 +179,9 @@
   "sources_per_player": {
    "0": 161,
    "1": 58,
-   "2": 217,
-   "3": 110,
-   "4": 39
+   "2": 218,
+   "3": 108,
+   "4": 40
   },
   "min_sources": 2
  },
