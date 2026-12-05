@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T21:01:41+00:00",
+ "at": "2026-12-05T22:21:15+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 416,
-   "secs": 3.3,
+   "records": 415,
+   "secs": 4.7,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 268
+    "injury_flags": 265
    }
   },
   "espn": {
    "ok": true,
    "records": 367,
-   "secs": 0.5,
+   "secs": 1.0,
    "info": {
     "players": 1064,
     "kept": 367,
     "dropped": {
      "pos": 0,
-     "team": 328,
-     "no_week_proj": 369
+     "team": 326,
+     "no_week_proj": 371
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 151,
-   "secs": 33.9,
+   "records": 150,
+   "secs": 27.0,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 40
+    "no_projection": 41
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "David Montgomery HOU",
-  "Josh Jacobs GB",
-  "Samaje Perine CIN",
-  "Kyren Williams LA",
-  "Bo Nix DEN",
-  "Khalil Shakir BUF",
-  "Kyle McCord MIA",
-  "Josh Cameron JAX",
-  "Kyle Monangai CHI",
   "Chris Rodriguez Jr. JAX",
-  "Jaylen Waddle DEN",
-  "Travis Etienne NO",
-  "Javonte Williams DAL",
-  "Kirk Cousins MIN",
-  "Ladd McConkey LAC",
-  "Jordan Addison MIN",
-  "Chris Olave NO",
-  "Jakobi Meyers JAX",
-  "Rome Odunze CHI",
-  "Jaylen Warren PIT",
-  "Malik Nabers NYG",
+  "DK Metcalf PIT",
   "Tetairoa McMillan CAR",
-  "Luther Burden III CHI",
-  "Shedeur Sanders CLE",
-  "Dak Prescott DAL"
+  "Tommy DeVito NE",
+  "Rhamondre Stevenson NE",
+  "Stefon Diggs WAS",
+  "George Pickens DAL",
+  "Michael Penix Jr. ATL",
+  "Kyler Murray MIN",
+  "DJ Moore BUF",
+  "Khalil Shakir BUF",
+  "Tyler Allgeier ARI",
+  "Jacory Croskey-Merritt WAS",
+  "Mason Rudolph PIT",
+  "Jaylen Waddle DEN",
+  "D'Andre Swift CHI",
+  "Tee Higgins CIN",
+  "Jordan Addison MIN",
+  "Aaron Jones MIN",
+  "Jameis Winston NYG",
+  "Bo Nix DEN",
+  "Ladd McConkey LAC",
+  "C.J. Stroud HOU",
+  "Blake Corum LA",
+  "Devin Singletary NYG"
  ],
- "fp_unmatched_5plus_count": 69,
+ "fp_unmatched_5plus_count": 68,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 671,
-   "projected": 447
+   "projected": 449
   },
   "15": {
    "sites": [
@@ -137,7 +137,7 @@
     "espn"
    ],
    "players": 673,
-   "projected": 479
+   "projected": 481
   },
   "16": {
    "sites": [
@@ -145,7 +145,7 @@
     "espn"
    ],
    "players": 673,
-   "projected": 483
+   "projected": 485
   },
   "17": {
    "sites": [
@@ -153,23 +153,23 @@
     "espn"
    ],
    "players": 673,
-   "projected": 485
+   "projected": 487
   },
   "nm_scale": {
-   "QB": 1.009,
-   "RB": 0.91,
-   "WR": 1.079,
-   "TE": 1.138,
-   "K": 1.027,
+   "QB": 1.008,
+   "RB": 0.903,
+   "WR": 1.084,
+   "TE": 1.131,
+   "K": 1.025,
    "DST": 1.103
   }
  },
  "scorecard": "week 13: 543 pre-kickoff projections saved",
  "consensus": {
-  "used": 355,
+  "used": 354,
   "fallback": 56,
   "single_source_blend": 43,
-  "out_by_injury": 81,
+  "out_by_injury": 82,
   "no_source_zero": 93,
   "added_from_sites": 5,
   "added_4plus": [
@@ -178,8 +178,8 @@
   ],
   "sources_per_player": {
    "0": 171,
-   "1": 58,
-   "2": 211,
+   "1": 60,
+   "2": 209,
    "3": 106,
    "4": 39
   },
