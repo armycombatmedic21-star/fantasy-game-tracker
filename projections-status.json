@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T03:08:38+00:00",
+ "at": "2026-12-05T21:01:41+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -10,8 +10,8 @@
    "requests": 4,
    "total_available": {
     "QB": "79",
-    "RB": "141",
-    "WR": "224",
+    "RB": "139",
+    "WR": "222",
     "TE": "134"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 416,
-   "secs": 4.1,
+   "secs": 3.3,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 269
+    "injury_flags": 268
    }
   },
   "espn": {
    "ok": true,
    "records": 367,
-   "secs": 1.0,
+   "secs": 0.5,
    "info": {
     "players": 1064,
     "kept": 367,
     "dropped": {
      "pos": 0,
-     "team": 329,
-     "no_week_proj": 368
+     "team": 328,
+     "no_week_proj": 369
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 150,
-   "secs": 27.6,
+   "records": 151,
+   "secs": 33.9,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 41
+    "no_projection": 40
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Matthew Stafford LA",
-  "DK Metcalf PIT",
-  "Samaje Perine CIN",
-  "Kyle Monangai CHI",
-  "Andy Dalton PHI",
-  "Rome Odunze CHI",
-  "Jordan Mason MIN",
-  "Luther Burden III CHI",
-  "Javonte Williams DAL",
-  "Cam Ward TEN",
-  "Jameson Williams DET",
-  "Rashee Rice KC",
-  "Aaron Jones MIN",
   "David Montgomery HOU",
-  "Tetairoa McMillan CAR",
-  "Tyler Allgeier ARI",
-  "C.J. Stroud HOU",
-  "Nico Collins HOU",
-  "Saquon Barkley PHI",
-  "Quinshon Judkins CLE",
-  "Malachi Fields NYG",
+  "Josh Jacobs GB",
+  "Samaje Perine CIN",
+  "Kyren Williams LA",
+  "Bo Nix DEN",
+  "Khalil Shakir BUF",
+  "Kyle McCord MIA",
+  "Josh Cameron JAX",
+  "Kyle Monangai CHI",
+  "Chris Rodriguez Jr. JAX",
+  "Jaylen Waddle DEN",
+  "Travis Etienne NO",
+  "Javonte Williams DAL",
+  "Kirk Cousins MIN",
+  "Ladd McConkey LAC",
+  "Jordan Addison MIN",
+  "Chris Olave NO",
   "Jakobi Meyers JAX",
+  "Rome Odunze CHI",
+  "Jaylen Warren PIT",
   "Malik Nabers NYG",
-  "Tee Higgins CIN",
-  "Kirk Cousins MIN"
+  "Tetairoa McMillan CAR",
+  "Luther Burden III CHI",
+  "Shedeur Sanders CLE",
+  "Dak Prescott DAL"
  ],
  "fp_unmatched_5plus_count": 69,
  "future": {
@@ -156,21 +156,21 @@
    "projected": 485
   },
   "nm_scale": {
-   "QB": 1.015,
-   "RB": 0.909,
-   "WR": 1.093,
-   "TE": 1.148,
-   "K": 1.039,
-   "DST": 1.089
+   "QB": 1.009,
+   "RB": 0.91,
+   "WR": 1.079,
+   "TE": 1.138,
+   "K": 1.027,
+   "DST": 1.103
   }
  },
  "scorecard": "week 13: 543 pre-kickoff projections saved",
  "consensus": {
   "used": 355,
-  "fallback": 54,
-  "single_source_blend": 41,
-  "out_by_injury": 82,
-  "no_source_zero": 94,
+  "fallback": 56,
+  "single_source_blend": 43,
+  "out_by_injury": 81,
+  "no_source_zero": 93,
   "added_from_sites": 5,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 5.6",
