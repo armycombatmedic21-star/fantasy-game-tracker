@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T20:59:57+00:00",
+ "at": "2026-12-06T22:34:36+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 417,
-   "secs": 3.4,
+   "secs": 3.2,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 278
+    "injury_flags": 280
    }
   },
   "espn": {
    "ok": true,
    "records": 368,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
-    "players": 1064,
+    "players": 1066,
     "kept": 368,
     "dropped": {
      "pos": 0,
      "team": 323,
-     "no_week_proj": 373
+     "no_week_proj": 375
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 148,
-   "secs": 35.9,
+   "secs": 31.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Cam Ward TEN",
-  "Rhamondre Stevenson NE",
-  "Tetairoa McMillan CAR",
-  "Kyle McCord MIA",
-  "Carnell Tate TEN",
-  "Kirk Cousins MIN",
-  "Luther Burden III CHI",
-  "J.J. McCarthy NYG",
-  "Trevor Lawrence JAX",
-  "Mason Rudolph PIT",
-  "Ladd McConkey LAC",
-  "Tyler Allgeier ARI",
-  "Travis Etienne NO",
-  "Samaje Perine CIN",
-  "Baker Mayfield TB",
-  "Jaylen Waddle DEN",
+  "Emeka Egbuka TB",
+  "David Montgomery HOU",
+  "C.J. Stroud HOU",
+  "Bryce Young CAR",
   "Joe Milton III PHI",
+  "Tetairoa McMillan CAR",
+  "Rhamondre Stevenson NE",
+  "Blake Corum LA",
+  "Matthew Stafford LA",
+  "Kyle Monangai CHI",
+  "Carnell Tate TEN",
+  "Jacory Croskey-Merritt WAS",
+  "Bo Nix DEN",
+  "Samaje Perine CIN",
+  "D'Andre Swift CHI",
+  "Tyler Allgeier ARI",
+  "DK Metcalf PIT",
+  "Baker Mayfield TB",
+  "Josh Jacobs GB",
+  "Justin Herbert LAC",
+  "Josh Cameron JAX",
   "Saquon Barkley PHI",
   "Spencer Rattler NO",
-  "Stefon Diggs WAS",
-  "Ollie Gordon II MIA",
-  "C.J. Stroud HOU",
-  "Rashee Rice KC",
-  "Bo Nix DEN",
-  "David Montgomery HOU"
+  "Kirk Cousins MIN",
+  "Rashee Rice KC"
  ],
  "fp_unmatched_5plus_count": 64,
  "future": {
@@ -131,7 +131,7 @@
     "espn"
    ],
    "players": 673,
-   "projected": 454
+   "projected": 455
   },
   "15": {
    "sites": [
@@ -158,15 +158,15 @@
    "projected": 494
   },
   "nm_scale": {
-   "QB": 1.009,
-   "RB": 0.9,
-   "WR": 1.081,
-   "TE": 1.129,
+   "QB": 1.01,
+   "RB": 0.898,
+   "WR": 1.075,
+   "TE": 1.133,
    "K": 1.017,
-   "DST": 1.106
+   "DST": 1.104
   }
  },
- "scorecard": "week 13: 256 pre-kickoff projections saved",
+ "scorecard": "week 13: 84 pre-kickoff projections saved",
  "consensus": {
   "used": 358,
   "fallback": 48,
