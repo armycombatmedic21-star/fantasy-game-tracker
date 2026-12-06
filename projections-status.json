@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T00:59:06+00:00",
+ "at": "2026-12-06T07:26:34+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "79",
     "RB": "139",
-    "WR": "222",
+    "WR": "223",
     "TE": "134"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -60,25 +60,25 @@
   "espn": {
    "ok": true,
    "records": 367,
-   "secs": 0.4,
+   "secs": 1.0,
    "info": {
     "players": 1064,
     "kept": 367,
     "dropped": {
      "pos": 0,
-     "team": 325,
-     "no_week_proj": 372
+     "team": 324,
+     "no_week_proj": 373
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 150,
-   "secs": 24.0,
+   "records": 149,
+   "secs": 21.2,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 41
+    "no_projection": 42
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jameis Winston NYG",
-  "Josh Jacobs GB",
-  "Bryce Young CAR",
-  "DK Metcalf PIT",
-  "Mason Rudolph PIT",
-  "Rashee Rice KC",
-  "Kedon Slovis ARI",
-  "Javonte Williams DAL",
-  "Kyle McCord MIA",
-  "DJ Moore BUF",
-  "Chris Olave NO",
   "Malachi Fields NYG",
-  "Kyren Williams LA",
-  "Malik Nabers NYG",
-  "C.J. Stroud HOU",
-  "Patrick Mahomes KC",
-  "J.J. McCarthy NYG",
-  "D'Andre Swift CHI",
-  "Tommy DeVito NE",
-  "Matthew Stafford LA",
-  "Kyle Monangai CHI",
-  "Kirk Cousins MIN",
+  "Tyler Allgeier ARI",
+  "Omarion Hampton LAC",
+  "Chris Rodriguez Jr. JAX",
+  "DK Metcalf PIT",
+  "Jaylen Waddle DEN",
+  "Jacory Croskey-Merritt WAS",
+  "Josh Cameron JAX",
+  "Jameis Winston NYG",
+  "Ollie Gordon II MIA",
   "Jordan Mason MIN",
-  "Samaje Perine CIN",
-  "Luther Burden III CHI"
+  "Kedon Slovis ARI",
+  "Jakobi Meyers JAX",
+  "Chase Brown CIN",
+  "Chris Olave NO",
+  "Rashee Rice KC",
+  "Nico Collins HOU",
+  "Mason Rudolph PIT",
+  "Travis Etienne NO",
+  "Baker Mayfield TB",
+  "Saquon Barkley PHI",
+  "Kyren Williams LA",
+  "Josh Jacobs GB",
+  "Aaron Jones MIN",
+  "Tee Higgins CIN"
  ],
  "fp_unmatched_5plus_count": 67,
  "future": {
@@ -158,12 +158,12 @@
    "projected": 488
   },
   "nm_scale": {
-   "QB": 1.007,
+   "QB": 1.01,
    "RB": 0.897,
    "WR": 1.078,
    "TE": 1.129,
-   "K": 1.022,
-   "DST": 1.104
+   "K": 1.021,
+   "DST": 1.107
   }
  },
  "scorecard": "week 13: 542 pre-kickoff projections saved",
