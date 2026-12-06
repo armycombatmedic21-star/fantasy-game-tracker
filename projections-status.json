@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T22:56:59+00:00",
+ "at": "2026-12-06T23:31:27+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 417,
-   "secs": 3.2,
+   "secs": 3.3,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 281
+    "injury_flags": 282
    }
   },
   "espn": {
    "ok": true,
    "records": 368,
-   "secs": 0.4,
+   "secs": 1.0,
    "info": {
     "players": 1066,
     "kept": 368,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 148,
-   "secs": 29.2,
+   "secs": 32.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "DK Metcalf PIT",
-  "Quinshon Judkins CLE",
-  "Justin Herbert LAC",
-  "Kyler Murray MIN",
-  "Bo Nix DEN",
-  "Tommy DeVito NE",
-  "Josh Jacobs GB",
-  "Rashee Rice KC",
-  "Khalil Shakir BUF",
-  "Cam Ward TEN",
   "Rhamondre Stevenson NE",
-  "Jalen Coker CAR",
-  "Mason Rudolph PIT",
-  "DJ Moore BUF",
-  "Malik Nabers NYG",
   "Kyren Williams LA",
+  "Javonte Williams DAL",
+  "Ollie Gordon II MIA",
+  "Luther Burden III CHI",
+  "DJ Moore BUF",
   "Travis Etienne NO",
-  "Tetairoa McMillan CAR",
-  "Samaje Perine CIN",
-  "J.J. McCarthy NYG",
+  "Quinshon Judkins CLE",
+  "Mason Rudolph PIT",
+  "D'Andre Swift CHI",
+  "George Pickens DAL",
   "David Montgomery HOU",
-  "Jaylen Warren PIT",
+  "Samaje Perine CIN",
+  "C.J. Stroud HOU",
+  "Saquon Barkley PHI",
+  "Omarion Hampton LAC",
+  "Rome Odunze CHI",
   "Joe Milton III PHI",
-  "Trevor Lawrence JAX",
-  "C.J. Stroud HOU"
+  "Kyler Murray MIN",
+  "Devin Singletary NYG",
+  "Carnell Tate TEN",
+  "Spencer Rattler NO",
+  "Jaylen Warren PIT",
+  "Ladd McConkey LAC",
+  "Jacory Croskey-Merritt WAS"
  ],
- "fp_unmatched_5plus_count": 65,
+ "fp_unmatched_5plus_count": 64,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -158,12 +158,12 @@
    "projected": 494
   },
   "nm_scale": {
-   "QB": 1.008,
-   "RB": 0.898,
-   "WR": 1.08,
-   "TE": 1.129,
-   "K": 1.017,
-   "DST": 1.106
+   "QB": 1.01,
+   "RB": 0.901,
+   "WR": 1.077,
+   "TE": 1.128,
+   "K": 1.018,
+   "DST": 1.104
   }
  },
  "scorecard": "week 13: 84 pre-kickoff projections saved",
