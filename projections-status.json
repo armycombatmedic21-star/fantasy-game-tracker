@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T07:26:34+00:00",
+ "at": "2026-12-06T20:59:57+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "79",
-    "RB": "139",
-    "WR": "223",
-    "TE": "134"
+    "QB": "74",
+    "RB": "136",
+    "WR": "220",
+    "TE": "129"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 416,
-   "secs": 3.6,
+   "records": 417,
+   "secs": 3.4,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 264
+    "injury_flags": 278
    }
   },
   "espn": {
    "ok": true,
-   "records": 367,
-   "secs": 1.0,
+   "records": 368,
+   "secs": 0.4,
    "info": {
     "players": 1064,
-    "kept": 367,
+    "kept": 368,
     "dropped": {
      "pos": 0,
-     "team": 324,
+     "team": 323,
      "no_week_proj": 373
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 149,
-   "secs": 21.2,
+   "records": 148,
+   "secs": 35.9,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 42
+    "no_projection": 43
    }
   },
   "fp": {
@@ -87,38 +87,38 @@
   }
  },
  "checks": {
-  "players": 671,
+  "players": 672,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Malachi Fields NYG",
-  "Tyler Allgeier ARI",
-  "Omarion Hampton LAC",
-  "Chris Rodriguez Jr. JAX",
-  "DK Metcalf PIT",
-  "Jaylen Waddle DEN",
-  "Jacory Croskey-Merritt WAS",
-  "Josh Cameron JAX",
-  "Jameis Winston NYG",
-  "Ollie Gordon II MIA",
-  "Jordan Mason MIN",
-  "Kedon Slovis ARI",
-  "Jakobi Meyers JAX",
-  "Chase Brown CIN",
-  "Chris Olave NO",
-  "Rashee Rice KC",
-  "Nico Collins HOU",
+  "Cam Ward TEN",
+  "Rhamondre Stevenson NE",
+  "Tetairoa McMillan CAR",
+  "Kyle McCord MIA",
+  "Carnell Tate TEN",
+  "Kirk Cousins MIN",
+  "Luther Burden III CHI",
+  "J.J. McCarthy NYG",
+  "Trevor Lawrence JAX",
   "Mason Rudolph PIT",
+  "Ladd McConkey LAC",
+  "Tyler Allgeier ARI",
   "Travis Etienne NO",
+  "Samaje Perine CIN",
   "Baker Mayfield TB",
+  "Jaylen Waddle DEN",
+  "Joe Milton III PHI",
   "Saquon Barkley PHI",
-  "Kyren Williams LA",
-  "Josh Jacobs GB",
-  "Aaron Jones MIN",
-  "Tee Higgins CIN"
+  "Spencer Rattler NO",
+  "Stefon Diggs WAS",
+  "Ollie Gordon II MIA",
+  "C.J. Stroud HOU",
+  "Rashee Rice KC",
+  "Bo Nix DEN",
+  "David Montgomery HOU"
  ],
- "fp_unmatched_5plus_count": 67,
+ "fp_unmatched_5plus_count": 64,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,66 +130,66 @@
     "sleeper",
     "espn"
    ],
-   "players": 672,
-   "projected": 448
+   "players": 673,
+   "projected": 454
   },
   "15": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 674,
-   "projected": 482
+   "players": 675,
+   "projected": 489
   },
   "16": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 674,
-   "projected": 486
+   "players": 675,
+   "projected": 492
   },
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 674,
-   "projected": 488
+   "players": 675,
+   "projected": 494
   },
   "nm_scale": {
-   "QB": 1.01,
-   "RB": 0.897,
-   "WR": 1.078,
+   "QB": 1.009,
+   "RB": 0.9,
+   "WR": 1.081,
    "TE": 1.129,
-   "K": 1.021,
-   "DST": 1.107
+   "K": 1.017,
+   "DST": 1.106
   }
  },
- "scorecard": "week 13: 542 pre-kickoff projections saved",
+ "scorecard": "week 13: 256 pre-kickoff projections saved",
  "consensus": {
-  "used": 357,
-  "fallback": 53,
-  "single_source_blend": 40,
-  "out_by_injury": 82,
-  "no_source_zero": 93,
-  "added_from_sites": 4,
+  "used": 358,
+  "fallback": 48,
+  "single_source_blend": 32,
+  "out_by_injury": 94,
+  "no_source_zero": 85,
+  "added_from_sites": 5,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 5.6",
+   "Chigoziem Okonkwo WAS TE 5.5",
    "Justin Tucker KC K 8.2"
   ],
   "sources_per_player": {
-   "0": 174,
-   "1": 54,
-   "2": 212,
-   "3": 106,
+   "0": 179,
+   "1": 48,
+   "2": 211,
+   "3": 108,
    "4": 39
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 674,
+ "players": 675,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 1
