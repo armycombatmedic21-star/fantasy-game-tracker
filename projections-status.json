@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T23:31:27+00:00",
+ "at": "2026-12-07T01:50:58+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -9,9 +9,9 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "74",
-    "RB": "136",
-    "WR": "220",
+    "QB": "73",
+    "RB": "135",
+    "WR": "219",
     "TE": "129"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 417,
-   "secs": 3.3,
+   "records": 415,
+   "secs": 3.4,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 368,
-   "secs": 1.0,
+   "secs": 0.9,
    "info": {
     "players": 1066,
     "kept": 368,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rhamondre Stevenson NE",
-  "Kyren Williams LA",
-  "Javonte Williams DAL",
-  "Ollie Gordon II MIA",
-  "Luther Burden III CHI",
-  "DJ Moore BUF",
-  "Travis Etienne NO",
-  "Quinshon Judkins CLE",
-  "Mason Rudolph PIT",
-  "D'Andre Swift CHI",
-  "George Pickens DAL",
-  "David Montgomery HOU",
-  "Samaje Perine CIN",
-  "C.J. Stroud HOU",
-  "Saquon Barkley PHI",
-  "Omarion Hampton LAC",
-  "Rome Odunze CHI",
-  "Joe Milton III PHI",
-  "Kyler Murray MIN",
+  "Baker Mayfield TB",
+  "Josh Jacobs GB",
+  "Jordan Mason MIN",
+  "J.J. McCarthy NYG",
+  "Malik Nabers NYG",
   "Devin Singletary NYG",
+  "Javonte Williams DAL",
+  "Trevor Lawrence JAX",
+  "Emeka Egbuka TB",
+  "Samaje Perine CIN",
+  "D'Andre Swift CHI",
+  "Tyler Allgeier ARI",
   "Carnell Tate TEN",
-  "Spencer Rattler NO",
-  "Jaylen Warren PIT",
+  "Kyle Monangai CHI",
+  "Konata Mumpfield LA",
+  "Chase Brown CIN",
+  "Matthew Stafford LA",
+  "Khalil Shakir BUF",
+  "Jakobi Meyers JAX",
+  "Ollie Gordon II MIA",
   "Ladd McConkey LAC",
-  "Jacory Croskey-Merritt WAS"
+  "Spencer Rattler NO",
+  "Kyle McCord MIA",
+  "Malachi Fields NYG",
+  "Cam Ward TEN"
  ],
- "fp_unmatched_5plus_count": 64,
+ "fp_unmatched_5plus_count": 65,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -158,20 +158,20 @@
    "projected": 494
   },
   "nm_scale": {
-   "QB": 1.01,
-   "RB": 0.901,
+   "QB": 1.007,
+   "RB": 0.902,
    "WR": 1.077,
-   "TE": 1.128,
-   "K": 1.018,
-   "DST": 1.104
+   "TE": 1.125,
+   "K": 1.016,
+   "DST": 1.105
   }
  },
- "scorecard": "week 13: 84 pre-kickoff projections saved",
+ "scorecard": "week 13: 39 pre-kickoff projections saved",
  "consensus": {
   "used": 358,
-  "fallback": 48,
+  "fallback": 46,
   "single_source_blend": 32,
-  "out_by_injury": 94,
+  "out_by_injury": 96,
   "no_source_zero": 85,
   "added_from_sites": 5,
   "added_4plus": [
@@ -179,8 +179,8 @@
    "Justin Tucker KC K 8.2"
   ],
   "sources_per_player": {
-   "0": 179,
-   "1": 48,
+   "0": 181,
+   "1": 46,
    "2": 211,
    "3": 108,
    "4": 39
