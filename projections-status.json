@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T01:50:58+00:00",
+ "at": "2026-12-07T07:49:10+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 415,
-   "secs": 3.4,
+   "secs": 3.3,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 282
+    "injury_flags": 283
    }
   },
   "espn": {
    "ok": true,
    "records": 368,
-   "secs": 0.9,
+   "secs": 0.4,
    "info": {
     "players": 1066,
     "kept": 368,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 148,
-   "secs": 32.4,
+   "secs": 29.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Baker Mayfield TB",
-  "Josh Jacobs GB",
-  "Jordan Mason MIN",
-  "J.J. McCarthy NYG",
-  "Malik Nabers NYG",
-  "Devin Singletary NYG",
-  "Javonte Williams DAL",
-  "Trevor Lawrence JAX",
-  "Emeka Egbuka TB",
-  "Samaje Perine CIN",
-  "D'Andre Swift CHI",
-  "Tyler Allgeier ARI",
+  "C.J. Stroud HOU",
   "Carnell Tate TEN",
+  "Jaylen Waddle DEN",
+  "Tyler Allgeier ARI",
+  "Mason Rudolph PIT",
+  "Bo Nix DEN",
+  "Rome Odunze CHI",
+  "Kyler Murray MIN",
+  "Kedon Slovis ARI",
+  "Michael Penix Jr. ATL",
+  "Blake Corum LA",
+  "Travis Etienne NO",
+  "Luther Burden III CHI",
+  "J.J. McCarthy NYG",
+  "Javonte Williams DAL",
+  "Bryce Young CAR",
+  "Justin Herbert LAC",
+  "George Pickens DAL",
   "Kyle Monangai CHI",
-  "Konata Mumpfield LA",
-  "Chase Brown CIN",
-  "Matthew Stafford LA",
-  "Khalil Shakir BUF",
-  "Jakobi Meyers JAX",
-  "Ollie Gordon II MIA",
-  "Ladd McConkey LAC",
+  "Rashee Rice KC",
+  "Josh Jacobs GB",
   "Spencer Rattler NO",
-  "Kyle McCord MIA",
-  "Malachi Fields NYG",
-  "Cam Ward TEN"
+  "Samaje Perine CIN",
+  "Cam Ward TEN",
+  "Kyren Williams LA"
  ],
- "fp_unmatched_5plus_count": 65,
+ "fp_unmatched_5plus_count": 63,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -131,7 +131,7 @@
     "espn"
    ],
    "players": 673,
-   "projected": 454
+   "projected": 453
   },
   "15": {
    "sites": [
@@ -139,7 +139,7 @@
     "espn"
    ],
    "players": 675,
-   "projected": 489
+   "projected": 490
   },
   "16": {
    "sites": [
@@ -147,7 +147,7 @@
     "espn"
    ],
    "players": 675,
-   "projected": 492
+   "projected": 493
   },
   "17": {
    "sites": [
@@ -155,15 +155,15 @@
     "espn"
    ],
    "players": 675,
-   "projected": 494
+   "projected": 495
   },
   "nm_scale": {
-   "QB": 1.007,
+   "QB": 1.008,
    "RB": 0.902,
-   "WR": 1.077,
-   "TE": 1.125,
-   "K": 1.016,
-   "DST": 1.105
+   "WR": 1.079,
+   "TE": 1.132,
+   "K": 1.019,
+   "DST": 1.104
   }
  },
  "scorecard": "week 13: 39 pre-kickoff projections saved",
