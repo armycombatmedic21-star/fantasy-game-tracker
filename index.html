@@ -1923,6 +1923,70 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .pknote.pkfan .pkfap{margin:0 4px 0 0;vertical-align:1px}
 .pknote{margin:12px 2px 0;font-size:12px;font-weight:600;color:var(--faint);line-height:1.45;text-align:center}
 @media (prefers-reduced-motion:reduce){.ypeye,.ypeye.opening .lid,.ypeye.opening .eo,.ypeye.opening::after,.ypeye.closing .eo,.ypeye.closing .lid{animation:none}.ypeye.opening .lid{opacity:0}.ypeye.opening .eo{opacity:1;transform:none}}
+/* v1.37.0 (Wes, Dec 8): playoff conference badges on Scoreboard cards (cf*) + Playoffs / Draft Order row (sbpo).
+   Same language as the gold Playoffs banner: dark glass, hairline metal edge, metallic lettering with a slow shine. */
+:root{--afc-m:#e8505f;--afc-rgb:232,80,95;--nfc-m:#5b8cff;--nfc-rgb:91,140,255}
+.cft{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:5;height:24px;padding:0 20px;display:flex;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%)}
+.cft::before{content:"";position:absolute;inset:1.2px;clip-path:polygon(14.2px 0,calc(100% - 14.2px) 0,100% 50%,calc(100% - 14.2px) 100%,14.2px 100%,0 50%)}
+.cft>*{position:relative}
+.cft.afc{background:linear-gradient(90deg,rgba(var(--afc-rgb),.35),#ff9aa5 50%,rgba(var(--afc-rgb),.35))}
+.cft.afc::before{background:radial-gradient(70% 120% at 50% 0,rgba(var(--afc-rgb),.28),transparent 70%),linear-gradient(180deg,#24090f,#0e0609)}
+.cft.nfc{background:linear-gradient(90deg,rgba(var(--nfc-rgb),.35),#a9c6ff 50%,rgba(var(--nfc-rgb),.35))}
+.cft.nfc::before{background:radial-gradient(70% 120% at 50% 0,rgba(var(--nfc-rgb),.30),transparent 70%),linear-gradient(180deg,#0a1330,#060a18)}
+.cft.gold{background:linear-gradient(90deg,rgba(var(--gold-rgb),.4),#ffe9a8 50%,rgba(var(--gold-rgb),.4))}
+.cft.gold::before{background:radial-gradient(70% 120% at 50% 0,rgba(var(--gold-rgb),.22),transparent 70%),linear-gradient(180deg,#1a1608,#0c0b07)}
+.cft.lb{background:linear-gradient(90deg,rgba(160,176,200,.3),#dfe7f3 50%,rgba(160,176,200,.3))}
+.cft.lb::before{background:linear-gradient(180deg,#151b26,#0a0e16)}
+.cft b,.ymx.cfm .yr b{font-size:9.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:cfShine 6s ease-in-out infinite}
+.cft .cfw{letter-spacing:2.4px}
+.cft.afc .cfw,.ymx.cfm .yr.afc .cfw{background-image:linear-gradient(90deg,#e8505f 0%,#ff8e9a 32%,#fff0f2 47%,#ff8e9a 62%,#e8505f 100%);filter:drop-shadow(0 0 6px rgba(var(--afc-rgb),.55))}
+.cft.nfc .cfw,.ymx.cfm .yr.nfc .cfw{background-image:linear-gradient(90deg,#5b8cff 0%,#9ab9ff 32%,#f2f6ff 47%,#9ab9ff 62%,#5b8cff 100%);filter:drop-shadow(0 0 6px rgba(var(--nfc-rgb),.6))}
+.cft .cfr,.ymx.cfm .yr .cfr{background-image:linear-gradient(90deg,#aebbd0 0%,#e9eef6 40%,#fff 50%,#e9eef6 60%,#aebbd0 100%)}
+.cft.gold b,.ymx.cfm .yr.gold b{background-image:linear-gradient(90deg,#c99a2e 0%,#f4c43d 30%,#fff4cf 46%,#f4c43d 62%,#c99a2e 100%);filter:drop-shadow(0 0 6px rgba(var(--gold-rgb),.45))}
+.cft.lb b{background-image:linear-gradient(90deg,#8d9ab0 0%,#d5deea 40%,#fff 50%,#d5deea 60%,#8d9ab0 100%)}
+.cft .cfs,.ymx.cfm .yr .cfs{width:1px;height:11px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.45),transparent)}
+.cft svg{width:11px;height:12px;flex:none}.cft .pocr{width:14px;height:11px}
+@keyframes cfShine{0%,55%{background-position:100% 0}88%,100%{background-position:0 0}}
+#cards>.mc:nth-child(2) .cft b{animation-delay:.9s}#cards>.mc:nth-child(3) .cft b{animation-delay:1.8s}#cards>.mc:nth-child(4) .cft b{animation-delay:2.7s}
+#cards>.mc:nth-child(5) .cft b{animation-delay:3.6s}#cards>.mc:nth-child(6) .cft b{animation-delay:4.5s}
+.mc.cfa,.mc.cfn,.mc.cfx{overflow:visible}
+.mc.lg.cfa{background:radial-gradient(55% 46px at 50% 0,rgba(var(--afc-rgb),.13),transparent 100%),var(--card);border-color:rgba(var(--afc-rgb),.26);box-shadow:inset 0 1px 0 rgba(255,160,170,.10),0 10px 24px rgba(0,0,0,.42)}
+.mc.lg.cfn{background:radial-gradient(55% 46px at 50% 0,rgba(var(--nfc-rgb),.15),transparent 100%),var(--card);border-color:rgba(var(--nfc-rgb),.28);box-shadow:inset 0 1px 0 rgba(170,200,255,.10),0 10px 24px rgba(0,0,0,.42)}
+.mc.lg.cfx.gold{background:radial-gradient(55% 46px at 50% 0,rgba(var(--gold-rgb),.12),transparent 100%),var(--card);border-color:rgba(var(--gold-rgb),.28)}
+.mc.cfa::after,.mc.cfn::after,.mc.cfx::after{content:"";position:absolute;left:-1px;top:18px;bottom:18px;width:2px;border-radius:2px;pointer-events:none}
+.mc.cfa::after{background:linear-gradient(180deg,transparent,var(--afc-m) 25%,#ff9aa5 50%,var(--afc-m) 75%,transparent);box-shadow:0 0 8px rgba(var(--afc-rgb),.55)}
+.mc.cfn::after{background:linear-gradient(180deg,transparent,var(--nfc-m) 25%,#a9c6ff 50%,var(--nfc-m) 75%,transparent);box-shadow:0 0 8px rgba(var(--nfc-rgb),.6)}
+.mc.cfx::after{background:linear-gradient(180deg,transparent,var(--c1) 22%,var(--c1) 46%,var(--c2) 54%,var(--c2) 78%,transparent);box-shadow:0 0 8px rgba(160,160,200,.35)}
+.mc.lg.pinned.cfa,.mc.lg.pinned.cfn,.mc.lg.pinned.cfx{border:1px solid rgba(var(--acc-rgb),.95);background:linear-gradient(180deg,#112540,#0a1626);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.45),0 0 22px rgba(var(--acc-rgb),.28),0 10px 24px rgba(0,0,0,.4)}
+.cfc{display:inline-flex;align-items:center;height:15px;padding:0 5px;margin-right:6px;border-radius:4px;font-size:8.5px;font-weight:800;letter-spacing:1.2px;vertical-align:1px}
+.cfc.afc{color:#ffb3bb;background:linear-gradient(180deg,rgba(var(--afc-rgb),.22),rgba(var(--afc-rgb),.08));box-shadow:inset 0 0 0 1px rgba(var(--afc-rgb),.55)}
+.cfc.nfc{color:#bcd4ff;background:linear-gradient(180deg,rgba(var(--nfc-rgb),.24),rgba(var(--nfc-rgb),.08));box-shadow:inset 0 0 0 1px rgba(var(--nfc-rgb),.6)}
+.mc.mine .ymx.cfm{left:14px;transform:none;padding:0;background:none;clip-path:none;display:flex;height:24px;top:-12px}
+.mc.mine .ymx.cfm::before{display:none}
+.ymx.cfm .yl,.ymx.cfm .yr{position:relative;height:24px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ymx.cfm .yl{padding:0 10px 0 17px;background:rgba(var(--acc-rgb),.55);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.ymx.cfm .yl::before{content:"";position:absolute;inset:1.2px 0 1.2px 1.2px;background:linear-gradient(180deg,#0e1a33,#0a1222);clip-path:polygon(13.2px 0,100% 0,100% 100%,13.2px 100%,0 50%)}
+.ymx.cfm .yl span{position:relative;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#8db6ff}
+.ymx.cfm .yr{padding:0 18px 0 10px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.ymx.cfm .yr::before{content:"";position:absolute;inset:1.2px 1.2px 1.2px 0;clip-path:polygon(0 0,calc(100% - 13.2px) 0,100% 50%,calc(100% - 13.2px) 100%,0 100%)}
+.ymx.cfm .yr>*{position:relative}
+.ymx.cfm .yr.afc{background:linear-gradient(90deg,rgba(var(--afc-rgb),.5),#ff9aa5)}.ymx.cfm .yr.afc::before{background:radial-gradient(80% 120% at 40% 0,rgba(var(--afc-rgb),.28),transparent 70%),linear-gradient(180deg,#24090f,#0e0609)}
+.ymx.cfm .yr.nfc{background:linear-gradient(90deg,rgba(var(--nfc-rgb),.5),#a9c6ff)}.ymx.cfm .yr.nfc::before{background:radial-gradient(80% 120% at 40% 0,rgba(var(--nfc-rgb),.3),transparent 70%),linear-gradient(180deg,#0a1330,#060a18)}
+.ymx.cfm .yr.gold{background:linear-gradient(90deg,rgba(var(--gold-rgb),.5),#ffe9a8)}.ymx.cfm .yr.gold::before{background:linear-gradient(180deg,#1a1608,#0c0b07)}
+.ymx.cfm .yr b{font-size:9px;letter-spacing:1.6px}.ymx.cfm .yr .cfw{letter-spacing:2px}
+.ymx.cfm .yr svg{width:10px;height:11px;flex:none}.ymx.cfm .yr .pocr{width:13px;height:10px}
+.lane .cf.afc{color:#ff8e9a;text-shadow:0 0 8px rgba(var(--afc-rgb),.5)}.lane .cf.nfc{color:#9ab9ff;text-shadow:0 0 8px rgba(var(--nfc-rgb),.55)}
+.sbpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:-4px 0 14px}
+.sbpo button{display:flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}
+.sbpo .po{border:1px solid rgba(var(--gold-rgb),.6);background:radial-gradient(80% 120% at 50% 0,rgba(var(--gold-rgb),.16),transparent 70%),linear-gradient(180deg,#17140a,#0c0b07);box-shadow:inset 0 1px 0 rgba(255,236,170,.12),0 0 16px rgba(var(--gold-rgb),.14)}
+.sbpo .po span{background:linear-gradient(90deg,#e9c25a,#fff1c4 50%,#e9c25a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sbpo .po svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sbpo .dr{border:1px solid rgba(var(--acc-rgb),.5);background:radial-gradient(80% 120% at 50% 0,rgba(var(--acc-rgb),.14),transparent 70%),linear-gradient(180deg,#0e1a33,#0a1222);box-shadow:inset 0 1px 0 rgba(170,200,255,.10)}
+.sbpo .dr svg{width:16px;height:16px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.sbpo i{font-style:normal;color:var(--faint);font-size:17px;line-height:1;margin-top:-2px}
+@media (max-width:370px){ .ymx.cfm .yl span{font-size:8px;letter-spacing:.8px} .ymx.cfm .yr b{font-size:8px;letter-spacing:.9px} .ymx.cfm .yr .cfw{letter-spacing:1.2px} .ymx.cfm .yl{padding:0 7px 0 14px} .ymx.cfm .yr{padding:0 15px 0 7px;gap:5px} .mc.mine .ymx.cfm{left:10px} .cft b{letter-spacing:1.3px} .cft .cfw{letter-spacing:1.6px} .cft{padding:0 16px;gap:6px} .sbpo button{font-size:13.5px;padding:0 10px;gap:6px} }
+@media (prefers-reduced-motion:reduce){ .cft b,.ymx.cfm .yr b{animation:none} }
+
 </style>
 </head>
 <body>
@@ -1994,10 +2058,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.36.1';
+const APP_VERSION = '1.37.0';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.37.0', 'Playoff game cards now show their conference and round at a glance (AFC in red, NFC in blue, the Championship in gold), with AFC games listed first. New Playoffs and Draft Order buttons on the Scoreboard during the playoffs, right under League Analysis.'],
   ['1.36.1', 'Small reliability fix behind the scenes.'],
   ['1.36.0', 'Playoff odds: when a team has nobody healthy at a spot (a QB on IR, a benched kicker), the odds now assume they pick up the best free agent in our league that week. Also fixed a name mix-up that gave a backup QB (Kyle Allen) Josh Allen\u2019s projections.'],
   ['1.35.2', 'The Field: the #1 seeds now say BYE like the other bye teams (tap them to see who they play next).'],
@@ -2720,17 +2785,18 @@ function orderedMatchups(m){
   const rest = m.matchups.filter(function(x){ return x !== mine; });
   const pinIdx = function(x){ const ids = [x.home && x.home.id, x.away && x.away.id]; let b = 1e9; ids.forEach(function(id){ const i = S.pins.indexOf(id); if(i >= 0 && i < b) b = i; }); return b; };
   const ordIdx = function(x){ const ids = [x.home && x.home.id, x.away && x.away.id]; let b = 1e9; ids.forEach(function(id){ const i = S.order.indexOf(id); if(i >= 0 && i < b) b = i; }); return b; };
-  rest.forEach(function(x, i){ x._pin = pinIdx(x) < 1e9; x._p = pinIdx(x); x._o = ordIdx(x); x._i = i; });
+  rest.forEach(function(x, i){ x._pin = pinIdx(x) < 1e9; x._p = pinIdx(x); x._o = ordIdx(x); x._i = i; x._c = cfRank(x); });   // v1.37.0: _c = AFC games first post-season
   if(GSM){   // v1.23.0 Safe Mode: no pins; Indianapolis's game right after your own, then the usual order
     const indy = function(x){ return !!((x.home && String(x.home.id) === GSM_INDY) || (x.away && String(x.away.id) === GSM_INDY)); };
     rest.forEach(function(x){ x._pin = false; x._gi = indy(x); });
-    rest.sort(function(a, b){ if(a._gi !== b._gi) return a._gi ? -1 : 1; if(a._o !== b._o) return a._o - b._o; return a._i - b._i; });
+    rest.sort(function(a, b){ if(a._gi !== b._gi) return a._gi ? -1 : 1; if(a._o !== b._o) return a._o - b._o; if(a._c !== b._c) return a._c - b._c; return a._i - b._i; });
     return { mine: mine, rest: rest, all: mine ? [mine].concat(rest) : rest };
   }
   rest.sort(function(a, b){
     if(a._pin !== b._pin) return a._pin ? -1 : 1;
     if(a._pin) return a._p - b._p;
     if(a._o !== b._o) return a._o - b._o;
+    if(a._c !== b._c) return a._c - b._c;
     return a._i - b._i;
   });
   return { mine: mine, rest: rest, all: mine ? [mine].concat(rest) : rest };
@@ -2843,7 +2909,7 @@ function render(){
   morph(v, html);
   if(S.view === 'match'){ fitPills(); lvFrames(); ijSync(); }
   if(S.view === 'ppe'){ if(isPost()){ bkLines(); pathSync(); } else pqLines(); }
-  lightTabs(S.view === 'ppe' || S.view === 'dro' ? 'standings' : S.view);
+  lightTabs(S.view === 'ppe' || S.view === 'dro' ? ppeFrom() : S.view);
   paintRecBadge();
   if(S.view === 'standings' && S.recBanner && S.recBanner.anim) runShuffle();
   if(chatHook){ try{ chatHook(); }catch(e){} }
@@ -2989,6 +3055,30 @@ function finalWa(la, lb){
   if(la.bleft || lb.bleft) return null;
   return la.bpts > lb.bpts ? 1 : la.bpts < lb.bpts ? 0 : 0.5;
 }
+// v1.37.0 (Wes, Dec 8): playoff cards name their conference and round at a glance (AFC crimson, NFC cobalt, title gold)
+const CF_ROUND = { 14: 'Wild Card', 15: 'Semifinal', 16: 'Final' };
+function cfConf(id){ const s = seedOf(id); return s ? s.div : ''; }
+function cfCrest(c){ const g = c === 'AFC' ? ['#ffc2c8', '#e8505f', '#7d1020'] : ['#cfe0ff', '#5b8cff', '#173a8f'], id = 'cfg' + c;
+  return '<svg viewBox="0 0 12 13" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + g[0] + '"/><stop offset=".5" stop-color="' + g[1] + '"/><stop offset="1" stop-color="' + g[2] + '"/></linearGradient></defs>' +
+    '<path d="M6 .6 11.2 2.4v3.9c0 3.1-2.2 5.3-5.2 6.2C3 11.6.8 9.4.8 6.3V2.4z" fill="url(#' + id + ')"/><path d="M6 .6 11.2 2.4v3.9c0 3.1-2.2 5.3-5.2 6.2C3 11.6.8 9.4.8 6.3V2.4z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".6"/>' +
+    '<path d="m6 3.4.75 1.55 1.7.22-1.24 1.18.31 1.68L6 7.2l-1.52.83.31-1.68-1.24-1.18 1.7-.22z" fill="rgba(10,10,20,.78)"/></svg>'; }
+function cfTag(mt){   // -> { cls, sty, tab (league card), y (joined to "My matchup") }
+  const none = { cls: '', sty: '', tab: '', y: '' };
+  if(!isPost(S.week) || !mt || !mt.home || !mt.away) return none;
+  const W = num(S.week), a = cfConf(mt.home.id), b = cfConf(mt.away.id);
+  if(!a || !b) return none;
+  if(a === b && CF_ROUND[W]){ const c = a.toLowerCase(), inner = cfCrest(a) + '<b class="cfw">' + a + '</b><i class="cfs"></i><b class="cfr">' + CF_ROUND[W] + '</b>';
+    return { cls: a === 'AFC' ? 'cfa' : 'cfn', sty: '', tab: '<span class="cft ' + c + '">' + inner + '</span>', y: '<span class="yr ' + c + '">' + inner + '</span>' }; }
+  if(a === b) return none;
+  const col = function(x){ return x === 'AFC' ? 'var(--afc-m)' : 'var(--nfc-m)'; }, sty = ' style="--c1:' + col(a) + ';--c2:' + col(b) + '"';
+  if(W === PO_LAST) return { cls: 'cfx gold', sty: sty, tab: '<span class="cft gold">' + PO_CROWN + '<b>Championship</b>' + PO_CROWN + '</span>', y: '<span class="yr gold">' + PO_CROWN + '<b>Championship</b></span>' };
+  if(W === PO_FIRST) return { cls: 'cfx', sty: sty, tab: '<span class="cft lb"><b>Loser Bowl</b><i class="cfs"></i><b>Pick #1</b></span>', y: '' };
+  return none;
+}
+function cfChip(t){   // AFC / NFC chip by the record in the two cross-conference games (Loser Bowl, Championship)
+  if(!t || !isPost(S.week)) return ''; const W = num(S.week); if(W !== PO_FIRST && W !== PO_LAST) return '';
+  const d = cfConf(t.id); return d ? '<span class="cfc ' + d.toLowerCase() + '">' + d + '</span>' : ''; }
+function cfRank(x){ if(!isPost(S.week) || !x || !x.home || !x.away) return 2; const a = cfConf(x.home.id), b = cfConf(x.away.id); return a && a === b ? (a === 'AFC' ? 0 : 1) : 2; }
 function card(mt, mine, LM){
   const A = mine && mt.away && mt.away.id === S.team ? mt.away : mt.home, B = A === mt.home ? mt.away : mt.home;
   const la = LM.live[A.id], lb = B ? LM.live[B.id] : null;
@@ -3001,12 +3091,13 @@ function card(mt, mine, LM){
   const chip = function(v){ return !mine && v != null ? '<span class="chip2' + (v > 0.5 ? ' lead' : '') + '">' + sbPct(v, done) + '</span>' : !mine && !done && LDG() ? '<span class="chip2 ldchip">' + ldB(22, 9, 4) + '</span>' : ''; };
   const on = mBegun(A, la, B, lb);
   const gl = (GSM || ANDROID) && !mine;   // v1.24.0 Safe Mode / v1.26.0 all Android: line 1 name + win %, line 2 record · owner (nothing wraps)
-  const tn = function(t, w){ return gl ? '<span class="tn gsmtn"><span class="gl1"><b>' + esc(t ? t.name : 'Open') + (t ? odot(t.id) : '') + '</b>' + chip(w) + '</span><small class="gl2"><span class="gr">' + esc(t ? recOf(t) : '') + '</span>' + (ownerOf(t) ? ' · <span class="go">' + esc(ownerOf(t)) + '</span>' : '') + '</small></span>' :
-    '<span class="tn"><b>' + esc(t ? t.name : 'Open') + (t ? odot(t.id) : '') + '</b>' + chip(w) + '<small>' + esc(t ? recOf(t) : '') + '</small>' + (ownerOf(t) ? '<small class="own">' + esc(ownerOf(t)) + '</small>' : '') + '</span>'; };
+  const tn = function(t, w){ return gl ? '<span class="tn gsmtn"><span class="gl1"><b>' + esc(t ? t.name : 'Open') + (t ? odot(t.id) : '') + '</b>' + chip(w) + '</span><small class="gl2"><span class="gr">' + cfChip(t) + esc(t ? recOf(t) : '') + '</span>' + (ownerOf(t) ? ' · <span class="go">' + esc(ownerOf(t)) + '</span>' : '') + '</small></span>' :
+    '<span class="tn"><b>' + esc(t ? t.name : 'Open') + (t ? odot(t.id) : '') + '</b>' + chip(w) + '<small>' + cfChip(t) + esc(t ? recOf(t) : '') + '</small>' + (ownerOf(t) ? '<small class="own">' + esc(ownerOf(t)) + '</small>' : '') + '</span>'; };
   const row = function(t, p, o, L, pj, w){ return '<div class="trow' + (on && L && L.any && p > o ? ' lead' : '') + '">' + badge(t) + tn(t, w) + '<span class="sc"><b>' + (on ? p : '–') + '</b>' + (pj != null && !done && ADV ? '<small>' + pj.toFixed(1) + '</small>' : !done && LDG() ? '<small class="ldsm">' + ldB(28, 9, 4) + '</small>' : '') + '</span></div>'; };
   const note = engNote();
-  return '<article class="mc ' + (mine ? 'mine' : 'lg') + (pinned ? ' pinned' : '') + '" data-key="' + mt.key + '" data-grp="' + (mine ? 'mine' : pinned ? 'pin' : 'rest') + '" tabindex="0" aria-label="' + esc(A.name + ' versus ' + (B ? B.name : '')) + '">' +
-    (mine ? '<span class="ymx"><b>My matchup</b></span>' : '') + '<div class="mchead">' + (mine ? '' : GSM ? '' :   // v1.23.0 Safe Mode: no pin
+  const TG = cfTag(mt);
+  return '<article class="mc ' + (mine ? 'mine' : 'lg') + (pinned ? ' pinned' : '') + (TG.cls ? ' ' + TG.cls : '') + '"' + TG.sty + ' data-key="' + mt.key + '" data-grp="' + (mine ? 'mine' : pinned ? 'pin' : 'rest') + '" tabindex="0" aria-label="' + esc(A.name + ' versus ' + (B ? B.name : '')) + '">' +
+    (mine ? (TG.y ? '<span class="ymx cfm"><span class="yl"><span>My matchup</span></span>' + TG.y + '</span>' : '<span class="ymx"><b>My matchup</b></span>') : TG.tab) + '<div class="mchead">' + (mine ? '' : GSM ? '' :   // v1.23.0 Safe Mode: no pin
       '<button class="pin" data-pin="' + mt.key + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? 'Unpin' : 'Pin') + ' this game">' + pinSvg() + '</button>') + '</div>' +
     (B ? lfPill(left, done) : '') +   // v1.29.0: every card (all modes): "N LEFT" pill on the top edge, then FINAL
     '<div class="rows">' + row(A, a, b, la, pa, wa) + row(B, b, a, lb, pb, wa == null ? null : 1 - wa) + '</div>' +
@@ -3018,7 +3109,8 @@ function homeView(){
   const LM = liveModel();
   const dw = LM && isDivWeek(LM.model);
   if(POST && S.team && poTopBox()){
-    h += '<div class="larow" data-key="larow">' + (GSM ? '<div class="lasec gsml">Team ' + esc(teamName(S.team)) + '</div>' : '<button class="lasec" id="laBtn">League Analysis<span>›</span></button>') + schBtn() + '</div>' + poTopBox();
+    h += '<div class="larow" data-key="larow">' + (GSM ? '<div class="lasec gsml">Team ' + esc(teamName(S.team)) + '</div>' : '<button class="lasec" id="laBtn">League Analysis<span>›</span></button>') + schBtn() + '</div>' +
+      '<div class="sbpo" data-key="sbpo"><button class="po" id="ppeBtn">' + PO_TROPHY + '<span>Playoffs</span><i aria-hidden="true">›</i></button><button class="dr" id="droBtn">' + PO_LIST + '<span>Draft Order</span><i aria-hidden="true">›</i></button></div>' + poTopBox();   // v1.37.0
   } else if(S.team && stTeams().length){
     const d = divRank(S.team), lr = leagueRank(S.team), po = ENG.res && engineReady() && ENG.res.po ? ENG.res.po[S.team] : null, po0 = ENG.res && ENG.res.po0 ? ENG.res.po0[S.team] : null;
     const delta = po != null && po0 != null ? Math.round(po * 100) - Math.round(po0 * 100) : null;
@@ -3817,7 +3909,7 @@ function poField(W, me){
   h += '<div class="trk"><span class="tfill" style="width:' + ((done17 ? 4 : rd) * 20) + '%"></span>' + [13, 14, 15, 16, 17].map(function(w, i){
     return '<div class="trs ' + (i < rd || done17 ? 'done' : i === rd ? 'now' : '') + '"><i></i><b>' + RSHORT[w] + '</b><small>Wk ' + w + '</small></div>'; }).join('') + '</div>';
   B.sd.divs.forEach(function(d){
-    h += '<div class="lane"><span class="cf">' + esc(d.id) + '</span>' + d.ids.map(function(k){ const x = ST[k];
+    h += '<div class="lane"><span class="cf ' + esc(d.id).toLowerCase() + '">' + esc(d.id) + '</span>' + d.ids.map(function(k){ const x = ST[k];
       return '<button class="coin ' + x.c + (k === me ? ' me' : '') + (k === sel ? ' sel' : '') + '" data-fk="' + k + '" data-key="fk-' + k + '" aria-label="' + esc(teamName(k)) + '"><span class="cl">' + poBadge(k) + '<span class="csd">' + B.sd.seed[k].s + '</span></span><span class="cst">' + esc(x.tag) + '</span></button>'; }).join('') + '</div>';
   });
   const x = ST[sel], s = B.sd.seed[sel], pk = poPick(sel);
@@ -3954,7 +4046,7 @@ function runShuffle(){
 // top, the Championship in the middle, NFC on the bottom) but with real teams, scores and winners — no percentages.
 function bkView(){
   const B = poBracket(), W = num(S.curWeek), me = ADMIN ? (pathTeam() || S.team) : S.team;   // v1.35.0: admin — the picked team
-  let h = '<div class="ppe pq bkp"><div class="mhead pqtop"><button class="back" id="ppeBack">‹ Standings</button><span class="mtitle pqtt">Playoffs</span>' + pathPicker() + '</div>' + poBanner(true);
+  let h = '<div class="ppe pq bkp"><div class="mhead pqtop"><button class="back" id="ppeBack">‹ ' + (ppeFrom() === 'home' ? 'Scoreboard' : 'Standings') + '</button><span class="mtitle pqtt">Playoffs</span>' + pathPicker() + '</div>' + poBanner(true);
   if(!B) return h + '<div class="empty">Getting standings from CBS…</div></div>';
   h += pathCard();   // v1.35.0 (admin): <Team>'s Path
   const sc = function(v){ return v == null ? '' : (Math.round(v * 10) / 10).toFixed(1); };
@@ -4197,7 +4289,7 @@ function bkLines(){
 // v1.34.0: Draft Order page — the real order from the final regular-season standings (Dale's rules); picks 1-2 after the Loser Bowl
 function droView(){
   const D = poDraft(), sd = poSeeds(), me = S.team;
-  let h = '<div class="ppe pq drp"><div class="mhead pqtop"><button class="back" id="droBack">‹ Standings</button><span class="mtitle pqtt">Draft Order</span><span></span></div>';
+  let h = '<div class="ppe pq drp"><div class="mhead pqtop"><button class="back" id="droBack">‹ ' + (ppeFrom() === 'home' ? 'Scoreboard' : 'Standings') + '</button><span class="mtitle pqtt">Draft Order</span><span></span></div>';
   if(!D || !sd) return h + '<div class="empty">Getting standings from CBS…</div></div>';
   h += '<div class="drhd" data-key="drhd"><b>' + (SEASON + 1) + ' Draft Order</b><span>' + (D.lbDone ? 'All 12 picks set' : '10 of 12 picks set · picks 1–2 after the Loser Bowl') + '</span></div>';
   const why = function(id){ const s = sd.seed[id]; return esc(poRec(id)) + ' · ' + ordTxt(s.s) + ' ' + esc(s.div); };
@@ -4420,14 +4512,15 @@ function ppeBtn(){
   return '<div class="pbrow" data-key="pbrow"><button class="ppebtn" id="ppeBtn" data-key="ppebtn">' + PPE_IC + '<span>Playoff Engine</span>' + '<i class="pbc" aria-hidden="true">›</i>' + '</button>' +
     '<button class="ppebtn" id="schBtn2" data-key="schbtn2">' + SCH_IC + '<span>Schedule</span><i class="pbc" aria-hidden="true">›</i></button></div>';   // v1.28.0
 }
+function ppeFrom(){ return PPE.from === 'home' ? 'home' : 'standings'; }   // v1.37.0: opened from the Scoreboard row or from Standings
 function ppeOpen(){
-  PPE.y = window.scrollY || 0; PPE.team = S.team; PPE.on = false; PPE.dd = false; PPE.mode = 'live'; PPE.tko = false;
+  PPE.from = S.view === 'home' ? 'home' : 'standings'; PPE.y = window.scrollY || 0; PPE.team = S.team; PPE.on = false; PPE.dd = false; PPE.mode = 'live'; PPE.tko = false;
   S.view = 'ppe'; try{ history.pushState({ v: 'ppe' }, ''); }catch(e){}
   render(); window.scrollTo(0, 0); saveView(); ppeAsk();
 }
-function ppeClose(){ try{ history.back(); }catch(e){ S.view = 'standings'; render(); } }
+function ppeClose(){ try{ history.back(); }catch(e){ S.view = ppeFrom(); render(); } }
 function droOpen(){   // v1.34.0: Draft Order page (on top of Standings, like the bracket)
-  PPE.y = window.scrollY || 0; S.view = 'dro'; try{ history.pushState({ v: 'dro' }, ''); }catch(e){}
+  PPE.from = S.view === 'home' ? 'home' : 'standings'; PPE.y = window.scrollY || 0; S.view = 'dro'; try{ history.pushState({ v: 'dro' }, ''); }catch(e){}
   render(); window.scrollTo(0, 0); saveView();
 }
 function ppeTeam(){ return PPE.team || S.team; }
@@ -4910,7 +5003,7 @@ window.addEventListener('popstate', function(){
     if(top.dataset.locked === '1'){ try{ history.pushState({ overlay: overlayStack.length }, ''); }catch(e){} return; }   // can't skip choosing a team
     popping = true; closeOverlay(top, true); popping = false; return;
   }
-  if(S.view === 'ppe' || S.view === 'dro'){ S.view = 'standings'; render(); window.scrollTo(0, PPE.y || 0); saveView(); return; }   // v1.16.0: back from the page -> Standings
+  if(S.view === 'ppe' || S.view === 'dro'){ S.view = ppeFrom(); render(); window.scrollTo(0, PPE.y || 0); saveView(); return; }   // v1.16.0 / v1.37.0: back from the page -> where it was opened
   if(S.view !== 'home'){ S.view = 'home'; render(); window.scrollTo(0, 0); }
 });
 const VIEW_MAX_AGE = 4 * 3600000, OFFWEEK_MAX = 10 * 60000;
@@ -5215,7 +5308,7 @@ function gsmSet(on){
   document.documentElement.classList.toggle('gsm', GSM);
   if(GSM && S.view === 'chat') S.view = 'home';          // no Chat tab in Safe Mode
   if(GSM && S.curWeek && S.week !== S.curWeek) snapToCurrentWeek();   // always the current week
-  render(); placeRail(S.view === 'ppe' || S.view === 'dro' ? 'standings' : S.view, true); saveView();
+  render(); placeRail(S.view === 'ppe' || S.view === 'dro' ? ppeFrom() : S.view, true); saveView();
 }
 function gsmTry(){
   if(gsmInput.disabled) return;
@@ -5320,8 +5413,8 @@ $('#tabBar').addEventListener('click', function(e){
     S.curKey = mine ? mine.key : (X && X.list[0] ? X.list[0].key : null); S.open = null;
   }
   if(v === 'standings' && Date.now() - S.stAt > 120000) loadStandings();
-  if(S.view === 'ppe' || S.view === 'dro'){ S.view = 'standings'; try{ history.replaceState({ v: 'standings' }, ''); }catch(e){}   // v1.16.0: the page sits on top of Standings
-    if(v === 'standings'){ render(); window.scrollTo(0, PPE.y || 0); saveView(); return; } }
+  if(S.view === 'ppe' || S.view === 'dro'){ const bk = ppeFrom(); S.view = bk; try{ history.replaceState({ v: bk }, ''); }catch(e){}   // v1.16.0: the page sits on top of Standings (v1.37.0: or the Scoreboard)
+    if(v === bk){ render(); window.scrollTo(0, PPE.y || 0); saveView(); return; } }
   if(v === S.view){ render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   setView(v);
 });

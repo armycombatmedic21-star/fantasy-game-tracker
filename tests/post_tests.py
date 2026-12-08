@@ -111,7 +111,10 @@ for i, t in enumerate(sorted(NAMES)):
     ROS[t] = [('QB', pick('QB', 0)), ('RB', pick('RB', 0)), ('WR', pick('WR', 0)), ('WR', pick('WR', 1)), ('RB', pick('RB', 1)), ('TE', pick('TE', 0)), ('K', pick('K', 0)), ('DST', pick('DST', 0))]
     ROS[t] += [('QB', pick('QB', 1)), ('WR', pick('WR', 2))]
 ROS[11].append(('DST', byp['DST'][12]))   # v1.35.1: a healthy D/ST parked in Dallas's IR slot (no injury tag)
-LATE = int(time.time()) + 4 * 86400
+import datetime
+def fake_dt(W):   # v1.37.0: each test week runs on a fake clock (Wed after that week's Tuesday rollover), so results never depend on today's date
+    return datetime.datetime(2026, 12, 2, 17, 0, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=7 * (W - 13))
+def fake_ms(W): return int(fake_dt(W).timestamp() * 1000)
 def live(w, period=None):
     opp = {}
     if w == 13: opp = {4: 10, 10: 4}
@@ -122,7 +125,7 @@ def live(w, period=None):
             st = 'Active' if j < 8 else ('Injured' if j >= 10 else 'Reserve')
             qbout = t == 7 and slot == 'QB'   # v1.36: Jacksonville has no healthy QB (both on IR) -> best free agent fills it
             if qbout: st = 'Injured'
-            g = {"week": str(w), "quarter": "1", "game_status": "S", "home_game": 0, "game_start_timestamp": str(LATE), "game_start_date_time": "12/6 1:00", "game_start_time": "1:00 pm", "home_score": "0", "away_score": "0", "minutes_remaining": "60", "time_remaining": "15:00", "opponent": "XX", "game_abbr": "NFL_X"}
+            g = {"week": str(w), "quarter": "1", "game_status": "S", "home_game": 0, "game_start_timestamp": str(fake_ms(w) // 1000 + 4 * 86400), "game_start_date_time": "12/6 1:00", "game_start_time": "1:00 pm", "home_score": "0", "away_score": "0", "minutes_remaining": "60", "time_remaining": "15:00", "opponent": "XX", "game_abbr": "NFL_X"}
             pl.append({"id": str(t * 100 + j), "fullname": r['n'], "firstname": r['n'].split()[0], "lastname": r['n'].split()[-1], "position": 'D' if r['p'] == 'DST' else r['p'], "roster_pos": 'D' if slot == 'DST' else slot,
                        "status": st, "pro_team": r['t'], "pro_status": "IR" if qbout else "A", "fpts": 0, "fpts_period": 0, "stats_period": "", "game_info": g, "eligible_positions_display": r['p']})
             if qbout: pl[-1]["icons"] = {"injury": "Knee: Injured Reserve"}
@@ -156,7 +159,7 @@ def wkfin(w):   # this phone saw week w final (Loser Bowl / last week), saved ye
     pts = {t: 150.0 + t for t in NAMES}; opp = {}
     for a, b, sa, sb in PO[w]['games']: pts[a], pts[b] = sa, sb; opp[a], opp[b] = b, a
     teams = {str(t): {"pts": pts[t], "any": True, "bench": 10, "left": 0, "bleft": 0, "opp": str(opp.get(t, '')), "n": 8} for t in NAMES}
-    v = {"teams": teams, "at": int(time.time() * 1000) - 86400000, "sig": json.dumps(teams)}
+    v = {"teams": teams, "at": fake_ms(w) - 86400000, "sig": json.dumps(teams)}
     return "localStorage.setItem('fgt-wkfin-%d', JSON.stringify(%s));" % (w, json.dumps(v))
 shots = '--shots' in sys.argv
 EVAL_SEEDS = "(function(){ const F = window.__fgt; const B = F.poBracket(); return B ? B.sd.divs.map(d => d.ids.join(',')).join('|') : null; })()"
@@ -166,6 +169,7 @@ with sync_playwright() as pw:
         state['W'] = W; state['period'] = period or W
         ctx = br.new_context(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2, user_agent=ua) if ua else br.new_context(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2)
         ctx.route('**/*', route); ctx.add_init_script(INIT + extra)
+        ctx.clock.install(time=fake_dt(W))   # v1.37.0: tests no longer depend on today's date
         pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_timeout(3500)
         return ctx, pg, errs
@@ -201,6 +205,9 @@ with sync_playwright() as pw:
     check('w13 top box: seed 2nd, Next Wk 15, pick 9', 'Wk 15' in txt and 'Champ Odds' in txt, txt[:500])
     check('w13 Dallas detail in Field', 'Wk 15 Semifinal' in txt and 'New England' in txt, txt)
     check('w13 tank engine never shows', 'Tank' not in txt)
+    cf = pg.evaluate("[...document.querySelectorAll('#cards > .mc')].map(e => [...e.querySelectorAll('.cft b')].map(b => b.textContent).join(' ') + '/' + (e.classList.contains('cfa') ? 'a' : e.classList.contains('cfn') ? 'n' : e.classList.contains('cfx') ? 'x' : '-')).join('|')")
+    check('w13 v1.37 Loser Bowl card: silver tab + AFC/NFC chips', cf == 'Loser Bowl Pick #1/x' and pg.evaluate("document.querySelectorAll('#cards .mc .cfc').length") == 2, cf)
+    check('w13 v1.37 Playoffs / Draft Order row under League Analysis', pg.evaluate("!!document.querySelector('#view .larow #laBtn') && !!document.querySelector('#view .larow + .sbpo #ppeBtn') && !!document.querySelector('#view .sbpo #droBtn')"))
     check('w13 champ odds from engine', wait_ti(pg))
     ti = pg.evaluate("(function(){ const t = window.__fgt.ENG.res.pp.ti; return Object.keys(t).reduce((s, k) => s + t[k], 0); })()")
     check('w13 champ odds add up to 100%', abs(ti - 1) < 0.002, ti)
@@ -316,6 +323,9 @@ with sync_playwright() as pw:
     txt = pg.inner_text('#view')
     check('w14 scoreboard: Wild Card + DET/NY gray picks', 'Wild Card' in txt and 'PK 1' in txt and 'PK 2' in txt, txt[:600])
     check('w14 "Division Week" badge never shows', 'Division Week' not in txt)
+    cf = pg.evaluate("[...document.querySelectorAll('#cards > .mc')].map(e => [...e.querySelectorAll('.cft b')].map(b => b.textContent).join(' ') + '/' + (e.classList.contains('cfa') ? 'a' : e.classList.contains('cfn') ? 'n' : e.classList.contains('cfx') ? 'x' : '-')).join('|')")
+    check('w14 v1.37 badges: AFC Wild Card first, then NFC', cf == 'AFC Wild Card/a|NFC Wild Card/n', cf)
+    check('w14 v1.37 Field labels colored', pg.evaluate("document.querySelectorAll('.lane .cf.afc, .lane .cf.nfc').length") == 2)
     if shots: shot(pg, 'w14-scoreboard')
     pg.click('.tabbtn[data-tab="match"]'); pg.wait_for_timeout(900)
     keys = pg.evaluate("(function(){ const m = window.__fgt.weekModel(); return null; })()")
@@ -340,6 +350,23 @@ with sync_playwright() as pw:
     ti = pg.evaluate("window.__fgt.ENG.res.pp.ti")
     check('w15 eliminated teams 0 title odds', all(ti[str(t)] == 0 for t in (12, 2, 4, 10)), ti)
     if shots: pg.wait_for_timeout(500); shot(pg, 'w15-scoreboard')
+    cf = pg.evaluate("[...document.querySelectorAll('#cards > .mc')].map(e => [...e.querySelectorAll('.cft b')].map(b => b.textContent).join(' ') + '/' + (e.classList.contains('cfa') ? 'a' : e.classList.contains('cfn') ? 'n' : e.classList.contains('cfx') ? 'x' : '-')).join('|')")
+    check('w15 v1.37 badges: the other AFC semi first, then 2 NFC', cf == 'AFC Semifinal/a|NFC Semifinal/n|NFC Semifinal/n', cf)
+    ym = pg.evaluate("(function(){ const y = document.querySelector('.mc.mine .ymx.cfm'); return y ? y.textContent.replace(/\\s+/g, ' ').trim() : ''; })()")
+    check('w15 v1.37 my card tab: My matchup + AFC Semifinal', ym == 'My matchupAFCSemifinal' or ym.replace(' ', '') == 'MymatchupAFCSemifinal', ym)
+    pg.click('#view .sbpo #ppeBtn'); pg.wait_for_timeout(1000)
+    check('w15 v1.37 Scoreboard Playoffs button opens the bracket, Back says Scoreboard', pg.evaluate("window.__fgt.S.view") == 'ppe' and 'Scoreboard' in pg.inner_text('#ppeBack'), pg.inner_text('#ppeBack'))
+    pg.click('#ppeBack'); pg.wait_for_timeout(800)
+    check('w15 v1.37 Back from the bracket -> Scoreboard', pg.evaluate("window.__fgt.S.view") == 'home', pg.evaluate("window.__fgt.S.view"))
+    pg.click('#view .sbpo #droBtn'); pg.wait_for_timeout(800)
+    check('w15 v1.37 Draft Order button, Back -> Scoreboard', pg.evaluate("window.__fgt.S.view") == 'dro' and 'Scoreboard' in pg.inner_text('#droBack'))
+    pg.click('#droBack'); pg.wait_for_timeout(800)
+    check('w15 v1.37 back on the Scoreboard', pg.evaluate("window.__fgt.S.view") == 'home')
+    pg.click('.tabbtn[data-tab="standings"]'); pg.wait_for_timeout(700); pg.click('#ppeBtn'); pg.wait_for_timeout(900)
+    check('w15 v1.37 from Standings the bracket still says Back to Standings', 'Standings' in pg.inner_text('#ppeBack'))
+    pg.click('#ppeBack'); pg.wait_for_timeout(700)
+    check('w15 v1.37 Back -> Standings', pg.evaluate("window.__fgt.S.view") == 'standings')
+    pg.click('.tabbtn[data-tab="home"]'); pg.wait_for_timeout(700)
     pg.click('.tabbtn[data-tab="match"]'); pg.wait_for_timeout(900)
     t2 = pg.inner_text('#view')
     check('w15 matchup: stakes line + Game 1 of 4', 'Winner → Wk 16 vs' in t2 and 'Game 1 of 4' in t2, t2[:700])
@@ -361,6 +388,7 @@ with sync_playwright() as pw:
     check('w17 champion = Dallas', pg.evaluate("window.__fgt.poBracket().champ") == '11')
     txt = pg.inner_text('#view')
     check('w17 banner Champions', 'CHAMPIONS' in txt.upper() and 'League Champion' in txt, txt[:400])
+    check('w17 v1.37 my card: gold Championship tab + AFC/NFC chips', pg.evaluate("!!document.querySelector('.mc.mine .ymx.cfm .yr.gold') && document.querySelectorAll('.mc.mine .cfc').length == 2"))
     if shots: shot(pg, 'w17-scoreboard')
     pg.click('.tabbtn[data-tab="standings"]'); pg.wait_for_timeout(900)
     t3 = pg.inner_text('#view')
@@ -381,6 +409,9 @@ with sync_playwright() as pw:
         check(nm + ' no JS errors', not errs, errs)
         sw = pg.evaluate("document.documentElement.scrollWidth")
         check(nm + ' nothing wider than the screen', sw <= size[0], sw)
+        check(nm + ' v1.37 Playoffs / Draft Order row + badges', pg.evaluate("!!document.querySelector('#view .sbpo #ppeBtn') && document.querySelectorAll('#cards .mc .cft').length == 3 && !!document.querySelector('.mc.mine .ymx.cfm')"))
+        ov = pg.evaluate("(function(){ const o = []; document.querySelectorAll('.mc').forEach(c => { const t = c.querySelector('.cft, .ymx.cfm'), p = c.querySelector('.lfp'), n = c.querySelector('.pin'); if(!t) return; const r = t.getBoundingClientRect(); if(p && r.right > p.getBoundingClientRect().left - 2) o.push('pill'); if(n && r.left < n.getBoundingClientRect().right + 2) o.push('pin'); if(r.left < 0 || r.right > innerWidth) o.push('edge'); }); return o.join(','); })()")
+        check(nm + ' v1.37 badge tabs clear the LEFT pill and the pin', ov == '', ov)
         if shots: shot(pg, nm + '-w15-scoreboard')
         for tab in ('match', 'standings'):
             pg.click('.tabbtn[data-tab="%s"]' % tab); pg.wait_for_timeout(800)
