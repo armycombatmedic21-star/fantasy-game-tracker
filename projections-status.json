@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T07:49:10+00:00",
+ "at": "2026-12-08T02:44:31+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 13,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "73",
-    "RB": "135",
-    "WR": "219",
-    "TE": "129"
+    "QB": "72",
+    "RB": "134",
+    "WR": "217",
+    "TE": "128"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 415,
+   "records": 405,
    "secs": 3.3,
    "info": {
     "QB": 355,
@@ -54,7 +54,7 @@
     "TE": 646,
     "K": 157,
     "DST": 28,
-    "injury_flags": 283
+    "injury_flags": 287
    }
   },
   "espn": {
@@ -62,19 +62,19 @@
    "records": 368,
    "secs": 0.4,
    "info": {
-    "players": 1066,
+    "players": 1067,
     "kept": 368,
     "dropped": {
      "pos": 0,
-     "team": 323,
-     "no_week_proj": 375
+     "team": 320,
+     "no_week_proj": 379
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 148,
-   "secs": 29.8,
+   "secs": 30.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -87,40 +87,41 @@
   }
  },
  "checks": {
-  "players": 672,
+  "players": 671,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "C.J. Stroud HOU",
-  "Carnell Tate TEN",
-  "Jaylen Waddle DEN",
-  "Tyler Allgeier ARI",
-  "Mason Rudolph PIT",
-  "Bo Nix DEN",
-  "Rome Odunze CHI",
-  "Kyler Murray MIN",
-  "Kedon Slovis ARI",
   "Michael Penix Jr. ATL",
   "Blake Corum LA",
-  "Travis Etienne NO",
-  "Luther Burden III CHI",
-  "J.J. McCarthy NYG",
-  "Javonte Williams DAL",
-  "Bryce Young CAR",
-  "Justin Herbert LAC",
-  "George Pickens DAL",
+  "David Montgomery HOU",
+  "Chris Rodriguez Jr. JAX",
+  "Devin Singletary NYG",
+  "C.J. Stroud HOU",
+  "Shedeur Sanders CLE",
+  "Rhamondre Stevenson NE",
+  "Malik Nabers NYG",
+  "Jameson Williams DET",
+  "Rome Odunze CHI",
   "Kyle Monangai CHI",
+  "Joe Milton III PHI",
+  "DJ Moore BUF",
   "Rashee Rice KC",
-  "Josh Jacobs GB",
   "Spencer Rattler NO",
-  "Samaje Perine CIN",
+  "Bryce Young CAR",
+  "Kyle McCord MIA",
+  "Justin Herbert LAC",
   "Cam Ward TEN",
-  "Kyren Williams LA"
+  "Carnell Tate TEN",
+  "J.J. McCarthy NYG",
+  "Jaylen Warren PIT",
+  "Jalen Coker CAR",
+  "Samaje Perine CIN"
  ],
- "fp_unmatched_5plus_count": 63,
+ "fp_unmatched_5plus_count": 65,
  "future": {
   "added_for_future": [
+   "Brandon Aiyuk WAS WR",
    "De'Zhaun Stribling SF WR",
    "Isiah Pacheco DET RB",
    "Max Klare LA TE"
@@ -131,7 +132,7 @@
     "espn"
    ],
    "players": 673,
-   "projected": 453
+   "projected": 451
   },
   "15": {
    "sites": [
@@ -139,7 +140,7 @@
     "espn"
    ],
    "players": 675,
-   "projected": 490
+   "projected": 491
   },
   "16": {
    "sites": [
@@ -147,7 +148,7 @@
     "espn"
    ],
    "players": 675,
-   "projected": 493
+   "projected": 495
   },
   "17": {
    "sites": [
@@ -155,33 +156,33 @@
     "espn"
    ],
    "players": 675,
-   "projected": 495
+   "projected": 497
   },
   "nm_scale": {
    "QB": 1.008,
-   "RB": 0.902,
+   "RB": 0.899,
    "WR": 1.079,
-   "TE": 1.132,
-   "K": 1.019,
-   "DST": 1.104
+   "TE": 1.125,
+   "K": 1.018,
+   "DST": 1.103
   }
  },
- "scorecard": "week 13: 39 pre-kickoff projections saved",
+ "scorecard": "week 13: 0 pre-kickoff projections saved",
  "consensus": {
-  "used": 358,
-  "fallback": 46,
+  "used": 357,
+  "fallback": 44,
   "single_source_blend": 32,
-  "out_by_injury": 96,
-  "no_source_zero": 85,
-  "added_from_sites": 5,
+  "out_by_injury": 97,
+  "no_source_zero": 87,
+  "added_from_sites": 4,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 5.5",
    "Justin Tucker KC K 8.2"
   ],
   "sources_per_player": {
-   "0": 181,
-   "1": 46,
-   "2": 211,
+   "0": 183,
+   "1": 45,
+   "2": 210,
    "3": 108,
    "4": 39
   },
