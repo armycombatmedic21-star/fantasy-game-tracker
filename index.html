@@ -2343,10 +2343,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.39.3';
+const APP_VERSION = '1.39.4';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.39.4', 'Small improvements behind the scenes.'],
   ['1.39.3', 'Small improvements behind the scenes.'],
   ['1.39.2', 'Small improvements behind the scenes.'],
   ['1.39.1', 'Small improvements behind the scenes.'],
@@ -5362,9 +5363,12 @@ function nlLoad(force){
   NL.listBusy = true; NL.listAt = Date.now();
   fetch(nlUrl() + '?shallow=true', { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('list ' + r.status); return r.text(); }).then(function(x){ return x ? JSON.parse(x) : null; })
     .then(function(j){
-      const ids = j && typeof j === 'object' ? Object.keys(j).filter(nlIdOk).sort() : [];
-      return Promise.all(ids.slice(-6).filter(function(id){ return !NL.eds[id]; }).map(function(id){
-        return fetch(nlUrl(id), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(e){ if(e && e.id === id) NL.eds[id] = nlNorm(e); }).catch(function(){}); }))
+      const ids = j && typeof j === 'object' ? Object.keys(j).filter(nlIdOk).sort() : [], nw = ids[ids.length - 1];
+      // v1.39.4: the newest edition saved on this phone is checked against the database (its publish time), so a
+      // re-published edition (same id) replaces the old copy
+      const chk = nw && NL.eds[nw] ? fetch(nlUrl(nw + '/at'), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(a){ if(a != null && num(a) !== num(NL.eds[nw].at)) delete NL.eds[nw]; }).catch(function(){}) : Promise.resolve();
+      return chk.then(function(){ return Promise.all(ids.slice(-6).filter(function(id){ return !NL.eds[id]; }).map(function(id){
+        return fetch(nlUrl(id), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(e){ if(e && e.id === id) NL.eds[id] = nlNorm(e); }).catch(function(){}); })); })
         .then(function(){ const was = NL.ids.join(); NL.ids = ids; NL.listOk = !ids.length || !!NL.eds[ids[ids.length - 1]]; nlCache(); if(was !== ids.join()){ render(); nlPaintIfOpen(); } });
     })
     .catch(function(e){ NL.err = String(e && e.message || e); })

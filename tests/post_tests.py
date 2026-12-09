@@ -155,6 +155,7 @@ def route(r):
             if k in state['news']: return r.fulfill(status=401, json={"error": "Permission denied"})
             b = json.loads(r.request.post_data or '{}'); b['at'] = state['clock'] + int((time.time() - state['clock0']) * 1000); state['news'][k] = b; return r.fulfill(json=b)
         if pth.startswith('2026.json'): return r.fulfill(body=json.dumps({k: True for k in state['news']} or None), content_type='application/json')
+        if pth.endswith('/at.json'): return r.fulfill(body=json.dumps((state['news'].get(pth.split('/')[1]) or {}).get('at')), content_type='application/json')
         return r.fulfill(body=json.dumps(state['news'].get(pth.split('/')[1].replace('.json', ''))), content_type='application/json')
     if 'firebaseio.com/fgt/act/' in u:   # v1.38.0: Activity log saves (state['act'] = [path, body]) and reads (state['actdata'])
         if r.request.method == 'PUT':
