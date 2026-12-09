@@ -2343,10 +2343,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.39.2';
+const APP_VERSION = '1.39.3';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.39.3', 'Small improvements behind the scenes.'],
   ['1.39.2', 'Small improvements behind the scenes.'],
   ['1.39.1', 'Small improvements behind the scenes.'],
   ['1.39.0', 'New: The Playoff Newsletter, right under Playoffs and Draft Order on the Scoreboard. A newspaper-style edition on the playoff race: the big picture, this week\u2019s games, news around the league, and a page for every playoff team with its full projected lineup and its road to the title. New editions Tuesday, Thursday, Saturday and Sunday; a gold NEW EDITION tag shows until you read it. Playoffs and Draft Order show a NEW tag until you tap them.'],
@@ -5861,8 +5862,11 @@ function nlCf(id){ const d = (seedOf(id) || {}).div || ''; return d ? '<span cla
 // NEW tags on the Scoreboard's Playoffs / Draft Order buttons (Wes): until this phone taps the button, or 2 app updates later
 function nlTagOn(k){
   if(!isPost()) return false;
-  let v = getLocal('newtag'); if(!v || typeof v !== 'object') v = { vs: [] };
-  if(v.vs.indexOf(APP_VERSION) < 0){ v.vs.push(APP_VERSION); put('newtag', v); }
+  let v = getLocal('newtag'); if(!v || typeof v !== 'object' || !Array.isArray(v.vs)) v = { vs: [] };
+  // v1.39.3: count releases (1.39, 1.40, 1.41 …), not same-night fixes (1.39.1, 1.39.2)
+  const mn = function(x){ return String(x).split('.').slice(0, 2).join('.'); }, vs = [];
+  v.vs.concat([APP_VERSION]).forEach(function(x){ if(vs.indexOf(mn(x)) < 0) vs.push(mn(x)); });
+  if(vs.join() !== v.vs.join()){ v.vs = vs; put('newtag', v); }
   return !v[k] && v.vs.length <= 3;
 }
 function nlTag(k){ return nlTagOn(k) ? '<b class="nlnew" aria-label="New">NEW</b>' : ''; }
