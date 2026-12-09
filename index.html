@@ -2343,10 +2343,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.39.0';
+const APP_VERSION = '1.39.1';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.39.1', 'Small improvements behind the scenes.'],
   ['1.39.0', 'New: The Playoff Newsletter, right under Playoffs and Draft Order on the Scoreboard. A newspaper-style edition on the playoff race: the big picture, this week\u2019s games, news around the league, and a page for every playoff team with its full projected lineup and its road to the title. New editions Tuesday, Thursday, Saturday and Sunday; a gold NEW EDITION tag shows until you read it. Playoffs and Draft Order show a NEW tag until you tap them.'],
   ['1.38.0', 'Small improvements behind the scenes.'],
   ['1.37.0', 'Playoff game cards now show their conference and round at a glance (AFC in red, NFC in blue, the Championship in gold), with AFC games listed first. New Playoffs and Draft Order buttons on the Scoreboard during the playoffs, right under League Analysis.'],
@@ -5271,14 +5272,14 @@ function placeRail(key, jump){
    Playoffs page. Everyone sees it (Safe Mode too), post-season only: a card on the Scoreboard under Playoffs / Draft Order
    opens the edition as a full-screen slide-up sheet. Spec: project doc claude/FGT-Newsletter-Spec.md.
    - Editions: Thu Preview 8:30 AM, Sat Injury Report 7:45 PM, Sun Kickoff ~noon, Tue Final 8:30 AM (ET); Sunday Night +
-     Monday = live editions (Phase 2, NL_LIVE). A Premiere edition on Wed Dec 9.
+     Monday = live editions (Phase 2, NL_LIVE). A Premiere edition on Tue Dec 8, 11 PM.
    - Publishing: the first phone that opens the app after an edition's time (engine finished on new-enough projections)
      writes it ONCE to the chat database /fgt/news/<SEASON>/<id> (rule: write only if it doesn't exist); everyone reads that
      copy. The engine is seeded, so any phone gets the same numbers. Editions are kept and compared with earlier ones.
    - Every number comes from the engine; the text comes from story templates with many variants (anti-repeat over the
      last 4 editions). Teams are "they"; short sentences; never admin / tank / collusion wording. */
 const NL_LIVE = false;   // Phase 2: Sunday Night + Monday live editions
-const NL_START = Date.UTC(2026, 11, 9, 5, 0);   // Wed Dec 9, 00:00 ET: the Premiere edition
+const NL_START = Date.UTC(2026, 11, 9, 4, 0);   // Tue Dec 8, 11:00 PM ET: the Premiere edition (v1.39.1)
 const NL_TY = {
   first: { nm: 'Premiere Edition', sh: 'Premiere' },
   tue: { nm: 'Tuesday Final', sh: 'Final', dow: 2, h: 8, m: 30, rh: 8, rm: 0 },
@@ -5314,7 +5315,7 @@ function nlDaySlots(ms){
   Object.keys(NL_TY).forEach(function(k){ const T = NL_TY[k]; if(T.dow !== e.dow || (T.live && !NL_LIVE)) return;
     const t = nlAt(e.y, e.mo, e.d, T.h, T.m); if(t < NL_START) return;
     out.push({ type: k, t: t, run: nlAt(e.y, e.mo, e.d, T.rh, T.rm), id: dk + '-' + nl2(T.h) + nl2(T.m) + '-' + k }); });
-  if(dk === '2026-12-09') out.push({ type: 'first', t: NL_START, run: 0, id: '2026-12-09-0000-first' });
+  if(dk === '2026-12-08') out.push({ type: 'first', t: NL_START, run: 0, id: '2026-12-08-2300-first' });
   return out.sort(function(a, b){ return a.t - b.t; });
 }
 // the edition that should exist now (latest slot at or before now)

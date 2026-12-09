@@ -416,7 +416,7 @@ with sync_playwright() as pw:
         return False
     ctx, pg, errs = open_app(14)
     wait_ti(pg); pg.wait_for_timeout(1000)
-    SID = '2026-12-09-0000-first'
+    SID = '2026-12-08-2300-first'
     check('v1.39 newsletter: Premiere edition published once (write-once save)', nl_wait(pg, SID), [pg.evaluate("window.__fgt.NL.why"), pg.evaluate("window.__fgt.NL.err"), list(state['news'])])
     E = state['news'].get(SID, {})
     pg.wait_for_timeout(600)
@@ -481,7 +481,7 @@ with sync_playwright() as pw:
     check('v1.39 write-once: a second save of the same edition is refused', code == 401, code)
     # schedule math (Eastern time)
     sch = pg.evaluate("""(function(){ const F = window.__fgt, at = function(y, mo, d, h, mi){ return F.nlAt(y, mo, d, h, mi); }, sl = function(t){ const s = F.nlSlot(t); return s ? s.type : ''; };
-      return [sl(at(2026, 12, 10, 8, 29)), sl(at(2026, 12, 10, 8, 31)), sl(at(2026, 12, 12, 19, 50)), sl(at(2026, 12, 13, 12, 10)), sl(at(2026, 12, 15, 9, 0)), sl(at(2026, 12, 8, 23, 0)),
+      return [sl(at(2026, 12, 10, 8, 29)), sl(at(2026, 12, 10, 8, 31)), sl(at(2026, 12, 12, 19, 50)), sl(at(2026, 12, 13, 12, 10)), sl(at(2026, 12, 15, 9, 0)), sl(at(2026, 12, 8, 22, 0)),
         F.nlNextTxt(at(2026, 12, 9, 12, 0), false), F.nlNextTxt(at(2026, 12, 12, 19, 50), true), F.nlNextTxt(at(2026, 12, 13, 12, 10), false), F.nlNextTxt(at(2026, 12, 15, 7, 0), false),
         at(2026, 12, 10, 8, 30) === Date.UTC(2026, 11, 10, 13, 30), at(2027, 3, 15, 8, 30) === Date.UTC(2027, 2, 15, 12, 30), F.nlSlot(at(2026, 12, 10, 9, 0)).id]; })()""")
     check('v1.39 schedule: slots + next-edition labels in ET (DST-safe)', sch == ['first', 'thu', 'sat', 'kick', 'tue', '', 'Next edition Thu, about 8:30 AM', 'Next edition tomorrow, about noon', 'Next edition Tue, about 8:30 AM', 'Next edition today, about 8:30 AM', True, True, '2026-12-10-0830-thu'], sch)
