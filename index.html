@@ -2343,10 +2343,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.39.1';
+const APP_VERSION = '1.39.2';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.39.2', 'Small improvements behind the scenes.'],
   ['1.39.1', 'Small improvements behind the scenes.'],
   ['1.39.0', 'New: The Playoff Newsletter, right under Playoffs and Draft Order on the Scoreboard. A newspaper-style edition on the playoff race: the big picture, this week\u2019s games, news around the league, and a page for every playoff team with its full projected lineup and its road to the title. New editions Tuesday, Thursday, Saturday and Sunday; a gold NEW EDITION tag shows until you read it. Playoffs and Draft Order show a NEW tag until you tap them.'],
   ['1.38.0', 'Small improvements behind the scenes.'],
@@ -5614,7 +5615,7 @@ function nlWriteStory(F, s, pk, fol){
     function(){ return 'A week ago they sat at ' + nlPc(t.ti - t.d7) + '.'; },
     function(){ return 'They were at ' + nlPc(t.ti - t.d7) + ' a week ago.'; },
     function(){ return 'That’s ' + (t.d7 > 0 ? 'up ' : 'down ') + nlPts(t.d7) + ' points from a week ago.'; }]) : ''; };
-  const quiet = function(t, dir){ return t.mv.some(function(m){ return (m.own ? 1 : -1) * (m.d > 0 ? 1 : -1) === dir; }) ? '' : pk('cause.none', [
+  const quiet = function(t, dir){ return !F.P ? '' : t.mv.some(function(m){ return (m.own ? 1 : -1) * (m.d > 0 ? 1 : -1) === dir; }) ? '' : pk('cause.none', [
     'Nothing on their own roster moved much.', 'Their own projections barely changed.', 'The change came from elsewhere in the bracket.']); };
   const P = function(a){ return a.filter(Boolean); };
   if(s.ty === 'riser' || s.ty === 'faller'){
