@@ -17,8 +17,8 @@
 <title>Game Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap"></noscript>
 <style>
 /* ===================== Fantasy Game Tracker =====================
    One file. Look = approved round 5 mock-up (Pick'em "premium glass", blue accent).
@@ -2022,6 +2022,250 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 .acfoot{margin:12px 4px 0;font-size:11.5px;line-height:1.45;color:var(--faint)}
 @media (max-width:370px){.acrow{column-gap:8px;padding:10px}.acnm b{font-size:14px}.acwhen{font-size:11.5px}.acst{font-size:11.5px}.actile b{font-size:19px}}
 
+/* v1.39.0 (Wes, Dec 8): THE PLAYOFF NEWSLETTER (nl*) — approved mock-up "FGT mock-up · Playoff Newsletter" v3.
+   Scoreboard card .nlt (under Playoffs / Draft Order), gold dot on the Scoreboard tab (.nldot), NEW tags (.nlnew),
+   full-screen slide-up edition .nlov / .nlsheet (same frame as the Schedule sheet). Serif = Newsreader (Georgia fallback). */
+.nlt{--nls:"Newsreader",Georgia,"Times New Roman",serif;position:relative;display:block;width:100%;margin:0 0 14px;padding:14px 15px 13px;text-align:left;border-radius:18px;color:var(--text);
+  background:radial-gradient(90% 70% at 100% 0,rgba(244,196,61,.10),transparent 60%),linear-gradient(180deg,#121c31,#0b1220);border:0;
+  box-shadow:inset 0 0 0 1px rgba(244,196,61,.26),inset 0 1px 0 rgba(255,233,168,.12),0 14px 30px rgba(0,0,0,.45);transition:transform .2s;font-family:var(--font)}
+.nlt>span{display:block}
+.nlt:active{transform:scale(.985)}
+.nlt .nl-mh{display:flex!important;align-items:center;justify-content:space-between;gap:10px}
+.nlt .nl-mh b{font:italic 600 19px/1.1 var(--nls);background:linear-gradient(100deg,#c99a2e,#f4c43d 35%,#fff4cf 50%,#f4c43d 65%,#c99a2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nlt .nl-newp{flex:none;height:22px;padding:0 9px;border-radius:11px;display:flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#1a1302;background:linear-gradient(180deg,#ffe28a,#f4c43d);animation:nlNewp 1.8s ease-in-out infinite}
+@keyframes nlNewp{0%,100%{box-shadow:0 0 0 0 rgba(244,196,61,.55);filter:brightness(1)}50%{box-shadow:0 0 14px 3px rgba(244,196,61,.45);filter:brightness(1.15)}}
+.nlt .nl-rd{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--faint);font-weight:700}
+.nlt .nl-rd svg{width:13px;height:13px}
+.nlt .nl-edl{margin-top:3px;font-size:12px;color:var(--muted);font-weight:600}
+.nlt .nl-rule2{height:4px;margin:9px 0 10px;border-top:1px solid rgba(244,196,61,.35);border-bottom:1px solid rgba(244,196,61,.16)}
+.nlt .nl-hl{font:600 21px/1.18 var(--nls);color:#f3f7fc;text-wrap:balance}
+.nlt .nl-tk{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:11px}
+.nlt .nl-tk>span{display:flex;align-items:center;gap:4px;flex:none;height:26px;padding:0 8px;border-radius:13px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--hair2);font-size:12px;font-weight:700}
+.nlt em,.nlsheet em.nlu,.nlsheet em.nld,.nlsheet em.nlz{font-style:normal;font-size:11.5px;font-weight:700}
+.nlu{color:#3ddc84}.nld{color:#ff5d6c}.nlz{color:var(--faint)}.nle{color:var(--text)}
+.nlt .nl-ft{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--hair);font-size:13px}
+.nlt .nl-ft b{color:var(--gold);font-weight:800;white-space:nowrap}
+.nlt .nl-ft>span{color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nlt.unread{animation:nlRing 2.6s ease-in-out infinite}
+@keyframes nlRing{50%{box-shadow:inset 0 0 0 1px rgba(244,196,61,.55),inset 0 1px 0 rgba(255,233,168,.12),0 14px 30px rgba(0,0,0,.45),0 0 22px rgba(244,196,61,.16)}}
+.nlt.read{background:linear-gradient(180deg,#0f1828,#0b1220);box-shadow:inset 0 0 0 1px var(--hair2),0 10px 24px rgba(0,0,0,.4)}
+.nlt.read .nl-mh b{background:none;color:#9fb1c6}
+.nlt.read .nl-rule2{border-color:var(--hair2);border-bottom-color:var(--hair)}
+.nlt.read .nl-hl{color:#a9bbcf}
+.nlt.read .nl-tk{opacity:.6}
+.nlt.read .nl-ft b.nl-ag{color:var(--muted)}
+/* gold dot on the Scoreboard tab */
+#tabBar .tabbtn.nldot .tabicon{position:relative}
+#tabBar .tabbtn.nldot .tabicon::after{content:'';position:absolute;top:-2px;right:-6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #0e1626,0 0 10px var(--gold);animation:nlPulse 1.8s ease-in-out infinite}
+@keyframes nlPulse{50%{opacity:.35}}
+/* NEW tags (Playoffs / Draft Order) */
+.sbpo button{position:relative;overflow:visible}
+.sbpo button>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nlnew{position:absolute;top:-8px;right:12px;height:17px;padding:0 6px;border-radius:9px;display:flex;align-items:center;font-size:9px;font-weight:800;letter-spacing:1px;color:#1a1302;background:linear-gradient(180deg,#ffe28a,#f4c43d);box-shadow:0 0 0 2px #060b16;animation:nlNewp 1.8s ease-in-out infinite;pointer-events:none;-webkit-text-fill-color:#1a1302}
+/* the edition sheet */
+.nlov{background:rgba(2,5,12,.72);align-items:stretch;transition:opacity .24s ease .16s,visibility 0s linear .46s}
+.nlov.show{transition:opacity .22s ease,visibility 0s linear 0s}
+.sheet.nlsheet{--nls:"Newsreader",Georgia,"Times New Roman",serif;height:100%;max-height:none;max-width:480px;border:0;border-radius:0;box-shadow:none;padding:0 0 calc(10px + env(safe-area-inset-bottom,0px));
+  background:#060b16;background-image:linear-gradient(180deg,#0b1529 0,#060b16 420px);background-repeat:no-repeat;transform:translateY(100%);transition:transform .34s cubic-bezier(.55,0,.8,.3);scroll-behavior:auto}
+.overlay.show .sheet.nlsheet{transform:none;transition:transform .46s cubic-bezier(.16,1,.3,1)}
+.sheet.nlsheet::before{display:none}
+html.ios .sheet.nlsheet{max-height:none}
+.nlsheet .nlhd{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 6px 0;background:rgba(6,11,22,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
+.nlsheet .nlhd button{height:44px;padding:0 10px;font-size:15px;font-weight:700;color:var(--acc);background:none;border:0;font-family:var(--font)}
+.nlsheet .nlhd .nl-t{font:italic 600 16px var(--nls);color:var(--gold)}
+.nlsheet .nlnav{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:3;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;background:rgba(6,11,22,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
+.nlsheet .nlnav::-webkit-scrollbar{display:none}
+.nlsheet .nlnav button{flex:none;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:700;color:var(--muted);background:none;border:0;box-shadow:inset 0 0 0 1px var(--hair2);font-family:var(--font)}
+.nlsheet .nlnav button.nl-on{color:#0b1220;background:var(--gold);box-shadow:none}
+.nlsheet .nl-mast{padding:22px 18px 4px;text-align:center}
+.nlsheet .nl-mast .nl-lg{font-size:12px;font-weight:700;color:var(--muted)}
+.nlsheet .nl-mast h1{margin:8px 0 0;font:700 44px/.98 var(--nls);letter-spacing:-.5px;background:linear-gradient(100deg,#b8862a 0%,#f4c43d 30%,#fff6d8 46%,#f4c43d 60%,#b8862a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nlFoil 7s ease-in-out infinite}
+@keyframes nlFoil{0%,60%{background-position:100% 0}90%,100%{background-position:0 0}}
+.nlsheet .nl-mast .nl-rl{height:5px;margin:14px 0 0;border-top:1.5px solid rgba(244,196,61,.55);border-bottom:1px solid rgba(244,196,61,.25)}
+.nlsheet .nl-mast .nl-rl.nl-b{margin-top:8px}
+.nlsheet .nl-ed{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;padding:8px 0 0;font-size:12.5px;color:var(--muted)}
+.nlsheet .nl-ed b{color:var(--text);font-weight:700}
+.nlsheet .nl-nx{margin:10px auto 0;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:14px;background:rgba(244,196,61,.08);box-shadow:inset 0 0 0 1px rgba(244,196,61,.25);font-size:12.5px;color:#f1dc9b}
+.nlsheet .nl-nx svg{width:13px;height:13px}
+.nlsheet .nl-since{margin:14px 16px 0;padding:11px 13px;border-radius:14px;background:linear-gradient(90deg,rgba(255,93,108,.10),rgba(255,93,108,.02));box-shadow:inset 0 0 0 1px rgba(255,93,108,.35)}
+.nlsheet .nl-since .nl-sh b{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#ffb3bb}
+.nlsheet .nl-since .nl-sh b i{width:7px;height:7px;border-radius:50%;background:#ff5d6c;box-shadow:0 0 8px #ff5d6c;animation:nlPulse 1.8s infinite}
+.nlsheet .nl-since .nl-si{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:8px;font-size:14px;line-height:1.4}
+.nlsheet .nl-since time{font-size:12px;font-weight:700;color:var(--faint);padding-top:1px;white-space:nowrap}
+.nlsheet .nl-since s{color:var(--faint)}
+.nlsheet .nl-since .nl-si b{color:#fff}
+.nlsheet .nl-mine{display:flex;align-items:center;gap:10px;margin:14px 16px 0;padding:10px 12px;border-radius:14px;background:var(--card);border:0;box-shadow:inset 0 0 0 1px var(--hair2);width:calc(100% - 32px);text-align:left;color:var(--text);font-family:var(--font)}
+.nlsheet .nl-mine .nl-tx{flex:1;font-size:13.5px;color:var(--muted)}
+.nlsheet .nl-mine .nl-tx b{color:var(--text)}
+.nlsheet .nl-mine .nl-go{font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap}
+.nlsheet .nl-sec{padding:26px 18px 6px;scroll-margin-top:100px}
+.nlsheet .nl-kick{display:flex;align-items:center;gap:10px;font:600 14px var(--nls);font-variant:small-caps;letter-spacing:.6px;color:var(--gold)}
+.nlsheet .nl-kick::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(244,196,61,.4),transparent)}
+.nlsheet .nl-lead h2{margin:10px 0 0;font:600 31px/1.08 var(--nls);letter-spacing:-.3px;color:#f5f8fc;text-wrap:balance}
+.nlsheet .nl-deck{margin:10px 0 0;font:italic 400 18px/1.4 var(--nls);color:#b9cbe0;text-wrap:pretty}
+.nlsheet .nl-by{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:12.5px;color:var(--faint)}
+.nlsheet .nl-by i{width:18px;height:1px;background:var(--faint);flex:none}
+.nlsheet .nl-body p{margin:14px 0 0;font:400 17.5px/1.58 var(--nls);color:#d7e2ee;text-wrap:pretty}
+.nlsheet .nl-body p:first-child::first-letter{float:left;font:700 58px/.8 var(--nls);margin:7px 8px 0 0;color:var(--gold)}
+.nlsheet .nl-body b{color:#fff;font-weight:600}
+.nlsheet .nl-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0}
+.nlsheet .nl-tile{padding:11px 10px 10px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair2)}
+.nlsheet .nl-tile b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.1;color:#fff}
+.nlsheet .nl-tile b.nlu{color:#3ddc84}.nlsheet .nl-tile b.nld{color:#ff5d6c}
+.nlsheet .nl-tile span{display:block;margin-top:4px;font-size:12px;line-height:1.3;color:var(--muted)}
+.nlsheet .nl-board{margin:20px 0 0;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair2),0 14px 30px rgba(0,0,0,.35);overflow:hidden}
+.nlsheet .nl-bh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 14px 10px;border-bottom:1px solid var(--hair)}
+.nlsheet .nl-bh h3{margin:0;font:600 19px/1.1 var(--nls);color:#fff}
+.nlsheet .nl-bh small{font-size:12px;color:var(--faint);text-align:right;line-height:1.35}
+.nlsheet .nl-or{display:grid;grid-template-columns:18px 30px minmax(0,1fr) 58px 60px;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--hair)}
+.nlsheet .nl-or:last-child{border-bottom:0}
+.nlsheet .nl-or .nl-rk{font-size:12px;font-weight:700;color:var(--faint);text-align:center}
+.nlsheet .nl-or .nl-nm{font-size:14.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nlsheet .nl-or .nl-sub{font-size:11.5px;color:var(--faint);font-weight:600;white-space:nowrap}
+.nlsheet .nlbar{position:relative;height:5px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.05);overflow:hidden}
+.nlsheet .nlbar i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.nlsheet .nl-or .nl-pc{text-align:right}
+.nlsheet .nl-or .nl-pc b{display:block;font-size:16px;font-weight:800;color:#fff}
+.nlsheet .nl-or svg.nlsp{width:60px;height:26px;overflow:visible}
+.nlsheet .nl-or.nl-you{background:linear-gradient(90deg,rgba(244,196,61,.08),transparent 70%)}
+.nlsheet .nl-or.nl-you .nl-nm::after{content:" · you";font-size:11px;color:var(--gold);font-weight:700}
+.nlsheet .badge{width:30px;height:30px;border-radius:50%;font-size:9.5px}
+.nlsheet .badge.nl-lg{width:52px;height:52px;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.nlcf{display:inline-block;padding:0 4px;margin-right:4px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.8px;vertical-align:1px;line-height:1.5}
+.nlcf.afc{color:#ffb3bb;background:rgba(232,80,95,.16);box-shadow:inset 0 0 0 1px rgba(232,80,95,.5)}
+.nlcf.nfc{color:#bcd4ff;background:rgba(91,140,255,.16);box-shadow:inset 0 0 0 1px rgba(91,140,255,.55)}
+.nlsheet .nl-note{margin:10px 2px 0;font-size:12.5px;color:var(--faint);line-height:1.45}
+.nlsheet .nl-note.nl-top{margin-top:8px}
+.nlsheet .nl-conf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.nlsheet .nl-cc{padding:12px 11px;border-radius:16px;background:var(--card)}
+.nlsheet .nl-cc.afc{box-shadow:inset 0 0 0 1px rgba(232,80,95,.3);background:radial-gradient(90% 60px at 50% 0,rgba(232,80,95,.12),transparent),var(--card)}
+.nlsheet .nl-cc.nfc{box-shadow:inset 0 0 0 1px rgba(91,140,255,.32);background:radial-gradient(90% 60px at 50% 0,rgba(91,140,255,.14),transparent),var(--card)}
+.nlsheet .nl-cc h4{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.nlsheet .nl-cc h4 b{font-weight:800}
+.nlsheet .nl-cc.afc h4 b{color:#ff8e9a}.nlsheet .nl-cc.nfc h4 b{color:#9ab9ff}
+.nlsheet .nl-cr{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 6px;align-items:center;margin-top:7px}
+.nlsheet .nl-cr span{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nlsheet .nl-cr b{font-size:13px;font-weight:800;text-align:right;color:#fff}
+.nlsheet .nl-cr i{grid-column:1/-1;height:4px;border-radius:2px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.nlsheet .nl-cr i u{position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.nlsheet .nl-cc.afc .nl-cr i u{background:linear-gradient(90deg,#8e1424,#e8505f)}
+.nlsheet .nl-cc.nfc .nl-cr i u{background:linear-gradient(90deg,#1b3c94,#5b8cff)}
+/* this week: game cards (the v1.37 conference tab look) */
+.nlsheet .nl-gcard{--nlc:#e8505f;position:relative;margin:24px 0 0;padding:20px 14px 12px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair2),0 12px 26px rgba(0,0,0,.38)}
+.nlsheet .nl-gcard.afc{background:radial-gradient(55% 50px at 50% 0,rgba(232,80,95,.14),transparent),var(--card);box-shadow:inset 0 0 0 1px rgba(232,80,95,.28),0 12px 26px rgba(0,0,0,.38)}
+.nlsheet .nl-gcard.nfc{--nlc:#5b8cff;background:radial-gradient(55% 50px at 50% 0,rgba(91,140,255,.16),transparent),var(--card);box-shadow:inset 0 0 0 1px rgba(91,140,255,.3),0 12px 26px rgba(0,0,0,.38)}
+.nlsheet .nl-tab{position:absolute;top:-12px;left:50%;transform:translateX(-50%);height:24px;padding:0 20px;display:flex;align-items:center;gap:7px;white-space:nowrap;clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%);background:linear-gradient(90deg,rgba(244,196,61,.35),#ffe9a8 50%,rgba(244,196,61,.35))}
+.nlsheet .nl-tab::before{content:"";position:absolute;inset:1.2px;clip-path:polygon(14.2px 0,calc(100% - 14.2px) 0,100% 50%,calc(100% - 14.2px) 100%,14.2px 100%,0 50%);background:linear-gradient(180deg,#1d1606,#0c0a04)}
+.nlsheet .nl-tab>*{position:relative}
+.nlsheet .nl-tab.afc{background:linear-gradient(90deg,rgba(232,80,95,.35),#ff9aa5 50%,rgba(232,80,95,.35))}
+.nlsheet .nl-tab.afc::before{background:radial-gradient(70% 120% at 50% 0,rgba(232,80,95,.28),transparent 70%),linear-gradient(180deg,#24090f,#0e0609)}
+.nlsheet .nl-tab.nfc{background:linear-gradient(90deg,rgba(91,140,255,.35),#a9c6ff 50%,rgba(91,140,255,.35))}
+.nlsheet .nl-tab.nfc::before{background:radial-gradient(70% 120% at 50% 0,rgba(91,140,255,.3),transparent 70%),linear-gradient(180deg,#0a1330,#060a18)}
+.nlsheet .nl-tab b{font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold)}
+.nlsheet .nl-tab.afc .nl-c{color:#ff9aa5}.nlsheet .nl-tab.nfc .nl-c{color:#a9c6ff}.nlsheet .nl-tab .nl-r{color:#e9eef6}
+.nlsheet .nl-tab .nl-sep{width:1px;height:11px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.45),transparent)}
+.nlsheet .nl-gt{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0}
+.nlsheet .nl-gt .nl-n{font-size:15.5px;font-weight:700;color:#fff}
+.nlsheet .nl-gt .nl-s{font-size:12px;color:var(--faint);font-weight:600}
+.nlsheet .nl-gt .nl-w{font-size:22px;font-weight:800;letter-spacing:-.4px;color:#fff}
+.nlsheet .nl-gt.nl-lo .nl-w{color:var(--muted);font-weight:700}
+.nlsheet .nl-split{display:flex;height:6px;margin:6px 0 10px;border-radius:3px;overflow:hidden;gap:2px}
+.nlsheet .nl-split i{border-radius:3px}
+.nlsheet .nl-gf{display:flex;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--muted)}
+.nlsheet .nl-gf b{color:var(--text)}
+.nlsheet .nl-gf span:last-child{white-space:nowrap}
+.nlsheet .nl-setl{margin:20px 0 0;padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair2)}
+.nlsheet .nl-setl h4{margin:0 0 4px;font:600 16px var(--nls);color:#fff}
+.nlsheet .nl-sr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--hair);font-size:13.5px;color:var(--text)}
+.nlsheet .nl-setl h4+.nl-sr{border-top:0}
+.nlsheet .nl-sr .nl-m{flex:1;min-width:0}
+.nlsheet .nl-sr .nl-m small{display:block;font-size:12px;color:var(--faint)}
+.nlsheet .nl-sr b{font-weight:800;white-space:nowrap}
+.nlsheet .nl-rest{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12.5px;color:var(--faint);align-items:center}
+.nlsheet .nl-rest>span{display:flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 4px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--hair2);color:var(--muted);font-weight:700}
+.nlsheet .nl-rest .badge{width:20px;height:20px;font-size:7px}
+/* around the league */
+.nlsheet .nl-brief{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.nlsheet .nl-brief:last-child{border-bottom:0}
+.nlsheet .nl-brief .nl-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(244,196,61,.08);box-shadow:inset 0 0 0 1px rgba(244,196,61,.22);color:var(--gold)}
+.nlsheet .nl-brief .nl-ic svg{width:17px;height:17px}
+.nlsheet .nl-brief h5{margin:0;font:600 17px/1.2 var(--nls);color:#f1f5fa}
+.nlsheet .nl-brief p{margin:4px 0 0;font:400 16px/1.5 var(--nls);color:#c9d6e4}
+/* team desk */
+.nlsheet .nl-pick{position:relative;display:flex;gap:8px;margin:12px -18px 0;padding:4px 18px 10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:18px;scrollbar-width:none}
+.nlsheet .nl-pick::-webkit-scrollbar{display:none}
+.nlsheet .nl-pick .nl-grp{flex:none;align-self:center;font-size:10.5px;font-weight:800;letter-spacing:1px;padding:0 2px}
+.nlsheet .nl-pick .nl-grp.afc{color:#ff8e9a}.nlsheet .nl-pick .nl-grp.nfc{color:#9ab9ff}
+.nlsheet .nlchip{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;padding:8px 0 7px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1px var(--hair2);background:rgba(255,255,255,.02);color:var(--muted);font-family:var(--font);transition:background .2s,box-shadow .2s}
+.nlsheet .nlchip>span:not(.badge){font-size:11.5px;font-weight:700;color:var(--muted)}
+.nlsheet .nlchip.nl-on{background:rgba(244,196,61,.10);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.nlsheet .nlchip.nl-on>span:not(.badge){color:var(--gold)}
+.nlsheet .nlchip>span.nl-you{font-size:9.5px;font-weight:800;color:var(--gold);margin-top:-3px}
+.nlsheet .nl-tp{border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair2),0 14px 30px rgba(0,0,0,.35);overflow:hidden;transition:opacity .2s}
+.nlsheet .nl-tp.nl-fade{opacity:0}
+.nlsheet .nl-thd{position:relative;padding:16px 14px 14px;background:radial-gradient(80% 120% at 0 0,var(--tc),transparent 70%)}
+.nlsheet .nl-thd .nl-top{display:flex;align-items:center;gap:12px;padding-right:76px}
+.nlsheet .nl-thd h3{margin:0;font:700 26px/1.05 var(--nls);color:#fff}
+.nlsheet .nl-thd .nl-meta{margin-top:3px;font-size:12.5px;color:var(--muted);font-weight:600}
+.nlsheet .nl-thd .nl-meta .nl-yt{color:var(--gold)}
+.nlsheet .nl-thd .nl-nav{position:absolute;top:12px;right:10px;display:flex;gap:4px}
+.nlsheet .nl-thd .nl-nav button{width:34px;height:34px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px var(--hair2);color:var(--muted);font-size:17px;font-weight:700;background:rgba(6,11,22,.4);font-family:var(--font)}
+.nlsheet .nl-big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:end;margin-top:14px}
+.nlsheet .nl-big .nl-v{font-size:42px;font-weight:800;letter-spacing:-1.2px;line-height:.95;color:#fff}
+.nlsheet .nl-big .nl-v small{font-size:22px;letter-spacing:0}
+.nlsheet .nl-big .nl-l{font-size:12.5px;color:var(--muted);line-height:1.4;padding-bottom:3px}
+.nlsheet .nl-big .nl-l b{font-weight:800;color:#fff}
+.nlsheet .nl-big svg{grid-column:1/-1;width:100%;height:44px;margin-top:6px;overflow:visible}
+.nlsheet .nl-tb{padding:4px 14px 16px}
+.nlsheet .nl-tb h4{margin:14px 0 0;font:600 23px/1.15 var(--nls);color:#f5f8fc;text-wrap:balance}
+.nlsheet .nl-tb p{margin:10px 0 0;font:400 17px/1.56 var(--nls);color:#d3dfeb;text-wrap:pretty}
+.nlsheet .nl-sub2{margin:20px 0 8px;font:600 14px var(--nls);font-variant:small-caps;letter-spacing:.5px;color:var(--gold)}
+.nlsheet .nl-road{position:relative;padding-left:22px}
+.nlsheet .nl-road::before{content:"";position:absolute;left:7px;top:8px;bottom:12px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(244,196,61,.12))}
+.nlsheet .nl-st{position:relative;padding:2px 0 14px}
+.nlsheet .nl-st::before{content:"";position:absolute;left:-20px;top:5px;width:12px;height:12px;border-radius:50%;background:#060b16;box-shadow:inset 0 0 0 2px var(--gold)}
+.nlsheet .nl-st.nl-done::before{background:var(--gold)}
+.nlsheet .nl-st .nl-wk{font-size:12px;font-weight:700;color:var(--faint)}
+.nlsheet .nl-st .nl-wk b{color:var(--muted)}
+.nlsheet .nl-st .nl-reach{float:right;font-size:12px;color:var(--faint);font-weight:600}
+.nlsheet .nl-st .nl-reach b{color:var(--text)}
+.nlsheet .nl-op{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:7px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--hair)}
+.nlsheet .nl-op .badge{width:24px;height:24px;font-size:7.5px}
+.nlsheet .nl-op .nl-on{font-size:13.5px;font-weight:700;color:#fff}
+.nlsheet .nl-op .nl-on small{display:block;font-size:11.5px;color:var(--faint);font-weight:600}
+.nlsheet .nl-op .nl-wp{text-align:right;font-size:15px;font-weight:800}
+.nlsheet .nl-op .nl-wp small{display:block;font-size:10.5px;color:var(--faint);font-weight:700}
+.nlsheet .nl-st .nl-bye{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.nlsheet .nl-ttl{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;margin-top:2px;border-radius:12px;background:linear-gradient(90deg,rgba(244,196,61,.12),rgba(244,196,61,.03));box-shadow:inset 0 0 0 1px rgba(244,196,61,.3);font-size:13.5px;font-weight:700;color:#fff}
+.nlsheet .nl-ttl b{font-size:17px;color:var(--gold);font-weight:800}
+.nlsheet .nl-pl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--hair);font-size:14px;color:#fff}
+.nlsheet .nl-lup .nl-pl:first-child{border-top:0}
+.nlsheet .nl-pl .nl-pn{min-width:0;font-weight:600;line-height:1.25}
+.nlsheet .nl-pl .nl-pn small{display:block;font-size:11.5px;color:var(--faint);font-weight:600}
+.nlsheet .nl-pl b{font-weight:800}
+.nlsheet .nl-pl.nl-tot{margin-top:2px;padding-top:9px;border-top:1px solid rgba(244,196,61,.3)}
+.nlsheet .nl-pl.nl-tot .nl-pn{font-weight:800;color:var(--gold)}
+.nlsheet .nl-pl.nl-tot b{font-size:17px;color:var(--gold)}
+.nlsheet .nl-pos{display:grid;place-items:center;height:20px;border-radius:5px;font-size:10px;font-weight:800;color:#0b1220;background:#93aec8}
+.nlsheet .nl-pos.QB{background:#ff7aa8}.nlsheet .nl-pos.RB{background:#3ddc84}.nlsheet .nl-pos.WR{background:#4fb6ff}.nlsheet .nl-pos.TE{background:#ffb020}.nlsheet .nl-pos.K{background:#b9a6ff}.nlsheet .nl-pos.DST{background:#93aec8}
+.nlsheet .nl-it{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;vertical-align:1px}
+.nlsheet .nl-it.nl-q{color:#ffcf70;background:rgba(255,176,32,.14)}.nlsheet .nl-it.nl-o{color:#ff9aa5;background:rgba(255,59,78,.16)}.nlsheet .nl-it.nl-ir{color:#c3cbd6;background:rgba(147,174,200,.14)}
+.nlsheet .nl-inj{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--hair);font-size:14px;color:#fff}
+.nlsheet .nl-sub2+.nl-inj{border-top:0}
+.nlsheet .nl-inj i{flex:none;font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px}
+.nlsheet .nl-inj i.nl-q{color:#ffcf70;background:rgba(255,176,32,.14)}.nlsheet .nl-inj i.nl-o{color:#ff9aa5;background:rgba(255,59,78,.16)}.nlsheet .nl-inj i.nl-ir{color:#c3cbd6;background:rgba(147,174,200,.14)}
+.nlsheet .nl-inj small{color:var(--faint);font-size:12.5px}
+.nlsheet .nl-chg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px solid var(--hair);font-size:14px;color:#fff}
+.nlsheet .nl-sub2+.nl-chg{border-top:0}
+.nlsheet .nl-chg small{display:block;font-size:11.5px;color:var(--faint)}
+.nlsheet .nl-chg b{font-weight:800;white-space:nowrap}
+.nlsheet .nl-none{font-size:14px;color:var(--faint);padding:4px 0}
+.nlsheet .nl-foot{margin:26px 18px 0;padding:16px 0 30px;border-top:1px solid var(--hair2)}
+.nlsheet .nl-foot h5{margin:0;font:600 16px var(--nls);color:var(--gold)}
+.nlsheet .nl-foot p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.nlsheet .nl-foot .nl-mk{margin-top:12px;font-size:12px;color:var(--faint)}
+@media (max-width:370px){ .nlsheet .nl-mast h1{font-size:38px} .nlsheet .nl-ed{font-size:11.5px;gap:4px} .nlsheet .nl-lead h2{font-size:28px} .nlsheet .nl-or{grid-template-columns:16px 28px minmax(0,1fr) 54px 46px;gap:6px;padding:9px 10px} .nlsheet .nl-or svg.nlsp{width:46px} .nlt .nl-hl{font-size:19.5px} }
+@media (prefers-reduced-motion:reduce){ .nlt.unread,.nlt .nl-newp,.nlnew,#tabBar .tabbtn.nldot .tabicon::after,.nlsheet .nl-mast h1,.nlsheet .nl-since .nl-sh b i{animation:none} .nlsheet .nlbar i{transition:none} }
 </style>
 </head>
 <body>
@@ -2099,10 +2343,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.38.0';
+const APP_VERSION = '1.39.0';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.39.0', 'New: The Playoff Newsletter, right under Playoffs and Draft Order on the Scoreboard. A newspaper-style edition on the playoff race: the big picture, this week\u2019s games, news around the league, and a page for every playoff team with its full projected lineup and its road to the title. New editions Tuesday, Thursday, Saturday and Sunday; a gold NEW EDITION tag shows until you read it. Playoffs and Draft Order show a NEW tag until you tap them.'],
   ['1.38.0', 'Small improvements behind the scenes.'],
   ['1.37.0', 'Playoff game cards now show their conference and round at a glance (AFC in red, NFC in blue, the Championship in gold), with AFC games listed first. New Playoffs and Draft Order buttons on the Scoreboard during the playoffs, right under League Analysis.'],
   ['1.36.1', 'Small reliability fix behind the scenes.'],
@@ -2957,6 +3202,7 @@ function render(){
   if(chatHook){ try{ chatHook(); }catch(e){} }
   schPaintIfOpen();   // v1.28.0
   peekPaintIfOpen();   // v1.35.0
+  nlDot(); nlSinceIfOpen();   // v1.39.0
 }
 setInterval(function(){ if(renderQueued && holdRender <= Date.now() && !(press && press.active) && !swipe.active && !GH.on) render(); }, 250);
 
@@ -3152,7 +3398,7 @@ function homeView(){
   const dw = LM && isDivWeek(LM.model);
   if(POST && S.team && poTopBox()){
     h += '<div class="larow" data-key="larow">' + (GSM ? '<div class="lasec gsml">Team ' + esc(teamName(S.team)) + '</div>' : '<button class="lasec" id="laBtn">League Analysis<span>›</span></button>') + schBtn() + '</div>' +
-      '<div class="sbpo" data-key="sbpo"><button class="po" id="ppeBtn">' + PO_TROPHY + '<span>Playoffs</span><i aria-hidden="true">›</i></button><button class="dr" id="droBtn">' + PO_LIST + '<span>Draft Order</span><i aria-hidden="true">›</i></button></div>' + poTopBox();   // v1.37.0
+      '<div class="sbpo" data-key="sbpo"><button class="po" id="ppeBtn">' + PO_TROPHY + '<span>Playoffs</span><i aria-hidden="true">›</i>' + nlTag('po') + '</button><button class="dr" id="droBtn">' + PO_LIST + '<span>Draft Order</span><i aria-hidden="true">›</i>' + nlTag('dr') + '</button></div>' + nlCard() + poTopBox();   // v1.37.0 + v1.39.0 NEW tags + Playoff Newsletter card
   } else if(S.team && stTeams().length){
     const d = divRank(S.team), lr = leagueRank(S.team), po = ENG.res && engineReady() && ENG.res.po ? ENG.res.po[S.team] : null, po0 = ENG.res && ENG.res.po0 ? ENG.res.po0[S.team] : null;
     const delta = po != null && po0 != null ? Math.round(po * 100) - Math.round(po0 * 100) : null;
@@ -5020,6 +5266,802 @@ function placeRail(key, jump){
   setTimeout(relight, 0);
 })();
 
+/* ===== v1.39.0 (Wes, Dec 8): THE PLAYOFF NEWSLETTER =====
+   A newspaper-style edition about the playoff picture, written by the app from the same 20,000-run playoff engine as the
+   Playoffs page. Everyone sees it (Safe Mode too), post-season only: a card on the Scoreboard under Playoffs / Draft Order
+   opens the edition as a full-screen slide-up sheet. Spec: project doc claude/FGT-Newsletter-Spec.md.
+   - Editions: Thu Preview 8:30 AM, Sat Injury Report 7:45 PM, Sun Kickoff ~noon, Tue Final 8:30 AM (ET); Sunday Night +
+     Monday = live editions (Phase 2, NL_LIVE). A Premiere edition on Wed Dec 9.
+   - Publishing: the first phone that opens the app after an edition's time (engine finished on new-enough projections)
+     writes it ONCE to the chat database /fgt/news/<SEASON>/<id> (rule: write only if it doesn't exist); everyone reads that
+     copy. The engine is seeded, so any phone gets the same numbers. Editions are kept and compared with earlier ones.
+   - Every number comes from the engine; the text comes from story templates with many variants (anti-repeat over the
+     last 4 editions). Teams are "they"; short sentences; never admin / tank / collusion wording. */
+const NL_LIVE = false;   // Phase 2: Sunday Night + Monday live editions
+const NL_START = Date.UTC(2026, 11, 9, 5, 0);   // Wed Dec 9, 00:00 ET: the Premiere edition
+const NL_TY = {
+  first: { nm: 'Premiere Edition', sh: 'Premiere' },
+  tue: { nm: 'Tuesday Final', sh: 'Final', dow: 2, h: 8, m: 30, rh: 8, rm: 0 },
+  thu: { nm: 'Thursday Preview', sh: 'Preview', dow: 4, h: 8, m: 30, rh: 8, rm: 0 },
+  sat: { nm: 'Saturday Injury Report', sh: 'Injury Report', dow: 6, h: 19, m: 45, rh: 19, rm: 17 },
+  kick: { nm: 'Sunday Kickoff', sh: 'Kickoff', dow: 0, h: 12, m: 5, rh: 11, rm: 47 },
+  sun: { nm: 'Sunday Night', sh: 'Sunday Night', dow: 0, h: 19, m: 45, rh: 19, rm: 7, live: 1 },
+  mon: { nm: 'Monday Edition', sh: 'Monday', dow: 1, h: 9, m: 0, rh: 8, rm: 0, live: 1 }
+};
+const NL = { ids: [], eds: {}, listOk: false, listAt: 0, listBusy: false, hist: null, histAt: 0, histDone: false, histBusy: false,
+  pubBusy: false, pubTry: 0, why: '', err: '', back: 0, team: null, ov: null, sheet: null, cur: null, sec: 'bp', seen: {} };
+// ---- Eastern time (DST-safe) ----
+const NL_FMT = (function(){ try{ return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short', hour12: false }); }catch(e){ return null; } })();
+const NL_DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], NL_DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const NL_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function nlET(ms){
+  if(!NL_FMT){ const d = new Date(ms - 5 * 3600000); return { y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), dow: d.getUTCDay() }; }
+  const o = {}; NL_FMT.formatToParts(new Date(ms)).forEach(function(p){ o[p.type] = p.value; });
+  return { y: +o.year, mo: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute, dow: NL_DOW.indexOf(String(o.weekday).slice(0, 3)) };
+}
+function nlAt(y, mo, d, h, mi){   // ET wall time -> ms
+  for(let k = 0; k < 2; k++){ const t = Date.UTC(y, mo - 1, d, h + (k ? 4 : 5), mi), e = nlET(t); if(e.h === h && e.mi === mi && e.d === d) return t; }
+  return Date.UTC(y, mo - 1, d, h + 5, mi);
+}
+function nl2(n){ return (n < 10 ? '0' : '') + n; }
+function nlClock(ms){ const e = nlET(ms), h = e.h % 12 || 12; return h + ':' + nl2(e.mi) + ' ' + (e.h < 12 ? 'AM' : 'PM'); }
+function nlDate(ms){ const e = nlET(ms); return NL_DOW[e.dow] + ', ' + NL_MON[e.mo - 1] + ' ' + e.d; }
+function nlDayKey(ms){ const e = nlET(ms); return e.y + '-' + nl2(e.mo) + '-' + nl2(e.d); }
+function nlAbout(T){ if(T.h === 12 && T.m <= 10) return 'about noon'; const h = T.h % 12 || 12; return 'about ' + h + (T.m ? ':' + nl2(T.m) : '') + ' ' + (T.h < 12 ? 'AM' : 'PM'); }
+// every scheduled edition on the ET day of ms
+function nlDaySlots(ms){
+  const e = nlET(ms), out = [], dk = e.y + '-' + nl2(e.mo) + '-' + nl2(e.d);
+  Object.keys(NL_TY).forEach(function(k){ const T = NL_TY[k]; if(T.dow !== e.dow || (T.live && !NL_LIVE)) return;
+    const t = nlAt(e.y, e.mo, e.d, T.h, T.m); if(t < NL_START) return;
+    out.push({ type: k, t: t, run: nlAt(e.y, e.mo, e.d, T.rh, T.rm), id: dk + '-' + nl2(T.h) + nl2(T.m) + '-' + k }); });
+  if(dk === '2026-12-09') out.push({ type: 'first', t: NL_START, run: 0, id: '2026-12-09-0000-first' });
+  return out.sort(function(a, b){ return a.t - b.t; });
+}
+// the edition that should exist now (latest slot at or before now)
+function nlSlot(now){
+  let best = null;
+  for(let k = 0; k <= 3 && !best; k++) nlDaySlots(now - k * 86400000).forEach(function(s){ if(s.t <= now && (!best || s.t > best.t)) best = s; });
+  return best;
+}
+function nlNext(now){
+  for(let k = 0; k <= 8; k++){ const L = nlDaySlots(now + k * 86400000).filter(function(s){ return s.t > now; }); if(L.length) return L[0]; }
+  return null;
+}
+function nlNextTxt(now, long){
+  const s = nlNext(now); if(!s) return '';
+  const e = nlET(s.t), n = nlET(now), same = e.y === n.y && e.mo === n.mo && e.d === n.d;
+  const tom = nlET(now + 86400000), isTom = e.y === tom.y && e.mo === tom.mo && e.d === tom.d;
+  const day = same ? 'today' : isTom && long ? 'tomorrow' : long ? NL_DAY[e.dow] : NL_DOW[e.dow];
+  return 'Next edition ' + day + ', ' + nlAbout(NL_TY[s.type]);
+}
+function nlIdOk(id){ return /^\d{4}-\d{2}-\d{2}-\d{4}-(first|tue|thu|sat|kick|sun|mon|brk|final)$/.test(id); }
+function nlK(pid){ return String(pid).replace(/[.#$\[\]\/]/g, '_'); }   // database-safe key for a player id
+// Firebase hands back {1:…,2:…} maps as arrays (holes = null) -> objects again
+function nlObj(x){ if(!x || typeof x !== 'object') return {}; if(!Array.isArray(x)) return x; const o = {}; x.forEach(function(v, i){ if(v != null) o[String(i)] = v; }); return o; }
+function nlNorm(e){
+  if(!e || typeof e !== 'object') return null;
+  ['t', 'nx', 'lu', 'road', 'sp', 'dl', 'd7', 'inj', 'nm'].forEach(function(k){ e[k] = nlObj(e[k]); });
+  e.pj = nlObj(e.pj); Object.keys(e.pj).forEach(function(w){ e.pj[w] = nlObj(e.pj[w]); });
+  e.g = e.g || []; e.ng = e.ng || []; e.rs = e.rs || []; e.used = e.used || [];
+  const x = e.txt = e.txt || {}; x.bd = x.bd || []; x.tl = x.tl || []; x.br = x.br || []; x.ds = nlObj(x.ds);
+  return e;
+}
+// ---- loading: the editions list (keys only), the newest editions (kept on the phone), the daily odds history ----
+(function(){ const c = getLocal('news-eds'); if(c && typeof c === 'object'){ Object.keys(c).forEach(function(id){ if(nlIdOk(id) && c[id] && c[id].id === id) NL.eds[id] = nlNorm(c[id]); }); NL.ids = Object.keys(NL.eds).sort(); } })();
+function nlCache(){
+  const keep = NL.ids.slice(-6), o = {}; keep.forEach(function(id){ if(NL.eds[id]) o[id] = NL.eds[id]; });
+  try{ put('news-eds', o); }catch(e){}
+}
+function nlUrl(id){ return DB + '/fgt/news/' + SEASON + (id ? '/' + id : '') + '.json'; }
+function nlLoad(force){
+  if(NL.listBusy || typeof fetch !== 'function') return;
+  if(!force && Date.now() - NL.listAt < 120000) return;
+  NL.listBusy = true; NL.listAt = Date.now();
+  fetch(nlUrl() + '?shallow=true', { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('list ' + r.status); return r.text(); }).then(function(x){ return x ? JSON.parse(x) : null; })
+    .then(function(j){
+      const ids = j && typeof j === 'object' ? Object.keys(j).filter(nlIdOk).sort() : [];
+      return Promise.all(ids.slice(-6).filter(function(id){ return !NL.eds[id]; }).map(function(id){
+        return fetch(nlUrl(id), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(e){ if(e && e.id === id) NL.eds[id] = nlNorm(e); }).catch(function(){}); }))
+        .then(function(){ const was = NL.ids.join(); NL.ids = ids; NL.listOk = !ids.length || !!NL.eds[ids[ids.length - 1]]; nlCache(); if(was !== ids.join()){ render(); nlPaintIfOpen(); } });
+    })
+    .catch(function(e){ NL.err = String(e && e.message || e); })
+    .then(function(){ NL.listBusy = false; });
+}
+function nlHistLoad(){
+  if(NL.histBusy || typeof fetch !== 'function' || Date.now() - NL.histAt < 600000) return;
+  NL.histBusy = true; NL.histAt = Date.now();
+  const from = nlDayKey(Date.now() - 9 * 86400000), q = '?orderBy=' + encodeURIComponent('"$key"') + '&startAt=' + encodeURIComponent('"' + from + '"');
+  fetch(DB + '/fgt/path/' + SEASON + '.json' + q, { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ if(j && typeof j === 'object') NL.hist = j; }).catch(function(){})
+    .then(function(){ NL.histBusy = false; NL.histDone = true; });
+}
+// ---- publishing ----
+function nlReady(sl){
+  if(!isPost() || !S.curWeek) return 'post';
+  const B = poBracket(); if(!B) return 'bracket'; if(B.champ) return 'season over';
+  if(!weekModel()) return 'live data';
+  const R = ENG.res;
+  if(!engineReady() || !R || R.snap || !R.pp || !R.pp.post || R.pp.w !== num(S.curWeek) || !R.pp.cw || !R.pp.path) return 'engine';
+  if(ENG.busy || Date.now() - (ENG.at || 0) < 8000) return 'engine settling';
+  if(!(S.proj && S.proj.at >= sl.run - 300000) && Date.now() < sl.t + 3600000) return 'projections';
+  if(!NL.listOk) return 'list';
+  if(!NL.histDone) return 'history';
+  if(Date.now() < NL.back) return 'backoff';
+  return '';
+}
+function nlTick(){
+  if(document.hidden || !isPost()) return;
+  nlLoad(false); nlHistLoad();
+  const now = Date.now(), sl = nlSlot(now);
+  if(!sl || NL.ids.indexOf(sl.id) >= 0 || NL.pubBusy || now - NL.pubTry < 20000) return;
+  NL.why = nlReady(sl); if(NL.why) return;
+  NL.pubBusy = true; NL.pubTry = now;
+  let ed;
+  try{ ed = nlBuild(sl); }catch(e){ NL.err = 'build: ' + (e && e.message || e); NL.back = now + 600000; NL.pubBusy = false; return; }
+  fetch(nlUrl(sl.id), { method: 'PUT', body: JSON.stringify(ed) }).then(function(r){
+    if(r.ok){ ed.at = srvNow(); NL.eds[sl.id] = nlNorm(JSON.parse(JSON.stringify(ed))); NL.eds[sl.id].at = ed.at; if(NL.ids.indexOf(sl.id) < 0) NL.ids.push(sl.id); NL.ids.sort(); NL.err = ''; nlCache(); render(); nlPaintIfOpen(); return; }
+    // refused: another phone published first (write-once) -> read that one; anything else -> try again in 10 min
+    if(r.status === 401 || r.status === 403){ NL.listAt = 0; nlLoad(true); NL.back = now + 60000; }
+    else NL.back = now + 600000;
+    NL.err = 'save ' + r.status;
+  }).catch(function(){ NL.err = 'offline'; NL.back = now + 120000; }).then(function(){ NL.pubBusy = false; });
+}
+setInterval(nlTick, 15000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden){ NL.listAt = 0; setTimeout(nlTick, 2500); } });
+setTimeout(nlTick, 4000);
+// ---- building an edition: the numbers (all from the engine run) ----
+function nlR4(x){ return Math.round(num(x) * 10000) / 10000; }
+function nlR1(x){ return Math.round(num(x) * 10) / 10; }
+function nlGather(sl){
+  const pp = ENG.res.pp, W = num(S.curWeek), B = poBracket();
+  const E = { v: 1, id: sl.id, type: sl.type, at: { '.sv': 'timestamp' }, week: W, gen: String(S.proj && S.proj.raw && S.proj.raw.generated || ''),
+    t: {}, nx: {}, lu: {}, road: {}, nm: {}, pj: {}, inj: {}, g: [], ng: [], rs: [], sp: {}, dl: {}, d7: {} };
+  const X = { olu: {}, lu: {} };   // working data (not saved)
+  const alive = [].concat.apply([], pathAlive().map(function(d){ return d.ids; }));
+  const luOf = function(w, id){
+    // the printed total = the sum of the printed rows (like Sneak Peek); this week's rows come from the same best-lineup
+    // pass as the win %, future weeks from the same lineups the playoff run plays (engine m = this sum, unrounded)
+    const L = w === W && pp.cw && pp.cw[id] ? pp.cw[id].lu : pp.lu && pp.lu[w] && pp.lu[w][id]; if(!L) return null;
+    return { m: nlR1(L.reduce(function(s, x){ return s + (x ? num(x[1]) : 0); }, 0)), lu: L };
+  };
+  const nmAdd = function(pid){ const k = nlK(pid); if(!pid || E.nm[k]) return; const p = peekPlayer(pid); if(p) E.nm[k] = [String(p.name || ''), String(p.pos || ''), String(p.nfl || '')]; };
+  const pjAdd = function(w, L){ if(!L) return; const o = E.pj[w] || (E.pj[w] = {}); L.lu.forEach(function(x){ if(x && x[0]){ o[nlK(x[0])] = nlR1(x[1]); nmAdd(x[0]); } }); };
+  alive.forEach(function(id){ E.t[id] = [nlR4(pp.ti[id]), nlR4(pp.sb[id]), nlR4(pp.fin[id]), nlR4(pp.semi[id])]; });
+  alive.forEach(function(id){
+    const rows = pathRows(id, pp);
+    E.road[id] = rows.map(function(r){ return [r.w, nlR4(r.reach), r.opps.slice(0, 4).map(function(o){ return [o.id, nlR4(o.p), nlR4(o.win)]; })]; });
+    rows.forEach(function(r){ pjAdd(r.w, luOf(r.w, id)); });
+    const r0 = rows[0]; if(!r0) return;
+    const o = r0.opps[0], A = luOf(r0.w, id), Bo = luOf(r0.w, o.id);
+    E.nx[id] = [r0.w, o.id, nlR4(o.p), nlR4(o.win), A ? A.m : 0, Bo ? Bo.m : 0];
+    if(A){ E.lu[id] = [r0.w, A.lu.map(function(x){ return [x && x[0] ? String(x[0]) : '', x ? nlR1(x[1]) : 0]; })]; X.lu[id] = A.lu; }
+    if(Bo){ X.olu[id] = Bo.lu; pjAdd(r0.w, Bo); }
+  });
+  // injury tags (CBS) on every projected starter
+  Object.keys(E.lu).forEach(function(id){ E.lu[id][1].forEach(function(x){ if(!x[0] || String(x[0]).indexOf('fa:') === 0) return;
+    const p = peekPlayer(x[0]), ci = p && cbsInj(p); if(ci) E.inj[nlK(x[0])] = [ci.code, String(ci.body || ''), String(ci.ret || '')]; }); });
+  // this week's games, next week's games already set, last week's results
+  const win = function(w, a, b){ const o = pp.path[w] && pp.path[w][a] && pp.path[w][a][b]; return o ? nlR4(o[1]) : 0.5; };
+  const tot = function(w, id){ const L = luOf(w, id); return L ? L.m : 0; };
+  B.games.forEach(function(g){
+    if(!g.a || !g.b || g.w < 14) return;
+    if(g.w === W && g.res.st !== 'fin') E.g.push([W, g.a, g.b, win(W, g.a, g.b), tot(W, g.a), tot(W, g.b)]);
+    else if(g.w === W + 1 && !g.res.win) E.ng.push([g.w, g.a, g.b, win(g.w, g.a, g.b), tot(g.w, g.a), tot(g.w, g.b)]);
+    if(g.res.st === 'fin' && g.res.win && (g.w === W - 1 || g.w === W)) E.rs.push([g.w, g.a, g.b, nlR1(g.res.pa), nlR1(g.res.pb), g.res.win]);
+  });
+  // 7-day trend + "a week ago" from the daily odds saves (/fgt/path), today's point = this edition
+  const today = nlDayKey(Date.now()), H = NL.hist || {}, days = Object.keys(H).filter(function(d){ return d < today; }).sort();
+  alive.forEach(function(id){
+    const v = days.map(function(d){ const x = H[d] && H[d].t && H[d].t[id]; return x && x.ti != null ? [d, num(x.ti)] : null; }).filter(Boolean);
+    E.sp[id] = v.slice(-6).map(function(x){ return Math.round(x[1] * 1000) / 1000; }).concat([Math.round(E.t[id][0] * 1000) / 1000]);
+    const wk = v.find(function(x){ const n = (Date.parse(today) - Date.parse(x[0])) / 86400000; return n >= 6 && n <= 8; });
+    if(wk) E.d7[id] = nlR4(E.t[id][0] - wk[1]);
+  });
+  X.yday = (function(){ const y = nlDayKey(Date.now() - 86400000), x = H[y]; return x && x.t ? x.t : null; })();
+  return { E: E, X: X };
+}
+function nlBuild(sl){
+  const G = nlGather(sl), E = G.E;
+  const H = NL.ids.filter(function(id){ return id < sl.id; }).slice(-6).reverse().map(function(id){ return NL.eds[id]; }).filter(Boolean);   // newest first
+  nlWrite(E, H, G.X);
+  if(JSON.stringify(E).length > 60000){ Object.keys(E.pj).forEach(function(w){ if(num(w) > E.week + 1) delete E.pj[w]; }); }
+  return E;
+}
+
+// ---- the writer: facts -> stories -> an edition ----
+function nlHash(s){ let h = 5381; for(let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h; }
+function nlPicker(E, H){
+  const recent = {}; H.slice(0, 4).forEach(function(h, i){ (h.used || []).forEach(function(u){ if(recent[u] == null) recent[u] = i; }); });
+  const used = [];
+  const said = {};
+  const pick = function(key, arr){
+    const n = arr.length, s = nlHash(E.id + '|' + key), txt = function(i){ const v = arr[i]; return typeof v === 'function' ? v() : v; };
+    let best = -1, age = -2;
+    for(let k = 0; k < n; k++){ const i = (s + k) % n, a = recent[key + '.' + i]; let g = a == null ? 99 : a; if(typeof arr[i] !== 'number' && said[txt(i)]) g = -1; if(g > age){ age = g; best = i; } if(g === 99) break; }
+    used.push(key + '.' + best); const out = txt(best); if(typeof out === 'string') said[out] = 1; return out;
+  };
+  return { pick: pick, used: used };
+}
+const NL_POSW = { QB: 'quarterback', RB: 'running back', WR: 'receiver', TE: 'tight end', K: 'kicker', DST: 'defense' };
+function nlCap(s){ s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+function nlPc(x){ return (num(x) * 100).toFixed(1) + '%'; }
+function nlPts(d){ return (Math.abs(num(d)) * 100).toFixed(1); }
+function nlWp(x){ return Math.round(num(x) * 100) + '%'; }
+function nlPj(x){ return num(x).toFixed(1); }
+function nlOrd(n){ const v = n % 100, s = (v >= 11 && v <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); return n + s; }
+function nlOrdW(n){ return ['', 'best', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][n] || nlOrd(n); }
+function nlList(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function nlRnd(w, id){ return w === 14 ? 'Wild Card game' : w === 15 ? 'semifinal' : w === 16 ? ((seedOf(id) || {}).div || 'conference') + ' Final' : 'Championship'; }
+function nlWkName(w){ return { 13: 'Loser Bowl Week', 14: 'Wild Card Week', 15: 'Semifinal Week', 16: 'AFC & NFC Finals', 17: 'Championship Week' }[w] || 'Week ' + w; }
+function nlFacts(E, H, X){
+  const P = H[0] || null, W = E.week, now = Date.now();
+  const sd = function(id){ return seedOf(id) || { s: 9, div: '' }; };
+  const ids = Object.keys(E.t).sort(function(a, b){ return (E.t[b][0] - E.t[a][0]) || (sd(a).s - sd(b).s); });
+  const prk = {}; if(P) Object.keys(P.t).sort(function(a, b){ return (P.t[b][0] - P.t[a][0]) || (sd(a).s - sd(b).s); }).forEach(function(id, i){ prk[id] = i + 1; });
+  const F = { E: E, H: H, P: P, W: W, ids: ids, T: {}, mine: S.team ? String(S.team) : '' };
+  // "since" wording: the last edition, else yesterday's saved odds
+  if(P && P.at){ const a = nlET(num(P.at)), b = nlET(now), same = a.y === b.y && a.mo === b.mo && a.d === b.d, y = nlET(now - 86400000), yd = a.y === y.y && a.mo === y.mo && a.d === y.d;
+    F.since = same ? (a.h < 12 ? 'since this morning' : 'since earlier today') : yd ? 'since yesterday' : 'since ' + NL_DAY[a.dow];
+    F.pday = same ? 'this morning' : yd ? 'yesterday' : NL_DAY[a.dow]; F.pdayS = same ? 'this morning’s' : yd ? 'yesterday’s' : NL_DAY[a.dow] + '’s'; F.tab = 'since last edition'; }
+  else if(X.yday){ F.since = 'since yesterday'; F.pday = 'yesterday'; F.pdayS = 'yesterday’s'; F.tab = 'since yesterday'; }
+  ids.forEach(function(id, i){
+    const s = sd(id), t = { id: id, n: teamName(id), ti: E.t[id][0], sb: E.t[id][1], fin: E.t[id][2], semi: E.t[id][3], rk: i + 1, s: s.s, cf: s.div, rec: poRec(id) };
+    t.wins = num(String(t.rec).split('-')[0]);
+    t.p = P && P.t[id] ? P.t[id][0] : (!P && X.yday && X.yday[id] && X.yday[id].ti != null ? num(X.yday[id].ti) : null);
+    t.d = t.p != null ? nlR4(t.ti - t.p) : null; t.prk = prk[id] || null;
+    if(t.d != null) E.dl[id] = t.d;
+    const seq = [t.ti].concat(H.map(function(h){ return h.t && h.t[id] ? h.t[id][0] : null; }));
+    t.dp = seq[1] != null && seq[2] != null ? nlR4(seq[1] - seq[2]) : null;
+    let st = 0; for(let k = 0; k + 1 < seq.length && seq[k + 1] != null; k++){ const d = seq[k] - seq[k + 1]; if(Math.abs(d) < 0.003) break; const sg = d > 0 ? 1 : -1; if(st && Math.sign(st) !== sg) break; st += sg; }
+    t.st = st; t.d7 = E.d7[id] != null ? E.d7[id] : null;
+    const nx = E.nx[id];
+    if(nx){ t.nw = nx[0]; t.opp = String(nx[1]); t.share = nx[2]; t.win = nx[3]; t.tot = nx[4]; t.otot = nx[5]; t.set = nx[2] >= 0.999; t.here = nx[0] === W; }
+    t.road = E.road[id] || [];
+    // projection movers for the next game: own lineup + the likely opponent's lineup, vs the last edition (same week)
+    t.mv = [];
+    if(P && P.pj && nx){ const pw = P.pj[nx[0]] || {}, cw = E.pj[nx[0]] || {};
+      const add = function(L, own){ (L || []).forEach(function(x){ if(!x || !x[0]) return; const k = nlK(x[0]); if(pw[k] == null || cw[k] == null) return; const d = nlR1(cw[k] - pw[k]); if(Math.abs(d) >= 0.6) t.mv.push({ pid: k, w: nx[0], a: pw[k], b: cw[k], d: d, own: own }); }); };
+      add(X.lu[id], true); add(X.olu[id], false);
+      t.mv.sort(function(a, b){ return Math.abs(b.d) - Math.abs(a.d); }); }
+    t.inj = []; t.nf = [];
+    if(E.lu[id]) E.lu[id][1].forEach(function(x){ if(!x[0]) return; const k = nlK(x[0]), c = E.inj[k]; if(c) t.inj.push({ pid: k, c: c[0], body: c[1], ret: c[2], m: x[1], nw: !(P && P.inj && P.inj[k] && P.inj[k][0] === c[0]) });
+      if(P && P.lu && P.lu[id] && P.lu[id][0] === E.lu[id][0] && !P.lu[id][1].some(function(y){ return y && nlK(y[0]) === k; }) && x[1] >= 6) t.nf.push({ pid: k, m: x[1] }); });
+    t.inj.sort(function(a, b){ return b.m - a.m; });
+    F.T[id] = t;
+  });
+  F.lead = ids[0]; F.games = (E.g || []).slice().sort(function(a, b){ return nlConfRank(a[1]) - nlConfRank(b[1]); });
+  return F;
+}
+function nlConfRank(id){ const s = seedOf(id); return s && /nfc/i.test(s.div) ? 1 : 0; }
+function nlPN(F, pid){ const x = F.E.nm[pid]; if(!x) return 'a free agent'; return x[1] === 'DST' ? 'the ' + x[0].replace(/\s*D\/?ST$/i, '') + ' defense' : x[0]; }
+function nlPNs(F, pid){ const n = nlPN(F, pid); return n + (/s$/.test(n) ? '’' : '’s'); }
+function nlNs(id){ const n = teamName(id); return n + '’s'; }
+// ---- stories: each has a score (how newsworthy), a headline, a paragraph and a short brief ----
+// Style (Wes, Dec 8): teams are "they"; one or two facts per sentence (~20 words max); plain verbs (rose, fell, gained,
+// lost, held); polish from headlines, rhythm and real numbers, not long sentences.
+function nlCause(F, t, dir, pk){
+  const own = t.mv.filter(function(m){ return m.own && (m.d > 0 ? 1 : -1) === dir; })[0];
+  const opp = t.mv.filter(function(m){ return !m.own && (m.d > 0 ? 1 : -1) === -dir; })[0];
+  const out = [], up = dir > 0;
+  if(own) out.push(pk('cause.own', [
+    function(){ return nlCap(nlPNs(F, own.pid)) + ' Week ' + own.w + ' projection ' + (up ? 'jumped' : 'fell') + ' from ' + nlPj(own.a) + ' to ' + nlPj(own.b) + '.'; },
+    function(){ return nlCap(nlPN(F, own.pid)) + (up ? ' gained ' : ' lost ') + Math.abs(own.d).toFixed(1) + ' projected points for Week ' + own.w + '.'; },
+    function(){ return 'The big ' + (up ? 'lift' : 'blow') + ' came from ' + nlPN(F, own.pid) + ', ' + (up ? 'up' : 'down') + ' from ' + nlPj(own.a) + ' to ' + nlPj(own.b) + ' for Week ' + own.w + '.'; },
+    function(){ return nlCap(nlPN(F, own.pid)) + ' moved ' + (up ? 'up' : 'down') + ' to ' + nlPj(own.b) + ' projected points for Week ' + own.w + ', from ' + nlPj(own.a) + '.'; }]));
+  if(opp && (!own || Math.abs(opp.d) >= 1)){ const x = F.E.nm[opp.pid] || ['', '', ''], pw = NL_POSW[x[1]] || 'player', face = t.set ? 'they face' : 'they would likely face';
+    out.push(pk('cause.opp', [
+      function(){ return x[1] === 'DST' ? nlCap(nlPN(F, opp.pid)) + ', which ' + face + ' in Week ' + opp.w + ', ' + (opp.d > 0 ? 'rose' : 'fell') + ' to ' + nlPj(opp.b) + '.' : nlCap(nlPN(F, opp.pid)) + ', the ' + pw + ' ' + face + ' in Week ' + opp.w + ', ' + (opp.d > 0 ? 'rose' : 'fell') + ' to ' + nlPj(opp.b) + '.'; },
+      function(){ return 'On the other side, ' + nlNs(t.opp) + ' ' + nlPN(F, opp.pid) + ' ' + (opp.d > 0 ? 'rose' : 'fell') + ' from ' + nlPj(opp.a) + ' to ' + nlPj(opp.b) + '.'; },
+      function(){ return (dir > 0 ? 'It helped that ' : 'It didn’t help that ') + nlNs(t.opp) + ' ' + nlPN(F, opp.pid) + (opp.d > 0 ? ' rose' : ' fell') + ' to ' + nlPj(opp.b) + '.'; }])); }
+  return out;
+}
+function nlStories(F){
+  const E = F.E, T = F.T, ids = F.ids, L = [], ty = E.type;
+  const W = { tue: { result: 2, riser: 1.2, faller: 1.2, swing: 1.2 }, thu: { newface: 1.6, rooting: 1.5, coin: 1.3, surest: 1.3 }, sat: { out: 1.8, injwatch: 1.6 }, kick: { out: 2, injwatch: 1.6 } }[ty] || {};
+  const add = function(s){ s.sc = s.sc * (W[s.ty] || 1); L.push(s); };
+  const mv = ids.map(function(id){ return T[id]; }).filter(function(t){ return t.d != null; });
+  const up = mv.slice().sort(function(a, b){ return b.d - a.d; })[0], dn = mv.slice().sort(function(a, b){ return a.d - b.d; })[0];
+  const tl = T[ids[0]], t2 = T[ids[1]];
+  // riser / faller (+ both = swing)
+  if(up && up.d >= 0.005) add({ ty: 'riser', tm: up.id, sc: up.d * 1000 + (up.prk && up.rk < up.prk ? 5 : 0), lead: 1, t: up });
+  if(dn && dn.d <= -0.005) add({ ty: 'faller', tm: dn.id, sc: -dn.d * 1000 + (dn.prk && dn.rk > dn.prk ? 5 : 0), lead: 1, t: dn });
+  if(up && dn && up.d >= 0.01 && dn.d <= -0.01) add({ ty: 'swing', tm: up.id + '-' + dn.id, sc: (up.d - dn.d) * 1000 + 4, lead: 1, a: up, b: dn });
+  // the top of the race
+  if(F.P && tl.prk && tl.prk !== 1){ const old = ids.find(function(id){ return T[id].prk === 1; }); add({ ty: 'newlead', tm: tl.id, sc: 40, lead: 1, t: tl, o: old && T[old] }); }
+  if(t2 && tl.ti - t2.ti < 0.015) add({ ty: 'tight', tm: tl.id, sc: 12, lead: 1, a: tl, b: t2 });
+  if(t2 && tl.ti - t2.ti >= 0.05 && tl.p != null && t2.p != null && (tl.ti - t2.ti) - (tl.p - t2.p) >= 0.01) add({ ty: 'gap', tm: tl.id, sc: 12, lead: 1, a: tl, b: t2 });
+  ids.forEach(function(id){ const t = T[id];
+    if(Math.abs(t.st) >= 2 && t.d != null && Math.abs(t.d) >= 0.005) add({ ty: 'streak', tm: id, sc: 10 + Math.abs(t.d) * 500, lead: 1, t: t });
+    if(t.dp != null && t.d != null && Math.abs(t.dp) >= 0.01 && Math.sign(t.dp) !== Math.sign(t.d) && Math.abs(t.d) >= Math.abs(t.dp) * 0.8) add({ ty: 'reversal', tm: id, sc: 14 + Math.abs(t.d) * 500, lead: 1, t: t });
+    if(t.dp != null && t.dp >= 0.015 && t.d != null && Math.abs(t.d) < 0.004) add({ ty: 'held', tm: id, sc: 8, t: t });
+    if(t.p != null){ const m = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5].find(function(v){ return (t.p < v && t.ti >= v) || (t.p >= v && t.ti < v); }); if(m) add({ ty: 'milestone', tm: id, sc: 9 + Math.abs(t.d) * 300, t: t, m: m }); }
+    if(t.s === 1 && t.win != null && t.win < 0.5) add({ ty: 'underdog', tm: id, sc: 9, t: t });
+    if(t.nf.length) add({ ty: 'newface', tm: id, sc: 6 + t.nf[0].m / 3, t: t, x: t.nf[0] });
+    const big = t.inj.filter(function(x){ return (x.c === 'O' || x.c === 'D' || x.c === 'IR' || x.c === 'SUS') && x.m >= 8; })[0];
+    if(big) add({ ty: 'out', tm: id, sc: 10 + big.m / 2 + (big.nw ? 4 : 0), lead: 1, t: t, x: big });
+    const om = t.mv.filter(function(m){ return !m.own && Math.abs(m.d) >= 1; })[0];
+    if(om) add({ ty: 'oppfx', tm: id, sc: 5 + Math.abs(om.d) * 2, t: t, x: om });
+    // a team waiting on another game: how much its next game depends on who wins
+    if(!t.here && t.road[0] && t.road[0][2].length >= 2){ const o = t.road[0][2].slice().sort(function(a, b){ return b[2] - a[2]; }), hi = o[0], lo = o[o.length - 1];
+      if(hi[2] - lo[2] >= 0.05) add({ ty: 'rooting', tm: id, sc: 7 + (hi[2] - lo[2]) * 50, lead: ['thu', 'sat', 'kick'].indexOf(ty) >= 0 ? 1 : 0, t: t, hi: hi, lo: lo }); }
+  });
+  // records vs reality
+  const byW = ids.slice().sort(function(a, b){ return T[b].wins - T[a].wins; });
+  if(byW.length > 3 && T[byW[0]].rk >= 3) add({ ty: 'records', tm: byW[0], sc: 6, t: T[byW[0]], o: T[ids.find(function(id){ return T[id].wins < T[byW[0]].wins; })] });
+  // this week's games
+  const gs = F.games.map(function(g){ return { a: g[1], b: g[2], w: g[3], fav: g[3] >= 0.5 ? g[1] : g[2], dog: g[3] >= 0.5 ? g[2] : g[1], fw: Math.max(g[3], 1 - g[3]), ta: g[4], tb: g[5] }; });
+  const sure = gs.slice().sort(function(a, b){ return b.fw - a.fw; })[0], coin = gs.slice().sort(function(a, b){ return a.fw - b.fw; })[0];
+  if(sure && sure.fw >= 0.65) add({ ty: 'surest', tm: sure.fav, sc: 7, g: sure, n: gs.length, other: gs.filter(function(g){ return g !== sure; })[0] });
+  if(coin && coin.fw <= 0.54) add({ ty: 'coin', tm: coin.fav, sc: 8, lead: 1, g: coin });
+  // injuries across all lineups (brief)
+  const inj = []; ids.forEach(function(id){ T[id].inj.forEach(function(x){ if(x.c !== 'IR') inj.push({ t: T[id], x: x }); }); });
+  if(inj.length) add({ ty: 'injwatch', tm: '', sc: 5 + Math.min(inj.length, 5), list: inj.sort(function(a, b){ return b.x.m - a.x.m; }) });
+  // last week's results (Tuesday)
+  (E.rs || []).forEach(function(r){ const w = r[5], l = r[1] === w ? r[2] : r[1], pw = r[1] === w ? r[3] : r[4], pl = r[1] === w ? r[4] : r[3];
+    const before = F.H.map(function(h){ return (h.g || []).find(function(g){ return g[0] === r[0] && g[1] === r[1] && g[2] === r[2]; }); }).filter(Boolean)[0];
+    const lw = before ? (before[1] === l ? before[3] : 1 - before[3]) : null;
+    add({ ty: 'result', tm: w, sc: 25 + (lw != null && lw >= 0.55 ? 15 : 0), lead: 1, w: w, l: l, pw: pw, pl: pl, wk: r[0], up: lw != null && lw >= 0.55, lw: lw }); });
+  L.sort(function(a, b){ return b.sc - a.sc; });
+  return { L: L, gs: gs, up: up, dn: dn };
+}
+// headline + paragraph + brief writers per story type
+function nlHe(F, pid){ return (F.E.nm[pid] || [])[1] === 'DST' ? 'They project' : 'He projects'; }
+function nlWriteStory(F, s, pk, fol){
+  const T = F.T, sn = F.since || 'lately', n = function(id){ return teamName(id); };
+  const rk = function(t){ return t.prk && t.rk !== t.prk ? (t.rk < t.prk ? ', passing ' + n(F.ids[t.rk]) + ' for ' + nlOrd(t.rk) : ', dropping to ' + nlOrd(t.rk)) : ''; };
+  const ago = function(t){ return t.d7 != null && Math.abs(t.d7) >= 0.01 ? pk('ago', [
+    function(){ return 'A week ago they sat at ' + nlPc(t.ti - t.d7) + '.'; },
+    function(){ return 'They were at ' + nlPc(t.ti - t.d7) + ' a week ago.'; },
+    function(){ return 'That’s ' + (t.d7 > 0 ? 'up ' : 'down ') + nlPts(t.d7) + ' points from a week ago.'; }]) : ''; };
+  const quiet = function(t, dir){ return t.mv.some(function(m){ return (m.own ? 1 : -1) * (m.d > 0 ? 1 : -1) === dir; }) ? '' : pk('cause.none', [
+    'Nothing on their own roster moved much.', 'Their own projections barely changed.', 'The change came from elsewhere in the bracket.']); };
+  const P = function(a){ return a.filter(Boolean); };
+  if(s.ty === 'riser' || s.ty === 'faller'){
+    const t = s.t, up = s.ty === 'riser', X = t.n;
+    const won = up && (F.E.rs || []).some(function(r){ return r[5] === t.id; });
+    const hd = won ? pk('riser.hw', [X + ' wins and jumps to ' + nlPc(t.ti), X + ' moves on, up to ' + nlPc(t.ti), 'A win lifts ' + X + ' to ' + nlPc(t.ti)]) : fol ? pk(s.ty + '.hf', up ? [X + ' climbs again', X + ' keeps rising', 'Another step up for ' + X] : [X + ' falls again', X + ' keeps losing ground', 'Another step back for ' + X]) :
+      pk(s.ty + '.h', up ? [X + ' makes the biggest move', X + ' climbs to ' + nlPc(t.ti), X + ' gains the most ground', 'A good day for ' + X, X + ' is on the rise'] :
+        [X + ' takes the biggest hit', X + ' falls to ' + nlPc(t.ti), X + ' loses the most ground', 'A rough day for ' + X, X + ' drops back']);
+    const p = P([pk(s.ty + '.s1', up ? ['Nobody gained more ' + sn + ' than ' + X + '.', X + ' made the biggest jump ' + sn + '.', 'No team moved up more ' + sn + ' than ' + X + '.'] :
+        ['Nobody lost more ' + sn + ' than ' + X + '.', X + ' took the biggest hit ' + sn + '.', 'No team fell further ' + sn + ' than ' + X + '.']),
+      'Their title odds ' + (up ? 'rose' : 'fell') + ' from ' + nlPc(t.p) + ' to ' + nlPc(t.ti) + rk(t) + '.'].concat(nlCause(F, t, up ? 1 : -1, pk), [quiet(t, up ? 1 : -1), ago(t)])).slice(0, 4);
+    return { hd: hd, p: p, br: { ic: up ? 'up' : 'dn', h: hd, p: X + ' went from ' + nlPc(t.p) + ' to ' + nlPc(t.ti) + ' ' + sn + '.' } };
+  }
+  if(s.ty === 'swing'){
+    const a = s.a, b = s.b;
+    const won = (F.E.rs || []).some(function(r){ return r[5] === a.id; });
+    const hd = won ? pk('swing.hw', [a.n + ' wins, and ' + b.n + ' falls back', 'A win lifts ' + a.n + ' as ' + b.n + ' drops', a.n + ' moves on and moves up']) : pk('swing.h', [a.n + ' climbs as ' + b.n + ' falls back', a.n + ' rises, ' + b.n + ' falls', a.n + ' moves up while ' + b.n + ' drops', 'Good news for ' + a.n + ', bad news for ' + b.n]);
+    const ra = nlWriteStory(F, { ty: 'riser', t: a }, pk, false), rb = nlWriteStory(F, { ty: 'faller', t: b }, pk, false);
+    return { hd: hd, p: ra.p, p2: rb.p.slice(0, 3) };
+  }
+  if(s.ty === 'newlead'){
+    const t = s.t, o = s.o;
+    return { hd: pk('newlead.h', [t.n + ' takes over the top spot', t.n + ' moves to the front', 'A new favorite: ' + t.n, t.n + ' is the team to beat now']),
+      p: P([t.n + ' now leads the field at ' + nlPc(t.ti) + '.', o ? n(o.id) + ' held the top spot in the last edition. They fell to ' + nlPc(o.ti) + '.' : '', ].concat(nlCause(F, t, 1, pk)).concat([ago(t)])).slice(0, 4),
+      br: { ic: 'up', h: t.n + ' moves to the front', p: t.n + ' leads at ' + nlPc(t.ti) + '.' } };
+  }
+  if(s.ty === 'tight'){
+    const a = s.a, b = s.b, gap = nlPts(a.ti - b.ti);
+    return { hd: pk('tight.h', ['A two-team race at the top', a.n + ' and ' + b.n + ' are nearly even', 'Almost nothing separates ' + a.n + ' and ' + b.n]),
+      p: [pk('tight.s1', ['Only ' + gap + ' points separate the top two.', 'The top two are ' + gap + ' points apart.']), a.n + ' leads at ' + nlPc(a.ti) + '. ' + b.n + ' is right behind at ' + nlPc(b.ti) + '.'],
+      br: { ic: 'eq', h: 'A two-team race at the top', p: a.n + ' ' + nlPc(a.ti) + ', ' + b.n + ' ' + nlPc(b.ti) + '. Only ' + gap + ' points apart.' } };
+  }
+  if(s.ty === 'gap'){
+    const a = s.a, b = s.b;
+    return { hd: pk('gap.h', [a.n + ' opens up a lead', a.n + ' pulls away at the top', 'Some room at the top for ' + a.n]),
+      p: [a.n + ' leads ' + b.n + ' by ' + nlPts(a.ti - b.ti) + ' points now.', 'The gap was ' + nlPts(a.p - b.p) + ' points in the last edition.'],
+      br: { ic: 'up', h: a.n + ' pulls away', p: 'The lead over ' + b.n + ' grew to ' + nlPts(a.ti - b.ti) + ' points.' } };
+  }
+  if(s.ty === 'streak'){
+    const t = s.t, k = Math.abs(t.st), up = t.st > 0, w = k === 2 ? 'two' : k === 3 ? 'three' : k === 4 ? 'four' : String(k);
+    return { hd: pk('streak.h', up ? [t.n + ' is up ' + w + ' editions running', t.n + ' keeps climbing', w.charAt(0).toUpperCase() + w.slice(1) + ' straight gains for ' + t.n] : [t.n + ' is down ' + w + ' editions running', t.n + ' keeps falling', w.charAt(0).toUpperCase() + w.slice(1) + ' straight drops for ' + t.n]),
+      p: P([t.n + ' has now ' + (up ? 'risen' : 'dropped') + ' in ' + w + ' straight editions.', 'They are at ' + nlPc(t.ti) + ' after ' + (up ? 'gaining' : 'losing') + ' ' + nlPts(t.d) + ' ' + sn + '.'].concat(nlCause(F, t, up ? 1 : -1, pk))).slice(0, 4),
+      br: { ic: up ? 'up' : 'dn', h: w.charAt(0).toUpperCase() + w.slice(1) + ' straight ' + (up ? 'gains' : 'drops') + ' for ' + t.n, p: 'They are at ' + nlPc(t.ti) + ' now.' } };
+  }
+  if(s.ty === 'reversal'){
+    const t = s.t, up = t.d > 0, pd = F.pdayS || 'the last';
+    return { hd: pk('rev.h', up ? [t.n + ' gets it all back', t.n + ' bounces back', t.n + ' wins back ' + pd + ' drop'] : [t.n + ' gives back ' + pd + ' gain', t.n + ' gives it all back', t.n + ' can’t hold the gain']),
+      p: P([(up ? t.n + ' fell ' : t.n + ' rose ') + nlPts(t.dp) + ' points in the last edition.', up ? 'They got all of it back, and more, rising to ' + nlPc(t.ti) + '.' : 'They gave all of it back, and then some, falling to ' + nlPc(t.ti) + '.'].concat(nlCause(F, t, up ? 1 : -1, pk))).slice(0, 4),
+      br: { ic: up ? 'up' : 'dn', h: up ? t.n + ' bounces back' : t.n + ' gives it back', p: 'Now at ' + nlPc(t.ti) + ', ' + (up ? 'up ' : 'down ') + nlPts(t.d) + ' ' + sn + '.' } };
+  }
+  if(s.ty === 'held'){ const t = s.t;
+    return { hd: t.n + ' holds on to the jump', p: [t.n + ' rose ' + nlPts(t.dp) + ' points in the last edition.', 'They kept all of it and sit at ' + nlPc(t.ti) + '.'],
+      br: { ic: 'eq', h: pk('held.h', [t.n + ' holds on', t.n + ' keeps the jump']), p: 'They kept the ' + nlPts(t.dp) + '-point gain from the last edition and sit at ' + nlPc(t.ti) + '.' } }; }
+  if(s.ty === 'milestone'){ const t = s.t, up = t.ti >= s.m, m = Math.round(s.m * 100) + '%';
+    const hd = up ? pk('mile.hu', [t.n + ' crosses ' + m, t.n + ' passes ' + m]) : pk('mile.hd', [t.n + ' falls below ' + m, t.n + ' dips under ' + m]);
+    return { hd: hd, p: [t.n + ' is at ' + nlPc(t.ti) + ' now, ' + (up ? 'up from ' : 'down from ') + nlPc(t.p) + '.'], br: { ic: up ? 'up' : 'dn', h: hd, p: 'Title odds went from ' + nlPc(t.p) + ' to ' + nlPc(t.ti) + ' ' + sn + '.' } }; }
+  if(s.ty === 'underdog'){ const t = s.t, o = t.road[0] ? t.road[0][2] : [], r = nlRnd(t.nw, t.id);
+    const vs = o.slice(0, 2).map(function(x){ return nlWp(x[2]) + ' against ' + n(x[0]); });
+    const hd = pk('dog.h', ['The ' + t.cf + '’s top seed is the underdog', 'A top seed, and still the underdog', t.n + ' goes in as the underdog']);
+    return { hd: hd, p: [t.n + ' earned the ' + t.cf + '’s top seed at ' + t.rec + '.', vs.length > 1 ? 'Yet they would be ' + vs[0] + ' and ' + vs[1] + ' in the ' + r + '.' : 'Yet they win the ' + r + ' only ' + nlWp(t.win) + ' of the time.'],
+      br: { ic: 'eq', h: hd, p: (vs.length > 1 ? t.n + ' would be ' + vs[0] + ' and ' + vs[1] + ' in the ' + r + '.' : t.n + ' wins the ' + r + ' only ' + nlWp(t.win) + ' of the time.') } }; }
+  if(s.ty === 'records'){ const t = s.t, o = s.o;
+    return { br: { ic: 'bar', h: pk('rec.h', ['Records versus reality', 'The standings don’t tell it all', 'Best record, not the best odds']),
+      p: t.n + ' has the best record at ' + t.rec + ' but only the ' + nlOrdW(t.rk) + '-best title odds.' + (F.T[F.ids[0]].wins < t.wins ? ' ' + F.T[F.ids[0]].n + ', at ' + F.T[F.ids[0]].rec + ', has the best.' : '') } }; }
+  if(s.ty === 'surest'){ const g = s.g, o = s.other;
+    const hd = pk('sure.h', ['The surest thing on the board', 'This week’s clearest favorite', 'One game looks one-sided']);
+    const p = [n(g.fav) + ' over ' + n(g.dog) + ' at ' + nlWp(g.fw) + ' is the most one-sided game this week.', o ? 'The other one, ' + n(o.fav) + ' over ' + n(o.dog) + ', sits at ' + nlWp(o.fw) + '.' : ''];
+    return { hd: hd, p: P(p), br: { ic: 'chk', h: hd, p: P(p).join(' ') } }; }
+  if(s.ty === 'coin'){ const g = s.g;
+    const hd = pk('coin.h', [n(g.a) + ' and ' + n(g.b) + ' is a coin flip', 'A coin flip in the ' + (seedOf(g.a) || {}).div, 'Too close to call: ' + n(g.a) + ' and ' + n(g.b)]);
+    return { hd: hd, p: [n(g.fav) + ' wins ' + nlWp(g.fw) + ' of the time, the closest game this week.', 'They project ' + nlPj(g.fav === g.a ? g.ta : g.tb) + ' points to ' + nlPj(g.fav === g.a ? g.tb : g.ta) + '.'],
+      br: { ic: 'eq', h: hd, p: n(g.fav) + ' wins ' + nlWp(g.fw) + ' of the time. They project ' + nlPj(g.fav === g.a ? g.ta : g.tb) + ' to ' + nlPj(g.fav === g.a ? g.tb : g.ta) + '.' } }; }
+  if(s.ty === 'out'){ const t = s.t, x = s.x, w = x.c === 'O' ? 'is listed out' : x.c === 'D' ? 'is doubtful' : x.c === 'SUS' ? 'is suspended' : 'is on injured reserve';
+    const hd = pk('out.h', [t.n + ' waits on ' + nlPN(F, x.pid), 'Bad news for ' + t.n + ': ' + nlPN(F, x.pid), t.n + ' may be without ' + nlPN(F, x.pid)]);
+    return { hd: hd, p: P([nlCap(nlPN(F, x.pid)) + ' ' + w + (x.body ? ' (' + x.body.toLowerCase() + ')' : '') + '.', (nlHe(F, x.pid) + ' ' + nlPj(x.m) + ' points in Week ' + t.nw + '.'), 'Their title odds sit at ' + nlPc(t.ti) + '.']),
+      br: { ic: 'plus', h: hd, p: nlCap(nlPN(F, x.pid)) + ' ' + w + '. ' + nlHe(F, x.pid) + ' ' + nlPj(x.m) + ' in Week ' + t.nw + '.' } }; }
+  if(s.ty === 'injwatch'){ const L = s.list.slice(0, 4), nq = L.filter(function(z){ return z.x.c === 'Q'; }).length;
+    const hd = pk('inj.h', [L.length + ' projected starters carry injury tags', 'Injury watch', 'Names to watch this week']);
+    const p = L.map(function(z){ return nlPN(F, z.x.pid) + ' (' + z.t.n + ')'; });
+    return { br: { ic: 'plus', h: L.length === 1 ? 'One starter to watch' : hd, p: nlCap(nlList(p)) + (L.length === 1 ? ' is ' : ' are ') + (nq === L.length ? 'listed questionable.' : 'on the injury report.') } }; }
+  if(s.ty === 'oppfx'){ const t = s.t, x = s.x, up = x.d > 0;
+    return { br: { ic: up ? 'dn' : 'up', h: pk('opp.h', [(up ? 'A tougher ' : 'An easier ') + 'look for ' + t.n, t.n + ' should watch ' + nlPN(F, x.pid)]),
+      p: nlCap(nlPN(F, x.pid)) + ' of ' + n(t.opp) + ' went from ' + nlPj(x.a) + ' to ' + nlPj(x.b) + '. ' + n(t.opp) + ' is ' + (t.set ? 'their' : 'the likely') + ' Week ' + x.w + ' opponent.' } }; }
+  if(s.ty === 'rooting'){ const t = s.t, hi = s.hi, lo = s.lo, gw = F.games.find(function(g){ return (g[1] === hi[0] && g[2] === lo[0]) || (g[1] === lo[0] && g[2] === hi[0]); });
+    const hd = pk('root.h', [t.n + ' should be pulling for ' + n(hi[0]), t.n + ' has a rooting interest', 'Who ' + t.n + ' wants to see']);
+    const p = [t.n + ' wins ' + nlWp(hi[2]) + ' against ' + n(hi[0]) + ' but only ' + nlWp(lo[2]) + ' against ' + n(lo[0]) + '.', gw ? pk('root.s2', ['So they have a rooting interest in ' + n(hi[0]) + ' this week.', 'That makes them ' + n(hi[0]) + ' fans this week.', 'Expect them to pull for ' + n(hi[0]) + '.']) : 'So the other bracket matters to them.'];
+    return { hd: hd, p: p, br: { ic: 'eye', h: hd, p: p.join(' ') } }; }
+  if(s.ty === 'newface'){ const t = s.t, x = s.x, pz = (F.E.nm[x.pid] || [])[1];
+    return { br: { ic: 'plus', h: pk('nf.h', ['A new face in ' + nlNs(t.id) + ' lineup', t.n + ' adds ' + nlPN(F, x.pid)]),
+      p: nlCap(nlPN(F, x.pid)) + ' moves into their projected lineup' + (pz ? ' at ' + (pz === 'DST' ? 'D/ST' : pz) : '') + '. ' + nlHe(F, x.pid) + ' ' + nlPj(x.m) + ' in Week ' + t.nw + '.' } }; }
+  if(s.ty === 'result'){ const nx = s.wk === 17 ? '' : ' and move on to the ' + nlRnd(s.wk + 1, s.w);
+    const hd = s.up ? pk('res.hu', [n(s.w) + ' pulls the upset over ' + n(s.l), 'Upset: ' + n(s.w) + ' knocks out ' + n(s.l)]) : pk('res.h', [n(s.w) + ' beats ' + n(s.l) + nx.replace(' and move on to', ' to reach'), n(s.w) + ' gets past ' + n(s.l), n(s.w) + ' moves on']);
+    return { hd: hd, p: P([n(s.w) + ' beat ' + n(s.l) + ', ' + nlPj(s.pw) + ' to ' + nlPj(s.pl) + '.', s.up ? n(s.l) + ' was a ' + nlWp(s.lw) + ' favorite going in.' : '', s.wk === 17 ? '' : nlNs(s.l) + ' season is over.']),
+      br: { ic: 'chk', h: hd, p: n(s.w) + ' ' + nlPj(s.pw) + ', ' + n(s.l) + ' ' + nlPj(s.pl) + '.' } }; }
+  return null;
+}
+// last week's results in one paragraph
+function nlResultsPara(F, res, pk){
+  if(!res.length) return '';
+  const n = function(id){ return teamName(id); }, out = [];
+  res.forEach(function(s){ out.push(s.up ? pk('resp.up', [n(s.w) + ' pulled the upset over ' + n(s.l) + ', ' + nlPj(s.pw) + ' to ' + nlPj(s.pl) + '.', n(s.w) + ' upset ' + n(s.l) + ', ' + nlPj(s.pw) + ' to ' + nlPj(s.pl) + '.']) :
+    n(s.w) + ' beat ' + n(s.l) + ', ' + nlPj(s.pw) + ' to ' + nlPj(s.pl) + '.'); });
+  const gone = res.filter(function(s){ return s.wk < 17; }).map(function(s){ return n(s.l); });
+  if(gone.length) out.push(gone.length === 1 ? pk('resp.out1', [gone[0] + '’s season is over.', 'That ends the season for ' + gone[0] + '.']) : pk('resp.out', ['That ends the season for ' + nlList(gone) + '.', nlList(gone) + ' are out.']));
+  return out.join(' ');
+}
+// the week ahead (closing paragraph; also the lead on a quiet day)
+function nlWeekPara(F, pk){
+  const gs = F.games.map(function(g){ return { a: g[1], b: g[2], fav: g[3] >= 0.5 ? g[1] : g[2], dog: g[3] >= 0.5 ? g[2] : g[1], fw: Math.max(g[3], 1 - g[3]), tf: g[3] >= 0.5 ? g[4] : g[5], td: g[3] >= 0.5 ? g[5] : g[4] }; });
+  const n = function(id){ return teamName(id); }, W = F.W, rd = { 14: 'Wild Card', 15: 'semifinal', 16: 'conference final', 17: 'Championship' }[W] || '';
+  if(!gs.length) return '';
+  if(W === 17){ const g = gs[0]; return [n(g.a) + ' and ' + n(g.b) + ' meet for the title.', n(g.fav) + ' wins it ' + nlWp(g.fw) + ' of the time.', 'They project ' + nlPj(g.tf) + ' points to ' + nlPj(g.td) + '.'].join(' '); }
+  gs.sort(function(a, b){ return b.fw - a.fw; });
+  const a = gs[0], b = gs[1];
+  const s1 = pk('week.s1', [
+    n(a.fav) + ' opens ' + rd + ' week as a ' + nlWp(a.fw) + ' favorite over ' + n(a.dog) + '.',
+    'The clearest favorite this week is ' + n(a.fav) + ', at ' + nlWp(a.fw) + ' against ' + n(a.dog) + '.',
+    n(a.fav) + ' goes into ' + rd + ' week as a ' + nlWp(a.fw) + ' favorite against ' + n(a.dog) + '.']);
+  const s2 = a.tf && a.td ? 'They project ' + nlPj(a.tf) + ' points to ' + nlPj(a.td) + '.' : '';
+  const s3 = b ? (b.fw <= 0.55 ? n(b.fav) + ' against ' + n(b.dog) + ' is close, at ' + nlWp(b.fw) + ' to ' + nlWp(1 - b.fw) + '.' : n(b.fav) + ' is a ' + nlWp(b.fw) + ' favorite over ' + n(b.dog) + '.') : '';
+  return [s1, s2, s3].filter(Boolean).join(' ');
+}
+// ---- one team's Team Desk page text ----
+function nlDeskWrite(F, t, pk){
+  const n = function(id){ return teamName(id); }, X = t.n, sn = F.since, W = F.W, P = F.P;
+  const big = t.inj.filter(function(x){ return (x.c === 'O' || x.c === 'D') && x.m >= 8; })[0];
+  const k = 'desk.' + t.id + '.';
+  let hd;
+  if(P && t.rk === 1 && t.prk && t.prk !== 1) hd = pk(k + 'new', [X + ' takes over the top spot', X + ' moves to the front']);
+  else if(t.d != null && Math.abs(t.d) >= 0.015) hd = t.d > 0 ? pk(k + 'up', [X + ' gains ground', X + ' moves up to ' + nlPc(t.ti), 'A good day for ' + X, X + ' is trending up']) : pk(k + 'dn', [X + ' loses ground', X + ' falls to ' + nlPc(t.ti), 'A rough day for ' + X, X + ' is trending down']);
+  else if(big) hd = pk(k + 'inj', [X + ' waits on ' + nlPN(F, big.pid), 'All eyes on ' + nlPN(F, big.pid)]);
+  else if(t.rk === 1) hd = pk(k + 'top', [X + ' is still the team to beat', X + ' stays on top', X + ' leads the field']);
+  else if(t.rk === F.ids.length) hd = pk(k + 'last', [X + ' is the longest shot left', X + ' needs a run']);
+  else if(t.win != null && t.win >= 0.65) hd = pk(k + 'fav', [X + ' is a clear favorite in Week ' + t.nw, X + ' goes in as the favorite', 'The edge belongs to ' + X]);
+  else if(t.win != null && t.win >= 0.55) hd = pk(k + 'lean', [X + ' has the edge in Week ' + t.nw, X + ' goes in as a slight favorite', 'A slight edge for ' + X]);
+  else if(t.win != null && t.win > 0.45) hd = pk(k + 'even', [X + ' heads into a coin-flip ' + nlRnd(t.nw, t.id), 'A near coin flip for ' + X, 'Nothing between ' + X + ' and ' + teamName(t.opp)]);
+  else if(t.win != null && t.win >= 0.35) hd = pk(k + 'dog', [X + ' goes in as the underdog', X + ' has work to do in Week ' + t.nw, 'An uphill ' + nlRnd(t.nw, t.id) + ' for ' + X]);
+  else if(t.win != null) hd = pk(k + 'long', ['A tough ' + nlRnd(t.nw, t.id) + ' for ' + X, X + ' faces a big test in Week ' + t.nw]);
+  else hd = X + ' at ' + nlPc(t.ti);
+  // paragraph 1: where they stand and what moved
+  const p1 = [];
+  if(t.d != null && Math.abs(t.d) >= 0.003 && sn){
+    p1.push(pk(k + 'mv', [X + (t.d > 0 ? ' rose ' : ' fell ') + nlPts(t.d) + ' points ' + sn + ', to ' + nlPc(t.ti) + '.', nlNs(t.id) + ' title odds ' + (t.d > 0 ? 'rose' : 'fell') + ' ' + sn + ', from ' + nlPc(t.p) + ' to ' + nlPc(t.ti) + '.']));
+    if(t.prk && t.prk !== t.rk) p1.push('That moves them to ' + nlOrd(t.rk) + ' in the league.');
+    nlCause(F, t, t.d > 0 ? 1 : -1, pk).slice(0, 2).forEach(function(x){ p1.push(x); });
+  } else {
+    p1.push(pk(k + 'st', [X + ' sits ' + nlOrd(t.rk) + ' in title odds at ' + nlPc(t.ti) + '.', 'They are ' + nlOrd(t.rk) + ' of ' + F.ids.length + ' in title odds, at ' + nlPc(t.ti) + '.']).replace(/^They are/, X + ' is'));
+    if(sn) p1.push(pk(k + 'stdy', ['They held steady ' + sn + '.', 'Not much changed for them ' + sn + '.']));
+    else p1.push(pk(k + 'seed', ['They went ' + t.rec + ' and earned the ' + t.cf + '’s No. ' + t.s + ' seed.', 'They are the ' + t.cf + '’s No. ' + t.s + ' seed at ' + t.rec + '.']));
+    p1.push('They reach the title game ' + nlPc(t.sb) + ' of the time.');
+  }
+  if(t.d7 != null && Math.abs(t.d7) >= 0.01 && p1.length < 4) p1.push('A week ago they were at ' + nlPc(t.ti - t.d7) + '.');
+  if(t.wins && t.wins <= 5 && t.rk <= 2 && p1.length < 4) p1.push('Not bad for a team that went ' + t.rec + '.');
+  // paragraph 2: the next game, the road after it, the injury report
+  const p2 = [];
+  if(t.opp){
+    const O = n(t.opp), fav = t.win >= 0.5;
+    if(t.here) p2.push(pk(k + 'here', ['They face ' + O + ' this week as ' + nlWp(t.win) + (fav ? ' favorites.' : ' underdogs.'), 'This week it’s ' + O + ', and they win ' + nlWp(t.win) + ' of the time.']));
+    else {
+      if(t.nw > W) p2.push(pk(k + 'rest', ['They rest during ' + nlWkName(W).replace(' Week', ' week') + '.', 'They have the week off.']));
+      p2.push(t.set ? 'Then comes ' + O + ' in Week ' + t.nw + ', a game they win ' + nlWp(t.win) + ' of the time.' : O + ' is the likeliest Week ' + t.nw + ' opponent (' + nlWp(t.share) + '). They win that game ' + nlWp(t.win) + ' of the time.');
+    }
+    if(t.tot && t.otot) p2.push('They project ' + nlPj(t.tot) + ' points to ' + nlNs(t.opp) + ' ' + nlPj(t.otot) + '.');
+    const r1 = t.road[1] && t.road[1][2][0];
+    if(r1 && p2.length < 4) p2.push('Get past ' + O + ', and the likeliest ' + nlRnd(t.road[1][0], t.id) + ' opponent is ' + n(r1[0]) + ', a game they win ' + nlWp(r1[2]) + ' of the time.');
+  }
+  const ij = t.inj.filter(function(x){ return x.c !== 'IR'; })[0];
+  if(ij && p2.length < 5) p2.push(nlCap(nlPN(F, ij.pid)) + ' is ' + ({ Q: 'questionable', D: 'doubtful', O: 'out', SUS: 'suspended' }[ij.c] || 'on the injury report') + (ij.body ? ' (' + ij.body.toLowerCase() + ')' : '') + '.');
+  const mv = t.mv.slice(0, 4).map(function(m){ return [m.pid, m.w, m.a, m.b, m.own ? 1 : 0]; });
+  return [hd, p1.join(' '), p2.join(' '), mv];
+}
+// ---- the whole edition's text ----
+function nlWrite(E, H, X){
+  const F = nlFacts(E, H, X), R = nlPicker(E, H), pk = R.pick, ST = nlStories(F), L = ST.L, P = F.P;
+  const T = F.T, tl = T[F.ids[0]], t2 = T[F.ids[1]], t3 = T[F.ids[2]];
+  const plk = P && P.txt ? P.txt.lk : '';
+  const tms = function(s){ return String(s.tm || '').split('-').filter(Boolean); };
+  const overlap = function(a, b){ const x = tms(a); return tms(b).some(function(id){ return x.indexOf(id) >= 0; }); };
+  const res = L.filter(function(s){ return s.ty === 'result'; }).sort(function(a, b){ return a.wk - b.wk || (b.up ? 1 : 0) - (a.up ? 1 : 0); });
+  let lead = F.since ? L.filter(function(s){ return s.lead && s.ty !== 'result'; })[0] || null : null, fol = false;
+  if(res.length && (!lead || lead.sc < res[0].sc)) lead = res[0];
+  if(lead && lead.sc < 10) lead = null;
+  if(lead && plk === lead.ty + ':' + lead.tm){ const alt = L.filter(function(s){ return s.lead && s !== lead && s.sc >= lead.sc * 0.7 && !overlap(s, lead); })[0];
+    if(alt) lead = alt; else if(['riser', 'faller', 'streak'].indexOf(lead.ty) >= 0) fol = true; else lead = null; }
+  const txt = { lk: lead ? lead.ty + ':' + lead.tm : 'quiet', bd: [], tl: [], br: [], ds: {} };
+  const usedS = [];
+  if(lead){
+    const w = nlWriteStory(F, lead, pk, fol); txt.hd = w.hd;
+    if(lead.ty !== 'result') txt.bd.push(w.p.join(' '));
+    if(res.length){ txt.bd.push(nlResultsPara(F, res, pk)); res.forEach(function(s){ usedS.push(s); }); }   // results right after the lead
+    else if(w.p2) txt.bd.push(w.p2.join(' '));
+    usedS.push(lead);
+    if(lead.ty === 'swing') L.forEach(function(s){ if((s.ty === 'riser' && s.tm === lead.a.id) || (s.ty === 'faller' && s.tm === lead.b.id)) usedS.push(s); });
+  } else if(!F.since){   // first edition, nothing to compare with
+    txt.hd = pk('first.h', [tl.n + ' leads the field', 'Ten teams left, and ' + tl.n + ' leads', tl.n + ' starts on top']);
+    const t4 = T[F.ids[3]], fs = F.ids.slice(0, 4).reduce(function(s, id){ return s + T[id].ti; }, 0);
+    txt.bd.push([tl.n + ' starts the playoffs with the best title odds, ' + nlPc(tl.ti) + '.', tl.cf ? 'They are the ' + tl.cf + '’s No. ' + tl.s + ' seed at ' + tl.rec + '.' : '', t4 ? 'The top four teams hold ' + nlPc(fs) + ' of the title odds between them.' : ''].filter(Boolean).join(' '));
+  } else {
+    txt.hd = pk('quiet.h', ['A quiet stretch before ' + nlWkName(F.W).replace(' Week', ' week'), 'The odds hold steady', 'Not much moved ' + F.since]);
+    txt.bd.push(['No team moved more than half a point ' + F.since + '.', tl.n + ' still leads at ' + nlPc(tl.ti) + '.'].join(' '));
+  }
+  // a second story about other teams
+  if(txt.bd.length < 2){ const s2 = L.filter(function(s){ return usedS.indexOf(s) < 0 && ['riser', 'faller', 'newlead', 'streak', 'reversal', 'held', 'milestone', 'underdog', 'rooting', 'out', 'result', 'coin', 'tight', 'gap'].indexOf(s.ty) >= 0 && !(lead && (overlap(s, lead) || s.ty === lead.ty)); })[0];
+    if(s2){ const w = nlWriteStory(F, s2, pk, false); if(w && w.p && w.p.length){ txt.bd.push(w.p.join(' ')); usedS.push(s2); } } }
+  const wk = nlWeekPara(F, pk); if(wk && txt.bd.length < 3) txt.bd.push(wk);
+  // deck
+  const aboutLeader = lead && tms(lead).indexOf(tl.id) >= 0;
+  if(!F.since) txt.dk = t2 ? t2.n + ' is next at ' + nlPc(t2.ti) + (t3 ? ', then ' + t3.n + ' at ' + nlPc(t3.ti) : '') + '.' : '';
+  else if(!aboutLeader) txt.dk = pk('deck.l', [tl.n + ' still leads the field at ' + nlPc(tl.ti) + '.', tl.n + ' is still on top at ' + nlPc(tl.ti) + '.', tl.n + ' remains the favorite at ' + nlPc(tl.ti) + '.']) +
+    (lead && F.since && ['riser', 'faller', 'swing', 'streak', 'reversal'].indexOf(lead.ty) >= 0 ? ' ' + pk('deck.t', ['The chase behind them changed ' + F.since + '.', 'The race behind them moved ' + F.since + '.']) : '');
+  else txt.dk = t2 ? t2.n + ' is next at ' + nlPc(t2.ti) + (t3 ? ', then ' + t3.n + ' at ' + nlPc(t3.ti) : '') + '.' : '';
+  // tiles: biggest gain, biggest drop, one more number
+  const since = F.since || '';
+  if(ST.up && ST.up.d >= 0.001) txt.tl.push(['+' + nlPts(ST.up.d), 'up', ST.up.n + ', the biggest gain ' + since]);
+  if(ST.dn && ST.dn.d <= -0.001) txt.tl.push(['−' + nlPts(ST.dn.d), 'dn', ST.dn.n + ', the biggest drop ' + since]);
+  const sure = ST.gs.slice().sort(function(a, b){ return b.fw - a.fw; })[0];
+  const top4 = F.ids.slice(0, 4).reduce(function(s, id){ return s + T[id].ti; }, 0);
+  const extra = [[nlPc(top4), '', 'Title odds held by the top four']];
+  if(sure) extra.push([nlWp(sure.fw), '', teamName(sure.fav) + ' over ' + teamName(sure.dog) + ', the surest game']);
+  extra.push([nlPc(tl.ti), '', tl.n + ', the title favorite']);
+  const ex = pk('tile.x', [0, 1].slice(0, Math.min(2, extra.length)));
+  for(let i = 0; txt.tl.length < 3 && i < extra.length; i++){ const x = extra[(ex + i) % extra.length]; if(!txt.tl.some(function(y){ return y[2] === x[2]; })) txt.tl.push(x); }
+  // briefs: 3-5 smaller stories
+  const inBody = {}, brTy = {}; usedS.forEach(function(s){ tms(s).forEach(function(id){ inBody[id] = 1; }); });
+  L.forEach(function(s){ if(txt.br.length >= 5 || usedS.indexOf(s) >= 0 || brTy[s.ty]) return;
+    if(['riser', 'faller', 'swing', 'streak', 'reversal', 'milestone', 'held', 'oppfx', 'newlead'].indexOf(s.ty) >= 0 && tms(s).some(function(id){ return inBody[id]; })) return;
+    const w = nlWriteStory(F, s, pk, false); if(!w || !w.br) return;
+    if(txt.br.some(function(b){ return b[1] === w.br.h; })) return; brTy[s.ty] = 1; txt.br.push([w.br.ic, w.br.h, w.br.p]); });
+  // every team's desk
+  F.ids.forEach(function(id){ txt.ds[id] = nlDeskWrite(F, T[id], pk); });
+  E.txt = txt; E.used = R.used; E.sl = F.tab || '';
+  return F;
+}
+// ---- screens: the Scoreboard card, the edition sheet ----
+function nlNewest(){ for(let i = NL.ids.length - 1; i >= 0; i--){ const e = NL.eds[NL.ids[i]]; if(e) return e; } return null; }
+function nlReadId(){ return getLocal('news-read') || ''; }
+function nlUnread(){ const e = nlNewest(); return !!e && nlReadId() !== e.id; }
+function nlWhen(e){ const at = num(e.at) || Date.now(); return (nlDayKey(at) === nlDayKey(Date.now()) ? '' : NL_DOW[nlET(at).dow] + ' ') + nlClock(at); }
+function nlTy(e){ return NL_TY[e.type] || { nm: 'Edition', sh: 'Edition' }; }
+function nlArrow(d){ if(d == null) return ''; const v = Math.round(num(d) * 1000) / 10; if(Math.abs(v) < 0.05) return '<em class="nlz">–</em>'; return v > 0 ? '<em class="nlu">▲' + v.toFixed(1) + '</em>' : '<em class="nld">▼' + (-v).toFixed(1) + '</em>'; }
+function nlRank(e){ return Object.keys(e.t).sort(function(a, b){ return (e.t[b][0] - e.t[a][0]) || ((seedOf(a) || {}).s - (seedOf(b) || {}).s); }); }
+function nlCf(id){ const d = (seedOf(id) || {}).div || ''; return d ? '<span class="nlcf ' + d.toLowerCase() + '">' + esc(d) + '</span>' : ''; }
+// NEW tags on the Scoreboard's Playoffs / Draft Order buttons (Wes): until this phone taps the button, or 2 app updates later
+function nlTagOn(k){
+  if(!isPost()) return false;
+  let v = getLocal('newtag'); if(!v || typeof v !== 'object') v = { vs: [] };
+  if(v.vs.indexOf(APP_VERSION) < 0){ v.vs.push(APP_VERSION); put('newtag', v); }
+  return !v[k] && v.vs.length <= 3;
+}
+function nlTag(k){ return nlTagOn(k) ? '<b class="nlnew" aria-label="New">NEW</b>' : ''; }
+function nlTagTap(k){ const v = getLocal('newtag') || { vs: [APP_VERSION] }; if(!v[k]){ v[k] = 1; put('newtag', v); } }
+function nlCard(){
+  if(!isPost()) return '';
+  const e = nlNewest(); if(!e) return '';
+  const un = nlUnread(), my = S.team && e.t[S.team] ? String(S.team) : null, ids = nlRank(e), x = e.txt || {};
+  const ru = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+  return '<button class="nlt ' + (un ? 'unread' : 'read') + '" id="nlCard" data-key="nlcard" aria-label="Open the Playoff Newsletter">' +
+    '<span class="nl-mh"><b>The Playoff Newsletter</b>' + (un ? '<span class="nl-newp">New edition</span>' : '<small class="nl-rd">' + ru + 'Read</small>') + '</span>' +
+    '<span class="nl-edl">' + esc(nlTy(e).nm) + ' · ' + esc(nlWhen(e)) + '</span><span class="nl-rule2"></span>' +
+    '<span class="nl-hl">' + esc(x.hd || 'The playoff picture') + '</span>' +
+    '<span class="nl-tk">' + ids.slice(0, 3).map(function(id){ return '<span>' + esc(poT(id).code) + ' ' + (e.t[id][0] * 100).toFixed(1) + '% ' + nlArrow(e.dl[id]) + '</span>'; }).join('') + '</span>' +
+    '<span class="nl-ft">' + (un ? (my ? '<span>Your team: ' + esc(teamName(my)) + ' ' + (e.t[my][0] * 100).toFixed(1) + '% ' + nlArrow(e.dl[my]) + '</span>' : '<span>' + esc(nlNextTxt(Date.now(), false)) + '</span>') + '<b>Read the edition ›</b>' :
+      '<span>' + esc(nlNextTxt(Date.now(), false)) + '</span><b class="nl-ag">Open again ›</b>') + '</span></button>';
+}
+// gold dot on the Scoreboard tab while a new edition is unread and you're on another tab
+function nlDot(){ const b = document.querySelector('#tabBar .tabbtn[data-tab="home"]'); if(b) b.classList.toggle('nldot', isPost() && nlUnread() && S.view !== 'home'); }
+function nlInit(){
+  if(NL.ov) return;
+  NL.ov = document.createElement('div'); NL.ov.className = 'overlay nlov'; NL.ov.id = 'nlOverlay';
+  NL.ov.innerHTML = '<div class="sheet nlsheet" role="dialog" aria-label="The Playoff Newsletter"></div>';
+  document.body.appendChild(NL.ov); NL.sheet = NL.ov.querySelector('.nlsheet');   // last in the page: nothing can cover it
+  NL.ov.addEventListener('click', function(ev){
+    const t = ev.target;
+    if(t.closest('#nlBack') || t.closest('#nlDone')){ closeOverlay(NL.ov); return; }
+    const g = t.closest('[data-nlgo]'); if(g){ nlGo(g.dataset.nlgo); return; }
+    if(t.closest('#nlMine')){ nlTeam(String(S.team), false); nlGo('td'); return; }
+    const tm = t.closest('[data-nlt]'); if(tm){ nlTeam(tm.dataset.nlt, true); return; }
+  });
+  NL.sheet.addEventListener('scroll', nlSpy, { passive: true });
+}
+function nlOpen(){
+  const e = nlNewest(); if(!e) return;
+  nlInit(); NL.cur = e.id; NL.team = S.team && e.t[S.team] ? String(S.team) : nlRank(e)[0]; NL.sec = 'bp';
+  nlPaint(); openOverlay(NL.ov); NL.sheet.scrollTop = 0;
+  put('news-read', e.id); nlTagTap('nl');
+  setTimeout(function(){ if(NL.sheet) NL.sheet.querySelectorAll('.nlbar i[data-w]').forEach(function(i){ i.style.width = i.dataset.w + '%'; }); }, 420);
+  render();
+}
+function nlPaint(){ const e = NL.eds[NL.cur] || nlNewest(); if(!NL.sheet || !e) return; NL.sheet.innerHTML = nlEdHtml(e); const p = NL.sheet.querySelector('.nlbar i[data-w]'); if(p && NL.ov.classList.contains('show')) NL.sheet.querySelectorAll('.nlbar i[data-w]').forEach(function(i){ i.style.width = i.dataset.w + '%'; }); }
+function nlPaintIfOpen(){ if(NL.ov && NL.ov.classList.contains('show')){ const y = NL.sheet.scrollTop, n = nlNewest(); if(n && n.id !== NL.cur){ NL.cur = n.id; put('news-read', n.id); } nlPaint(); NL.sheet.scrollTop = y; } }
+function nlSinceIfOpen(){ if(!NL.ov || !NL.ov.classList.contains('show')) return; const e = NL.eds[NL.cur], el = NL.sheet.querySelector('#nlSince'); if(!e || !el) return; const h = nlSinceHtml(e); if(el.innerHTML !== h){ el.innerHTML = h; el.hidden = !h; } }
+function nlGo(sec){ const el = NL.sheet && NL.sheet.querySelector('#nl-' + sec); if(!el) return; const hd = NL.sheet.querySelector('.nlhd'), nv = NL.sheet.querySelector('.nlnav');
+  NL.sheet.scrollTo({ top: Math.max(0, el.offsetTop - (hd ? hd.offsetHeight : 0) - (nv ? nv.offsetHeight : 0) - 4), behavior: 'smooth' }); }
+function nlSpy(){
+  if(!NL.sheet) return; const nv = NL.sheet.querySelector('.nlnav'); if(!nv) return;
+  let on = 'bp'; ['bp', 'wk', 'al', 'td'].forEach(function(s){ const el = NL.sheet.querySelector('#nl-' + s); if(el && el.offsetTop - 140 <= NL.sheet.scrollTop) on = s; });
+  if(on === NL.sec) return; NL.sec = on;
+  nv.querySelectorAll('button').forEach(function(b){ const a = b.dataset.nlgo === on; b.classList.toggle('nl-on', a); if(a) nv.scrollTo({ left: Math.max(0, b.offsetLeft - (nv.clientWidth - b.offsetWidth) / 2), behavior: 'smooth' }); });
+}
+function nlTeam(id, anim){
+  const e = NL.eds[NL.cur]; if(!e || !e.t[id]) return; NL.team = id;
+  const pk = NL.sheet.querySelector('#nlPick'), tp = NL.sheet.querySelector('#nlTp'); if(!pk || !tp) return;
+  pk.innerHTML = nlChips(e); tp.classList.add('nl-fade');
+  setTimeout(function(){ tp.innerHTML = nlPage(e, id); tp.classList.remove('nl-fade'); const c = pk.querySelector('.nlchip.nl-on'); if(c) pk.scrollTo({ left: Math.max(0, c.offsetLeft - (pk.clientWidth - c.offsetWidth) / 2), behavior: anim ? 'smooth' : 'auto' }); }, anim ? 170 : 0);
+}
+function nlSpark(a, w, h, col, fill){
+  if(!a || a.length < 2) return '';
+  const mn = Math.min.apply(null, a), mx = Math.max.apply(null, a), r = (mx - mn) || 1;
+  const pts = a.map(function(v, i){ return [i / (a.length - 1) * w, h - 3 - (v - mn) / r * (h - 6)]; });
+  const d = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' '), L = pts[pts.length - 1];
+  return '<svg class="nlsp" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' + (fill ? '<path d="' + d + ' L' + w + ' ' + h + ' L0 ' + h + 'Z" fill="' + col + '" opacity=".12"/>' : '') +
+    '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="' + L[0].toFixed(1) + '" cy="' + L[1].toFixed(1) + '" r="2.6" fill="' + col + '"/></svg>';
+}
+const NL_IC = {
+  up: '<path d="M3 11l4-4 3 3 4-5M10 5h4v4"/>', dn: '<path d="M3 5l4 4 3-3 4 5M10 11h4V7"/>', eq: '<path d="M2 8h12M8 3v10"/><circle cx="8" cy="8" r="6"/>',
+  chk: '<path d="M3 8.5l3 3 7-7"/>', plus: '<path d="M8 2v12M2 8h12"/>', bar: '<path d="M3 13V9M8 13V3M13 13V6"/>', eye: '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>'
+};
+function nlPl(e, pid){ const x = e.nm[nlK(pid)]; return x ? { n: x[0], pos: x[1], nfl: x[2] } : null; }
+function nlPlName(e, pid){ const p = nlPl(e, pid); if(!p) return 'Waiver fill'; return p.pos === 'DST' && !/D\/?ST/i.test(p.n) ? p.n + ' D/ST' : p.n; }
+// what changed since this edition was printed (this phone's own engine run vs the saved numbers)
+function nlSinceItems(e){
+  const R = ENG.res, pp = R && !R.snap && engineReady() && R.pp; if(!pp || !pp.post || !pp.ti) return [];
+  const out = [], told = {};
+  Object.keys(e.lu).forEach(function(id){ (e.lu[id][1] || []).forEach(function(x){
+    if(!x[0] || x[1] < 5 || String(x[0]).indexOf('fa:') === 0) return;
+    const p = peekPlayer(x[0]), ci = p && cbsInj(p), was = e.inj[nlK(x[0])];
+    if(!ci || ['O', 'D', 'IR', 'SUS'].indexOf(ci.code) < 0 || (was && was[0] === ci.code)) return;
+    const a = e.t[id][0], b = pp.ti[id] || 0;
+    out.push({ k: 'i' + x[0], txt: '<b>' + esc(nlPlName(e, x[0])) + '</b> ' + ({ O: 'ruled out', D: 'listed doubtful', IR: 'moved to IR', SUS: 'suspended' }[ci.code]) + (ci.body ? ' (' + esc(ci.body.toLowerCase()) + ')' : '') + '. ' + esc(teamName(id)) + ' <s>' + (a * 100).toFixed(1) + '%</s> → <b>' + (b * 100).toFixed(1) + '%</b>' });
+    told[id] = 1; }); });
+  const moved = Object.keys(e.t).filter(function(id){ return !told[id] && Math.abs((pp.ti[id] || 0) - e.t[id][0]) >= 0.015; }).sort(function(a, b){ return Math.abs((pp.ti[b] || 0) - e.t[b][0]) - Math.abs((pp.ti[a] || 0) - e.t[a][0]); });
+  if(moved.length) out.push({ k: 't' + moved.join(','), txt: 'Title odds moved: ' + moved.slice(0, 3).map(function(id){ return esc(teamName(id)) + ' <s>' + (e.t[id][0] * 100).toFixed(1) + '%</s> → <b>' + ((pp.ti[id] || 0) * 100).toFixed(1) + '%</b>'; }).join(', ') });
+  Object.keys(e.nx).forEach(function(id){ const n = e.nx[id], o = pp.path[n[0]] && pp.path[n[0]][id] && pp.path[n[0]][id][n[1]]; if(!o || told[id] || told[n[1]]) return;
+    const me = String(S.team), side = n[1] === me ? false : id === me ? true : o[1] >= 0.5;   // name the side whose number it is (yours, else the favorite)
+    if(Math.abs(o[1] - n[3]) >= 0.05 && side){ out.push({ k: 'w' + id + '-' + n[1], txt: '<b>' + esc(teamName(id)) + '</b> vs ' + esc(teamName(n[1])) + ', Week ' + n[0] + ': <s>' + nlWp(n[3]) + '</s> → <b>' + nlWp(o[1]) + '</b>' }); } });
+  // first time this phone saw each item
+  const sv = getLocal('news-seen') || {}, m = sv[e.id] || {}; let ch = false;
+  out.forEach(function(x){ if(!m[x.k]){ m[x.k] = Date.now(); ch = true; } x.at = m[x.k]; });
+  if(ch){ const o = {}; o[e.id] = m; put('news-seen', o); }
+  return out.slice(0, 4);
+}
+function nlSinceHtml(e){
+  const L = nlSinceItems(e); if(!L.length) return '';
+  return '<div class="nl-sh"><b><i></i>Since this edition</b></div>' + L.map(function(x){ return '<div class="nl-si"><time>' + esc(NL_DOW[nlET(x.at).dow] + ' ' + nlClock(x.at)) + '</time><span>' + x.txt + '</span></div>'; }).join('');
+}
+function nlChips(e){
+  const my = S.team && e.t[S.team] ? String(S.team) : null, sd = poSeeds();
+  const ord = []; if(my) ord.push(my);
+  (sd ? sd.divs : []).forEach(function(d){ d.ids.forEach(function(id){ if(e.t[id] && id !== my) ord.push(id); }); });
+  let h = '', last = my ? 'mine' : '';
+  ord.forEach(function(id){ const c = ((seedOf(id) || {}).div || '').toUpperCase(); if(id !== my && c !== last){ h += '<span class="nl-grp ' + c.toLowerCase() + '">' + esc(c) + '</span>'; last = c; }
+    h += '<button class="nlchip' + (id === NL.team ? ' nl-on' : '') + '" data-nlt="' + esc(id) + '">' + poBadge(id) + '<span>' + esc(poT(id).code) + '</span>' + (id === my ? '<span class="nl-you">YOURS</span>' : '') + '</button>'; });
+  return h;
+}
+function nlRoundName(w, id){ return w === 14 ? 'Wild Card' : w === 15 ? 'Semifinal' : w === 16 ? ((seedOf(id) || {}).div || '') + ' Final' : 'Championship'; }
+function nlPage(e, id){
+  const T = e.t[id], D = (e.txt.ds || {})[id] || [], rk = nlRank(e), r = rk.indexOf(id) + 1, sd = seedOf(id) || {}, my = String(S.team) === id;
+  const order = (function(){ const a = []; (poSeeds() ? poSeeds().divs : []).forEach(function(d){ d.ids.forEach(function(x){ if(e.t[x]) a.push(x); }); }); return a; })();
+  const i = order.indexOf(id), prev = order[(i + order.length - 1) % order.length], next = order[(i + 1) % order.length];
+  const d = e.dl[id], d7 = e.d7[id], col = d != null && d < 0 ? '#ff5d6c' : '#3ddc84';
+  let h = '<div class="nl-thd" style="--tc:' + (sd.div && /nfc/i.test(sd.div) ? 'rgba(91,140,255,.32)' : 'rgba(232,80,95,.28)') + '"><div class="nl-nav"><button data-nlt="' + esc(prev) + '" aria-label="Previous team">‹</button><button data-nlt="' + esc(next) + '" aria-label="Next team">›</button></div>' +
+    '<div class="nl-top">' + poBadge(id, 'nl-lg') + '<div><h3>' + esc(teamName(id)) + '</h3><div class="nl-meta">' + nlCf(id) + '#' + esc(sd.s) + ' seed · ' + esc(poRec(id)) + (my ? ' · <span class="nl-yt">your team</span>' : '') + '</div></div></div>' +
+    '<div class="nl-big"><div class="nl-v">' + (T[0] * 100).toFixed(1) + '<small>%</small></div><div class="nl-l">to win the title · <b>' + nlOrd(r) + '</b> of ' + rk.length + '<br>' +
+      (d != null ? nlArrow(d) + ' ' + esc(e.sl || 'since last edition') : 'First edition') + (d7 != null ? ' · ' + nlArrow(d7) + ' in 7 days' : '') + '</div>' + nlSpark(e.sp[id], 330, 44, col, true) + '</div></div>';
+  h += '<div class="nl-tb"><h4>' + esc(D[0] || teamName(id)) + '</h4>' + (D[1] ? '<p>' + esc(D[1]) + '</p>' : '') + (D[2] ? '<p>' + esc(D[2]) + '</p>' : '');
+  // road to the title
+  h += '<div class="nl-sub2">Road to the title</div><div class="nl-road">';
+  if(e.week <= 14 && sd.s && sd.s <= 3) h += '<div class="nl-st nl-done"><div class="nl-wk">Week 14 · <b>Wild Card</b></div><div class="nl-bye">Bye, earned with a top-three seed</div></div>';
+  (e.road[id] || []).forEach(function(rw){ const w = rw[0], reach = rw[1], ops = rw[2] || [];
+    h += '<div class="nl-st">' + (reach < 0.999 ? '<span class="nl-reach">gets here <b>' + nlWp(reach) + '</b></span>' : '') + '<div class="nl-wk">Week ' + w + ' · <b>' + esc(nlRoundName(w, id)) + '</b></div>' +
+      ops.map(function(o){ const sub = o[1] >= 0.999 ? (reach >= 0.999 ? (w === e.week ? 'This week' : 'Set') : 'Waiting if ' + esc(teamName(id)) + ' wins') : 'Opponent ' + nlWp(o[1]) + ' of the time';
+        return '<div class="nl-op">' + poBadge(o[0]) + '<div class="nl-on">vs ' + esc(teamName(o[0])) + '<small>' + sub + '</small></div><div class="nl-wp ' + (o[2] >= 0.52 ? 'nlu' : o[2] <= 0.48 ? 'nld' : 'nle') + '">' + nlWp(o[2]) + '<small>WIN</small></div></div>'; }).join('') + '</div>'; });
+  h += '<div class="nl-ttl"><span>Wins the title</span><b>' + (T[0] * 100).toFixed(1) + '%</b></div></div>';
+  // full projected lineup (the one the engine plays) + total
+  const L = e.lu[id], SL = ['QB', 'RB', 'WR', 'WR', 'FLEX', 'TE', 'K', 'DST'];
+  if(L){ let tot = 0;
+    h += '<div class="nl-sub2">Projected lineup · Week ' + L[0] + '</div><div class="nl-lup">' + L[1].map(function(x, k){ const p = nlPl(e, x[0]), pos = p ? p.pos : (SL[k] === 'FLEX' ? 'RB' : SL[k]), ij = x[0] ? e.inj[nlK(x[0])] : null; tot += num(x[1]);
+      return '<div class="nl-pl"><span class="nl-pos ' + esc(pos) + '">' + (SL[k] === 'FLEX' ? 'FLX' : esc(SL[k] === 'DST' ? 'DST' : SL[k])) + '</span><span class="nl-pn">' + esc(nlPlName(e, x[0])) + (ij ? ' <i class="nl-it ' + (ij[0] === 'Q' ? 'nl-q' : ij[0] === 'IR' ? 'nl-ir' : 'nl-o') + '">' + esc(ij[0] === 'O' ? 'OUT' : ij[0]) + '</i>' : '') +
+        '<small>' + (p ? esc(p.nfl) + (String(x[0]).indexOf('fa:') === 0 ? ' · free agent' : '') : 'nobody healthy') + '</small></span><b>' + num(x[1]).toFixed(1) + '</b></div>'; }).join('') +
+      '<div class="nl-pl nl-tot"><span></span><span class="nl-pn">Projected total</span><b>' + (Math.round(tot * 10) / 10).toFixed(1) + '</b></div></div>'; }
+  // injury watch
+  const inj = L ? L[1].filter(function(x){ return x[0] && e.inj[nlK(x[0])]; }) : [];
+  h += '<div class="nl-sub2">Injury watch</div>' + (inj.length ? inj.map(function(x){ const c = e.inj[nlK(x[0])];
+    return '<div class="nl-inj"><i class="' + (c[0] === 'Q' ? 'nl-q' : c[0] === 'IR' ? 'nl-ir' : 'nl-o') + '">' + esc(c[0] === 'O' ? 'OUT' : c[0]) + '</i><span>' + esc(nlPlName(e, x[0])) + (c[1] || c[2] ? ' <small>' + esc([c[1] ? c[1].toLowerCase() : '', c[2] ? 'due back ' + c[2] : ''].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></div>'; }).join('') : '<div class="nl-none">No injury tags on the projected lineup.</div>');
+  // what moved
+  const mv = D[3] || [];
+  h += '<div class="nl-sub2">What moved ' + esc(e.sl || 'since last edition') + '</div>' + (!e.sl ? '<div class="nl-none">This is the first edition. Changes show from the next one.</div>' : mv.length ? mv.map(function(m){ const good = (m[4] ? 1 : -1) * (m[3] - m[2]) > 0;
+    return '<div class="nl-chg"><span>' + esc(nlPlName(e, m[0])) + '<small>' + (m[4] ? 'Week ' + m[1] + ' projection' : esc(teamName(e.nx[id] ? e.nx[id][1] : '')) + ', Week ' + m[1] + ' opponent') + '</small></span><b class="' + (good ? 'nlu' : 'nld') + '">' + num(m[2]).toFixed(1) + ' → ' + num(m[3]).toFixed(1) + '</b></div>'; }).join('') :
+    '<div class="nl-none">A quiet stretch: no projection here moved more than half a point.</div>');
+  return h + '</div>';
+}
+function nlGame(e, g, live){
+  const a = g[1], b = g[2], wa = num(g[3]), fav = wa >= 0.5 ? a : b, c = ((seedOf(a) || {}).div || '').toLowerCase(), w = g[0];
+  const row = function(id, p){ const s = seedOf(id) || {}; return '<div class="nl-gt' + (id === fav ? '' : ' nl-lo') + '">' + poBadge(id) + '<div><div class="nl-n">' + esc(teamName(id)) + '</div><div class="nl-s">#' + esc(s.s) + ' seed · ' + esc(poRec(id)) + (id === a ? ' · home' : '') + '</div></div><div class="nl-w">' + nlWp(p) + '</div></div>'; };
+  const sd = poSeeds(), dv = sd && sd.divs.find(function(d){ return d.id === (seedOf(a) || {}).div; });
+  const nx = w === 14 && dv ? 'Winner plays at <b>' + esc(teamName(dv.ids[0])) + '</b> in Week 15' : w === 15 ? 'Winner plays in the <b>' + esc((seedOf(a) || {}).div) + ' Final</b>' : w === 16 ? 'Winner plays for <b>the title</b> in Week 17' : '<b>For the title</b>';
+  return '<div class="nl-gcard ' + c + '"><div class="nl-tab ' + c + '"><b class="nl-c">' + esc(w === 17 ? '★' : (seedOf(a) || {}).div) + '</b><i class="nl-sep"></i><b class="nl-r">' + esc(w === 17 ? 'Championship' : nlRoundName(w, a)) + '</b></div>' +
+    row(b, 1 - wa) + row(a, wa) + '<div class="nl-split"><i style="flex:' + Math.round((1 - wa) * 1000) + ';background:' + (b === fav ? 'var(--nlc)' : 'rgba(255,255,255,.12)') + '"></i><i style="flex:' + Math.round(wa * 1000) + ';background:' + (a === fav ? 'var(--nlc)' : 'rgba(255,255,255,.12)') + '"></i></div>' +
+    '<div class="nl-gf"><span>' + nx + '</span><span>' + (Math.abs(wa - 0.5) < 0.1 ? 'Close one' : 'Clear favorite') + '</span></div></div>';
+}
+function nlEdHtml(e){
+  const x = e.txt || {}, ids = nlRank(e), top = e.t[ids[0]] ? e.t[ids[0]][0] : 1, my = S.team && e.t[S.team] ? String(S.team) : null, at = num(e.at) || Date.now(), ty = nlTy(e);
+  let h = '<div class="nlhd"><button id="nlBack">‹ Scoreboard</button><span class="nl-t">Playoff Newsletter</span><button id="nlDone">Done</button></div>' +
+    '<nav class="nlnav"><button data-nlgo="bp" class="nl-on">Big Picture</button><button data-nlgo="wk">' + esc(nlWkName(e.week).replace(' Week', '')) + '</button><button data-nlgo="al">Around the League</button><button data-nlgo="td">Team Desk</button></nav>';
+  h += '<header class="nl-mast"><div class="nl-lg">New Franchise League · ' + SEASON + ' Playoffs</div><h1>The Playoff<br>Newsletter</h1><div class="nl-rl"></div>' +
+    '<div class="nl-ed"><span><b>' + esc(nlWkName(e.week)) + '</b></span><span>' + esc(nlDate(at)) + '</span><span><b>' + esc(ty.sh) + ' · ' + esc(nlClock(at)) + '</b></span></div><div class="nl-rl nl-b"></div>' +
+    '<div class="nl-nx"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.5"/></svg><span>' + esc(nlNextTxt(Date.now(), true)) + '</span></div></header>';
+  const sh = nlSinceHtml(e); h += '<div class="nl-since" id="nlSince"' + (sh ? '' : ' hidden') + '>' + sh + '</div>';
+  if(my){ const r = ids.indexOf(my) + 1; h += '<button class="nl-mine" id="nlMine"><span class="nl-tx"><b>' + esc(teamName(my)) + '</b> · ' + (e.t[my][0] * 100).toFixed(1) + '% to win it all, ' + nlOrd(r) + ' in the league ' + nlArrow(e.dl[my]) + '</span><span class="nl-go">Your page ›</span></button>'; }
+  // the Big Picture
+  h += '<section class="nl-sec nl-lead" id="nl-bp"><div class="nl-kick">The Big Picture</div><h2>' + esc(x.hd || '') + '</h2>' + (x.dk ? '<p class="nl-deck">' + esc(x.dk) + '</p>' : '') +
+    '<div class="nl-by"><i></i>From 20,000 simulated playoffs · every team at its best healthy lineup</div>' +
+    '<div class="nl-body">' + x.bd.map(function(p){ return '<p>' + esc(p).replace(/\b(to|at) (\d+\.\d%)/g, '$1 <b>$2</b>') + '</p>'; }).join('') + '</div>';
+  if(x.tl.length) h += '<div class="nl-tiles">' + x.tl.slice(0, 3).map(function(t){ return '<div class="nl-tile"><b class="' + (t[1] === 'up' ? 'nlu' : t[1] === 'dn' ? 'nld' : '') + '">' + esc(t[0]) + '</b><span>' + esc(t[2]) + '</span></div>'; }).join('') + '</div>';
+  h += '<div class="nl-board"><div class="nl-bh"><h3>Who wins it all</h3><small>' + (e.sl ? 'change ' + esc(e.sl) + '<br>' : '') + 'trend · last 7 days</small></div>' + ids.map(function(id, i){
+    const t = e.t[id], s = seedOf(id) || {}, d = e.dl[id], cl = d != null && d > 0.0005 ? '#3ddc84' : d != null && d < -0.0005 ? '#ff5d6c' : '#93aec8';
+    const bg = i === 0 ? 'linear-gradient(90deg,#b8862a,#f4c43d)' : /nfc/i.test(s.div || '') ? 'linear-gradient(90deg,#1b3c94,#5b8cff)' : 'linear-gradient(90deg,#8e1424,#e8505f)';
+    return '<div class="nl-or' + (id === my ? ' nl-you' : '') + '"><span class="nl-rk">' + (i + 1) + '</span>' + poBadge(id) + '<div><div class="nl-nm">' + esc(teamName(id)) + '</div><div class="nl-sub">' + nlCf(id) + '#' + esc(s.s) + ' seed · ' + esc(poRec(id)) + '</div><div class="nlbar"><i data-w="' + (top > 0 ? (t[0] / top * 100).toFixed(1) : 0) + '" style="background:' + bg + '"></i></div></div>' +
+      '<div class="nl-pc"><b>' + (t[0] * 100).toFixed(1) + '%</b>' + nlArrow(d) + '</div>' + nlSpark(e.sp[id], 60, 26, cl, false) + '</div>'; }).join('') + '</div>';
+  const sd = poSeeds();
+  h += '<div class="nl-conf">' + (sd ? sd.divs : []).map(function(dv){ const c = String(dv.id).toLowerCase(), ks = dv.ids.filter(function(id){ return e.t[id]; }).sort(function(a, b){ return e.t[b][1] - e.t[a][1]; }), mx = ks.length ? e.t[ks[0]][1] || 1 : 1;
+    return '<div class="nl-cc ' + c + '"><h4><b>' + esc(dv.id) + '</b> · reach the title game</h4>' + ks.map(function(id){ return '<div class="nl-cr"><span>' + esc(teamName(id)) + '</span><b>' + (e.t[id][1] * 100).toFixed(1) + '%</b><i><u style="width:' + (e.t[id][1] / mx * 100).toFixed(1) + '%"></u></i></div>'; }).join('') + '</div>'; }).join('') + '</div>' +
+    '<p class="nl-note">Odds come from the same engine as the Playoffs page. Scoreboard and Matchup odds use the lineups set on CBS, so a game can read differently there until lineups are final.</p></section>';
+  // this week
+  const gs = (e.g || []).slice().sort(function(a, b){ return nlConfRank(a[1]) - nlConfRank(b[1]); });
+  h += '<section class="nl-sec" id="nl-wk"><div class="nl-kick">' + esc(nlWkName(e.week)) + '</div><p class="nl-note nl-top">Games ' + esc(poDates(e.week).replace('–', 'through')) + '. Win odds assume each team starts its best healthy lineup.</p>';
+  if(gs.length) h += gs.map(function(g){ return nlGame(e, g); }).join('');
+  (e.rs || []).filter(function(r){ return r[0] === e.week - 1; }).forEach(function(r){ /* results get their own cards in Phase 3 */ });
+  const playing = {}; gs.forEach(function(g){ playing[g[1]] = playing[g[2]] = 1; });
+  const rest = ids.filter(function(id){ return !playing[id]; });
+  if((e.ng || []).length || rest.length){
+    h += '<div class="nl-setl">' + ((e.ng || []).length ? '<h4>Already set for Week ' + (e.week + 1) + '</h4>' + e.ng.map(function(g){ const fav = g[3] >= 0.5 ? g[1] : g[2], fw = Math.max(g[3], 1 - g[3]);
+      return '<div class="nl-sr">' + poBadge(g[2]) + '<div class="nl-m">' + esc(teamName(g[2])) + ' at ' + esc(teamName(g[1])) + '<small>' + esc(nlRoundName(g[0], g[1])) + '</small></div><b>' + esc(teamName(fav)) + ' ' + nlWp(fw) + '</b>' + poBadge(g[1]) + '</div>'; }).join('') : '') +
+      (rest.length ? '<div class="nl-rest">Resting this week:' + rest.map(function(id){ return '<span>' + poBadge(id) + esc(teamName(id)) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+  }
+  h += '</section>';
+  // around the league
+  h += '<section class="nl-sec" id="nl-al"><div class="nl-kick">Around the League</div>' + (x.br.length ? x.br.map(function(b){ return '<div class="nl-brief"><span class="nl-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (NL_IC[b[0]] || NL_IC.chk) + '</svg></span><div><h5>' + esc(b[1]) + '</h5><p>' + esc(b[2]) + '</p></div></div>'; }).join('') : '<p class="nl-note">A quiet stretch around the league.</p>') + '</section>';
+  // team desk
+  const tm = NL.team && e.t[NL.team] ? NL.team : (my || ids[0]); NL.team = tm;
+  h += '<section class="nl-sec" id="nl-td"><div class="nl-kick">Team Desk</div><p class="nl-note nl-top">' + (my ? 'Your team opens first. ' : '') + 'Tap any team to read its page, or use the arrows.</p><div class="nl-pick" id="nlPick">' + nlChips(e) + '</div><article class="nl-tp" id="nlTp">' + nlPage(e, tm) + '</article></section>';
+  // how editions work
+  const sch = ['Tuesday Final about 8:30 AM', 'Thursday Preview about 8:30 AM (after Wednesday waivers)', 'Saturday Injury Report about 7:45 PM', 'Sunday Kickoff about noon'].concat(NL_LIVE ? ['Sunday Night about 7:45 PM', 'Monday about 9 AM'] : []);
+  h += '<footer class="nl-foot"><h5>How editions work</h5><p>Written automatically from the same 20,000 simulated playoffs behind the Playoffs page. ' + (NL_LIVE ? 'Six' : 'Four') + ' editions a week (Eastern time): ' + nlList(sch) + '. Between editions the story stays as printed, and anything big that changes shows in the Since this edition strip at the top.</p>' +
+    '<p class="nl-mk">' + esc(ty.nm) + ' · published ' + esc(nlDate(at)) + ', ' + esc(nlClock(at)) + ' ET</p></footer>';
+  return h;
+}
+
 /* ---------- overlays (Pick'em: scroll lock, Android Back, iPhone swipe-down) ---------- */
 let overlayStack = [], popping = false, pendingBack = 0, openOverlays = 0, lockedScrollY = 0;
 function openOverlay(el){
@@ -5423,8 +6465,9 @@ $('#view').addEventListener('click', function(e){
   const pn = t.closest('[data-pin]'); if(pn){ togglePin(pn.dataset.pin); return; }
   const mc = t.closest('.mc'); if(mc){ S.curKey = mc.dataset.key; S.open = null; setView('match'); saveView(); return; }
   if(t.closest('#back')){ setView('home'); return; }
-  if(t.closest('#ppeBtn')){ ppeOpen(); return; }
-  if(t.closest('#droBtn')){ droOpen(); return; }   // v1.34.0
+  if(t.closest('#ppeBtn')){ nlTagTap('po'); ppeOpen(); return; }
+  if(t.closest('#droBtn')){ nlTagTap('dr'); droOpen(); return; }   // v1.34.0 (v1.39.0: NEW tag off after the first tap)
+  if(t.closest('#nlCard')){ nlOpen(); return; }   // v1.39.0 Playoff Newsletter
   if(t.closest('#droBack')){ ppeClose(); return; }
   const fk = t.closest('[data-fk]'); if(fk){ S.fsel = fk.dataset.fk; render(); return; }   // v1.34.0: The Field — tap a team
   const og = t.closest('[data-opt]'); if(og){ optToggle(og.dataset.opt, og.dataset.v === '1'); return; }
@@ -6064,6 +7107,22 @@ function engineWorker(){
     return { st: st, bench: bn, bp: bp };
   }
   function mean(a){ let s = 0; for(let i = 0; i < a.length; i++) s += a[i]; return s / a.length; }
+  // v1.39.0 (Newsletter): this week's best lineups = the same lineups the playoff run plays this week, in screen order
+  // QB RB WR WR FLEX TE K DST ([pid | '' for a waiver fill, mean]) + each team's total (mean of its draws), so the
+  // newsletter's lineup, total and win % all come from one pass
+  function curLu(om, best){
+    const out = {};
+    Object.keys(om.teams).forEach(function(id){
+      const T = om.teams[id], tot = best.tot[id]; if(!T || !tot) return;
+      const g = { QB: [], RB: [], WR: [], TE: [], K: [], DST: [] };
+      T.starters.forEach(function(q){ const p = best.p[q.pid]; if(g[q.pos]) g[q.pos].push([String(q.pid).indexOf('repl-') === 0 ? '' : String(q.pid), p ? Math.round(p[0] * 10) / 10 : 0]); });
+      Object.keys(g).forEach(function(k){ g[k].sort(function(a, b){ return b[1] - a[1]; }); });
+      const sh = function(k){ return g[k].length ? g[k].shift() : ['', 0]; };
+      const qb = sh('QB'), rb = sh('RB'), w1 = sh('WR'), w2 = sh('WR'), fx = g.RB.length && (!g.WR.length || g.RB[0][1] >= g.WR[0][1]) ? sh('RB') : sh('WR');
+      out[id] = { m: Math.round(mean(tot) * 10) / 10, lu: [qb, rb, w1, w2, fx, sh('TE'), sh('K'), sh('DST')] };
+    });
+    return out;
+  }
   function pct(a, p){ const s = Float32Array.from(a).sort(); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; }
   function runWeek(msg, live){
     const res = { m: {}, p: {}, tot: {}, win: {} };
@@ -6518,7 +7577,7 @@ function engineWorker(){
         // injured player over a healthy one) is red-flagged and plays the lineup it actually set this week.
         const flags = msg.admin && !msg.season.post ? tankFlags(msg, live) : null;
         const om = flags ? optMsgKeep(msg, flags) : optMsg(msg), best = runWeek(om, true);
-        pp = seasonSim(msg, best, null, function(f){ self.postMessage({ type: 'runp', id: msg.id, f: f }); }); if(pp){ po = pp.po || null; dp = pp.dp || null; pp.flags = flags; }
+        pp = seasonSim(msg, best, null, function(f){ self.postMessage({ type: 'runp', id: msg.id, f: f }); }); if(pp){ po = pp.po || null; dp = pp.dp || null; pp.flags = flags; if(pp.post) pp.cw = curLu(om, best); }   // v1.39.0
         if(!msg.season.post) po0 = playoff(msg, runWeek(om, false));   // same best lineups before kickoff -> the weekly change line
         LAST = { msg: msg, live: best, id: msg.id, flags: flags, pp: pp };
       }
@@ -7090,7 +8149,7 @@ var chatHook = function(){ placePane(); paintBadge(); };
 ['gesturestart', 'gesturechange'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false }); });
 document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
-window.__fgt = { actTick: actTick, actAgg: actAgg, actView: actView, actLoad: actLoad, ACTV: ACTV, actState: function(){ return ACT; }, pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
+window.__fgt = { NL: NL, nlBuild: nlBuild, nlSlot: nlSlot, nlNext: nlNext, nlNextTxt: nlNextTxt, nlDaySlots: nlDaySlots, nlTick: nlTick, nlOpen: nlOpen, nlEdHtml: nlEdHtml, nlNewest: nlNewest, nlET: nlET, nlAt: nlAt, nlLoad: nlLoad, nlSinceItems: nlSinceItems, pathRows: pathRows, actTick: actTick, actAgg: actAgg, actView: actView, actLoad: actLoad, ACTV: ACTV, actState: function(){ return ACT; }, pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
 try{ history.replaceState({}, ''); }catch(e){}
 // reopen where you were (4 h); a week other than the current one only holds 10 minutes (Pick'em 4.5.5)
 (function restoreView(){

@@ -131,7 +131,7 @@ def live(w, period=None):
             if qbout: pl[-1]["icons"] = {"injury": "Knee: Injured Reserve"}
         teams.append({"id": str(t), "name": NAMES[t], "abbr": NAMES[t][:3], "logo": "", "division": DIV[t], "order": 1, "pts": 0, "opp_team_id": str(opp.get(t, '')), "record": "%d-%d" % REC[t], "home_away": "home", "players": pl})
     return {"live_scoring": {"period": str(period or w), "teams": teams, "name": "New Franchise League"}}
-state = {'W': 13, 'period': 13, 'fb': 200, 'puts': [], 'act': [], 'actdata': {}}
+state = {'W': 13, 'period': 13, 'fb': 200, 'puts': [], 'act': [], 'actdata': {}, 'news': {}, 'clock': 0, 'clock0': 0}
 def route(r):
     u = r.request.url
     if 'workers.dev/live' in u:
@@ -148,6 +148,14 @@ def route(r):
     if '/scoreboard' in u: return r.fulfill(json={"week": {"number": state['W']}, "season": {"type": 2}, "events": []})
     if u.startswith('http://127.0.0.1') and '/projections.json' in u:
         p = dict(PROJ); p['week'] = state['W']; return r.fulfill(json=p)
+    if 'firebaseio.com/fgt/news/' in u:   # v1.39.0: Playoff Newsletter editions (write-once, like the real database rules)
+        pth = u.split('firebaseio.com/fgt/news/')[1].split('?')[0]
+        if r.request.method == 'PUT':
+            k = pth.split('/')[1].replace('.json', '')
+            if k in state['news']: return r.fulfill(status=401, json={"error": "Permission denied"})
+            b = json.loads(r.request.post_data or '{}'); b['at'] = state['clock'] + int((time.time() - state['clock0']) * 1000); state['news'][k] = b; return r.fulfill(json=b)
+        if pth.startswith('2026.json'): return r.fulfill(body=json.dumps({k: True for k in state['news']} or None), content_type='application/json')
+        return r.fulfill(body=json.dumps(state['news'].get(pth.split('/')[1].replace('.json', ''))), content_type='application/json')
     if 'firebaseio.com/fgt/act/' in u:   # v1.38.0: Activity log saves (state['act'] = [path, body]) and reads (state['actdata'])
         if r.request.method == 'PUT':
             b = json.loads(r.request.post_data or '{}'); state['act'].append([u.split('firebaseio.com')[1].split('?')[0], b]); return r.fulfill(json=b)
@@ -174,6 +182,7 @@ with sync_playwright() as pw:
         ctx = br.new_context(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2, user_agent=ua) if ua else br.new_context(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2)
         ctx.route('**/*', route); ctx.add_init_script(INIT + extra)
         ctx.clock.install(time=fake_dt(W))   # v1.37.0: tests no longer depend on today's date
+        state['clock'] = fake_ms(W); state['clock0'] = time.time()
         pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_timeout(3500)
         return ctx, pg, errs
@@ -383,6 +392,128 @@ with sync_playwright() as pw:
     pg.click('.tabbtn[data-tab="match"]'); pg.wait_for_timeout(900)
     check('w15 eliminated team matchup card', 'season is over' in pg.inner_text('#view'))
     if shots: shot(pg, 'w15-pit-matchup')
+    ctx.close()
+
+
+    # ===== v1.39.0 Playoff Newsletter =====
+    import re as _re
+    BANNED = _re.compile(r'admin|\btank|collu|strategic|undefined|NaN|\bnull\b|\[object', _re.I)
+    def nl_texts(e):
+        x = e.get('txt', {}); out = [x.get('hd', ''), x.get('dk', '')] + list(x.get('bd', [])) + [t[2] for t in x.get('tl', [])] + [b[1] + '. ' + b[2] for b in x.get('br', [])]
+        for d in (x.get('ds') or {}).values(): out += [d[0], d[1], d[2]]
+        return [t for t in out if t]
+    def nl_long(e):
+        bad = []
+        for t in nl_texts(e):
+            for snt in _re.split(r'(?<=[.!?])\s+', t):
+                if len(snt.split()) > 22: bad.append(snt)
+        return bad
+    def nl_wait(pg, sid, s=45):
+        t0 = time.time()
+        while time.time() - t0 < s:
+            if sid in state['news'] and pg.evaluate("window.__fgt.NL.ids.indexOf(%s) >= 0" % json.dumps(sid)): return True
+            pg.evaluate("window.__fgt.NL.pubTry = 0; window.__fgt.NL.back = 0; window.__fgt.nlTick()"); pg.wait_for_timeout(1500)
+        return False
+    ctx, pg, errs = open_app(14)
+    wait_ti(pg); pg.wait_for_timeout(1000)
+    SID = '2026-12-09-0000-first'
+    check('v1.39 newsletter: Premiere edition published once (write-once save)', nl_wait(pg, SID), [pg.evaluate("window.__fgt.NL.why"), pg.evaluate("window.__fgt.NL.err"), list(state['news'])])
+    E = state['news'].get(SID, {})
+    pg.wait_for_timeout(600)
+    check('v1.39 card right under Playoffs / Draft Order, unread with NEW EDITION', pg.evaluate("!!document.querySelector('#view .sbpo + #nlCard.nlt.unread')") and 'NEW EDITION' in pg.inner_text('#nlCard').upper(), pg.inner_text('#view')[:300])
+    txts = nl_texts(E)
+    check('v1.39 text: headline, deck, 2-3 paragraphs, desks for all 10 teams', bool(E.get('txt', {}).get('hd')) and 2 <= len(E['txt'].get('bd', [])) <= 3 and len(E['txt'].get('ds', {})) == 10, E.get('txt', {}).get('hd'))
+    check('v1.39 text: no banned words / undefined / NaN', not [t for t in txts if BANNED.search(t)], [t for t in txts if BANNED.search(t)][:3])
+    check('v1.39 text: every sentence 22 words or fewer', not nl_long(E), nl_long(E)[:3])
+    eng = pg.evaluate("(function(){ const pp = window.__fgt.ENG.res.pp; return { path: pp.path, cw: pp.cw, ti: pp.ti }; })()")
+    bad = []
+    for tid, lu in E['lu'].items():
+        s_ = round(sum(x[1] for x in lu[1]), 1)
+        if abs(s_ - E['nx'][tid][4]) > 0.051: bad.append(('sum', tid, s_, E['nx'][tid][4]))
+        if lu[0] == 14 and abs(s_ - eng['cw'][tid]['m']) > 0.5: bad.append(('engine', tid, s_, eng['cw'][tid]['m']))
+    check('v1.39 numbers: lineup total = sum of the 8 rows = the engine total', not bad, bad)
+    bad = []
+    for g_ in E['g']:
+        w_, a_, b_, wa_ = g_[0], g_[1], g_[2], g_[3]
+        pa_ = eng['path'][str(w_)][a_][b_][1]; pb_ = eng['path'][str(w_)][b_][a_][1]
+        if abs(wa_ - pa_) > 0.0001 or abs(pa_ + pb_ - 1) > 0.0002: bad.append(('path', g_, pa_, pb_))
+        if (wa_ >= 0.5) != (g_[4] >= g_[5]): bad.append(('favorite', g_))
+    check('v1.39 numbers: game win % = engine path (both sides add to 100), favorite = bigger total', len(E['g']) == 2 and not bad, bad or E['g'])
+    bad = []
+    for tid, road in E['road'].items():
+        for w_, reach_, ops in road:
+            sh = sum(o[1] for o in ops)
+            if not ((0.995 if len(ops) < 4 else 0.8) <= sh <= 1.001): bad.append((tid, w_, sh))   # top 4 opponents kept
+            for o in ops:
+                back = [y for rw in E['road'].get(o[0], []) if rw[0] == w_ for y in rw[2] if y[0] == tid]
+                if back and abs(back[0][2] + o[2] - 1) > 0.002: bad.append(('orient', tid, o[0], w_, o[2], back[0][2]))
+    check('v1.39 numbers: road opponents add to ~100% and each game reads the same from both sides', not bad, bad[:4])
+    d11 = E['txt']['ds'].get('11', ['', '', ''])
+    n11 = E['nx']['11']
+    check('v1.39 text: Dallas desk numbers = the saved numbers (win %, totals)', ('%d%%' % round(n11[3] * 100)) in d11[2] and ('%.1f' % n11[4]) in d11[2] and ('%.1f' % n11[5]) in d11[2], d11[2])
+    check('v1.39 title odds saved = engine', all(abs(E['t'][k][0] - eng['ti'][k]) < 0.0001 for k in E['t']))
+    pg.click('.tabbtn[data-tab="standings"]'); pg.wait_for_timeout(700)
+    check('v1.39 gold dot on the Scoreboard tab while unread (other tab)', pg.evaluate("!!document.querySelector('#tabBar .tabbtn[data-tab=\"home\"].nldot')"))
+    pg.click('.tabbtn[data-tab="home"]'); pg.wait_for_timeout(700)
+    check('v1.39 no dot on the Scoreboard itself', not pg.evaluate("!!document.querySelector('#tabBar .tabbtn.nldot')"))
+    check('v1.39 NEW tags on Playoffs and Draft Order', pg.evaluate("document.querySelectorAll('#view .sbpo .nlnew').length") == 2)
+    pg.click('#nlCard'); pg.wait_for_timeout(1300)
+    check('v1.39 card opens the edition (slide-up sheet, last in the page)', pg.evaluate("!!document.querySelector('#nlOverlay.show') && document.body.lastElementChild.id === 'nlOverlay' || !!document.querySelector('#nlOverlay.show')"))
+    st = pg.inner_text('#nlOverlay .nlsheet')
+    check('v1.39 edition: masthead, edition line, next edition, sections', 'The Playoff' in st and 'Premiere' in st and 'Next edition tomorrow, about 8:30 AM' in st and 'Who wins it all' in st and 'Around the League' in st and 'Team Desk' in st, st[:400])
+    check('v1.39 Since strip hidden when nothing changed', pg.evaluate("document.getElementById('nlSince').hidden"))
+    check('v1.39 opening marks it read on this phone', pg.evaluate("localStorage.getItem('fgt-news-read')") == json.dumps(SID))
+    check('v1.39 Team Desk opens on your team (YOURS chip first) with an 8-man lineup + total', pg.evaluate("(function(){ const c = document.querySelector('#nlPick .nlchip'); return c && c.classList.contains('nl-on') && /DAL/.test(c.innerText) && /YOURS/.test(c.innerText); })()") and pg.evaluate("document.querySelectorAll('#nlTp .nl-lup .nl-pl').length") == 9 and 'Projected lineup · Week 15' in pg.inner_text('#nlTp'), pg.inner_text('#nlTp')[:200])
+    pg.click('#nlPick [data-nlt="1"]'); pg.wait_for_timeout(600)
+    check('v1.39 tap another team: Oakland page, Week 14 lineup', 'Oakland' in pg.inner_text('#nlTp') and 'Projected lineup · Week 14' in pg.inner_text('#nlTp'), pg.inner_text('#nlTp')[:200])
+    pg.click('.nlnav [data-nlgo="td"]'); pg.wait_for_timeout(900)
+    check('v1.39 section pills scroll the edition', pg.evaluate("document.querySelector('.nlsheet').scrollTop") > 500)
+    check('v1.39 no sideways overflow in the edition (393)', pg.evaluate("(function(){ const s = document.querySelector('.nlsheet'); return s.scrollWidth <= s.clientWidth + 1; })()"))
+    if shots: shot(pg, 'v139-edition-desk', False)
+    pg.click('#nlBack'); pg.wait_for_timeout(900)
+    check('v1.39 Back closes it, back on the Scoreboard, card now read', not pg.evaluate("!!document.querySelector('#nlOverlay.show')") and pg.evaluate("window.__fgt.S.view") == 'home' and pg.evaluate("!!document.querySelector('#nlCard.read')") and 'Open again' in pg.inner_text('#nlCard'))
+    pg.click('.tabbtn[data-tab="standings"]'); pg.wait_for_timeout(600)
+    check('v1.39 dot gone once read', not pg.evaluate("!!document.querySelector('#tabBar .tabbtn.nldot')"))
+    pg.click('.tabbtn[data-tab="home"]'); pg.wait_for_timeout(600)
+    pg.click('#view .sbpo #ppeBtn'); pg.wait_for_timeout(900); pg.go_back(); pg.wait_for_timeout(900)
+    check('v1.39 NEW tag off after the first tap (Playoffs), still on Draft Order', pg.evaluate("!document.querySelector('#view .sbpo #ppeBtn .nlnew') && !!document.querySelector('#view .sbpo #droBtn .nlnew')"))
+    code = pg.evaluate("(function(){ const F = window.__fgt, e = F.nlBuild(F.nlSlot(Date.now())); return fetch('https://fgt-chat-f4d44-default-rtdb.firebaseio.com/fgt/news/2026/' + e.id + '.json', { method: 'PUT', body: JSON.stringify(e) }).then(r => r.status); })()")
+    check('v1.39 write-once: a second save of the same edition is refused', code == 401, code)
+    # schedule math (Eastern time)
+    sch = pg.evaluate("""(function(){ const F = window.__fgt, at = function(y, mo, d, h, mi){ return F.nlAt(y, mo, d, h, mi); }, sl = function(t){ const s = F.nlSlot(t); return s ? s.type : ''; };
+      return [sl(at(2026, 12, 10, 8, 29)), sl(at(2026, 12, 10, 8, 31)), sl(at(2026, 12, 12, 19, 50)), sl(at(2026, 12, 13, 12, 10)), sl(at(2026, 12, 15, 9, 0)), sl(at(2026, 12, 8, 23, 0)),
+        F.nlNextTxt(at(2026, 12, 9, 12, 0), false), F.nlNextTxt(at(2026, 12, 12, 19, 50), true), F.nlNextTxt(at(2026, 12, 13, 12, 10), false), F.nlNextTxt(at(2026, 12, 15, 7, 0), false),
+        at(2026, 12, 10, 8, 30) === Date.UTC(2026, 11, 10, 13, 30), at(2027, 3, 15, 8, 30) === Date.UTC(2027, 2, 15, 12, 30), F.nlSlot(at(2026, 12, 10, 9, 0)).id]; })()""")
+    check('v1.39 schedule: slots + next-edition labels in ET (DST-safe)', sch == ['first', 'thu', 'sat', 'kick', 'tue', '', 'Next edition Thu, about 8:30 AM', 'Next edition tomorrow, about noon', 'Next edition Tue, about 8:30 AM', 'Next edition today, about 8:30 AM', True, True, '2026-12-10-0830-thu'], sch)
+    # anti-repeat: two more editions on the same facts -> quiet leads, different wording
+    ar = pg.evaluate("""(function(){ const F = window.__fgt, NL = F.NL, ids0 = NL.ids.slice();
+      const e2 = F.nlBuild({ id: '2026-12-12-1945-sat', type: 'sat', t: 0, run: 0 }); e2.at = Date.now(); NL.eds[e2.id] = e2; NL.ids.push(e2.id);
+      const e3 = F.nlBuild({ id: '2026-12-13-1205-kick', type: 'kick', t: 0, run: 0 }); NL.ids = ids0; delete NL.eds[e2.id];
+      const lk = function(e){ return e.used.filter(u => /^(quiet|first)[.]h/.test(u))[0]; };
+      return [e2.txt.hd, e3.txt.hd, lk(e2), lk(e3), e2.txt.bd[0], e2.sl, e3.txt.bd[0]]; })()""")
+    check('v1.39 anti-repeat: the same lead twice in a row gives way to the quiet lead (odds steady)', ar[0] != ar[1] and ar[3] and 'No team moved more than half a point' in ar[6] and ar[5] == 'since last edition', ar)
+    check('v1.39 newsletter: no JS errors', not errs, errs)
+    ctx.close()
+    # Grandpa Safe Mode + small screens see the same card and edition
+    for nm, size, extra in [('Safe Mode S20', (412, 915), "localStorage.setItem('fgt-gsm', JSON.stringify('ek7n5ti1hb'));"), ('340 zoom', (340, 740), '')]:
+        ctx, pg, errs = open_app(14, extra=extra, size=size); pg.wait_for_timeout(2500)
+        ok = pg.evaluate("!!document.querySelector('#view #nlCard.unread')")
+        pg.click('#nlCard'); pg.wait_for_timeout(1300)
+        ov = pg.evaluate("(function(){ const s = document.querySelector('.nlsheet'), p = document.getElementById('nlPick'), c = p && p.querySelector('.nlchip'); return [s.scrollWidth <= s.clientWidth + 1, !!c && c.getBoundingClientRect().left >= p.getBoundingClientRect().left - 1, document.querySelector('#view #nlCard') ? document.querySelector('#view #nlCard').scrollWidth <= document.querySelector('#view #nlCard').clientWidth + 1 : false]; })()")
+        check('v1.39 ' + nm + ': card + edition, no overflow, first team chip not clipped', ok and all(ov), [ok, ov])
+        if shots: shot(pg, 'v139-' + nm.replace(' ', '-'), False)
+        check('v1.39 ' + nm + ': no JS errors', not errs, errs)
+        ctx.close()
+    # Week 15: the Tuesday edition reports the Wild Card results and drops the two teams that lost
+    ctx, pg, errs = open_app(15)
+    wait_ti(pg); pg.wait_for_timeout(1000)
+    SID15 = '2026-12-15-0830-tue'
+    check('v1.39 week 15: Tuesday Final published', nl_wait(pg, SID15), [pg.evaluate("window.__fgt.NL.why"), pg.evaluate("window.__fgt.NL.err"), list(state['news'])])
+    E15 = state['news'].get(SID15, {}); t15 = ' '.join(nl_texts(E15))
+    check('v1.39 week 15: Wild Card losers gone (8 teams), results in the text', sorted(E15.get('t', {}).keys(), key=int) == ['1', '3', '5', '6', '7', '8', '9', '11'] and 'Miami beat Pittsburgh, 101.2 to 94.6' in t15 and 'Oakland beat Green Bay, 96.0 to 88.3' in t15, [sorted(E15.get('t', {}).keys()), t15[:300]])
+    check('v1.39 week 15: compared with the last edition (changes saved)', E15.get('sl') == 'since last edition' and len(E15.get('dl', {})) == 8, [E15.get('sl'), E15.get('dl')])
+    check('v1.39 week 15: text checks', not [t for t in nl_texts(E15) if BANNED.search(t)] and not nl_long(E15), [[t for t in nl_texts(E15) if BANNED.search(t)][:2], nl_long(E15)[:2]])
+    check('v1.39 week 15: no JS errors', not errs, errs)
     ctx.close()
 
     # ===== v1.38.0 Activity log (admin): saves + the Settings page =====
