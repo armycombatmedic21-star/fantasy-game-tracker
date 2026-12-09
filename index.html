@@ -1987,6 +1987,41 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
 @media (max-width:370px){ .ymx.cfm .yl span{font-size:8px;letter-spacing:.8px} .ymx.cfm .yr b{font-size:8px;letter-spacing:.9px} .ymx.cfm .yr .cfw{letter-spacing:1.2px} .ymx.cfm .yl{padding:0 7px 0 14px} .ymx.cfm .yr{padding:0 15px 0 7px;gap:5px} .mc.mine .ymx.cfm{left:10px} .cft b{letter-spacing:1.3px} .cft .cfw{letter-spacing:1.6px} .cft{padding:0 16px;gap:6px} .sbpo button{font-size:13.5px;padding:0 10px;gap:6px} }
 @media (prefers-reduced-motion:reduce){ .cft b,.ymx.cfm .yr b{animation:none} }
 
+/* v1.38.0 (Wes, Dec 8): admin Activity log (Settings → Activity log). Prefix ac*. */
+.acsheet{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.acsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.actile{border:1px solid var(--hair2);border-radius:14px;padding:10px 8px 9px;text-align:center;background:radial-gradient(90% 90% at 50% 0,rgba(var(--acc-rgb),.10),transparent 70%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.actile b{display:block;font-size:22px;font-weight:800;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.actile b small{font-size:13px;color:var(--muted);font-weight:700}
+.actile span{display:block;margin-top:3px;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.acnote{margin:0 2px 12px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.acnote b{color:#dfe8f5;font-weight:700}
+.acerr{margin:0 2px 12px;font-size:13px;font-weight:700;color:var(--red)}
+.achd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 13px 6px 57px;font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--faint)}
+.achd .acdl{display:grid;grid-template-columns:repeat(7,9px);gap:3px;letter-spacing:0;text-align:center;font-size:8.5px}
+.aclist{border:1px solid var(--hair2);border-radius:16px;overflow:hidden;background:var(--card)}
+.acrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:10px;row-gap:5px;align-items:center;padding:11px 12px;border-top:1px solid rgba(147,174,200,.08)}
+.acrow:first-child{border-top:none}
+.acrow .badge{width:34px;height:34px;grid-row:1 / span 2}
+.acrow.idle{opacity:.55}
+.acnm{min-width:0}
+.acnm b{display:block;font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acnm small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acwhen{text-align:right;font-size:12.5px;font-weight:700;color:#dfe8f5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.acwhen em{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--muted)}
+.acwhen em.t{color:var(--green)}.acwhen em.y{color:#9ec2ff}
+.acln{grid-column:2 / span 2;display:flex;align-items:flex-start;gap:10px;min-width:0}
+.acbars{display:grid;grid-template-columns:repeat(7,9px);gap:3px;align-items:end;height:18px;flex:none;margin-top:-1px}
+.acbars i{display:block;width:9px;border-radius:2px;background:linear-gradient(180deg,#8db6ff,var(--acc));box-shadow:0 0 6px rgba(var(--acc-rgb),.35)}
+.acbars i.z{height:3px!important;background:rgba(147,174,200,.18);box-shadow:none}
+.acbars i.td{background:linear-gradient(180deg,#9df0bf,var(--green));box-shadow:0 0 6px rgba(46,230,128,.35)}
+.acst{min-width:0;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.acst b{color:#fff;font-weight:800}
+.aclap{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:0 5px;height:16px;border-radius:5px;font-size:11px;font-weight:800;color:#bcd4ff;background:rgba(var(--acc-rgb),.12);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.35);vertical-align:1px}
+.aclap svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acfoot{margin:12px 4px 0;font-size:11.5px;line-height:1.45;color:var(--faint)}
+@media (max-width:370px){.acrow{column-gap:8px;padding:10px}.acnm b{font-size:14px}.acwhen{font-size:11.5px}.acst{font-size:11.5px}.actile b{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -2014,9 +2049,15 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
     <button class="setrow" id="installBtn" hidden><span class="setlabel">Add to Home Screen</span></button>
     <button class="setrow" id="admBtn"><span class="setlabel">Admin</span><span class="setval" id="admVal"></span></button>
     <button class="setrow" id="gsmBtn"><span class="setlabel">Grandpa Safe Mode</span><span class="setval" id="gsmVal"></span></button>
+    <button class="setrow" id="actBtn" hidden><span class="setlabel">Activity log</span><span class="setval">Who&rsquo;s using the app</span></button>
     <button class="setrow" id="newsBtn"><span class="setlabel">What&rsquo;s new</span><span class="setval" id="verVal"></span></button>
   </div>
   <p class="setnote" id="setData"></p>
+</div></div>
+
+<div class="overlay" id="actOverlay"><div class="sheet acsheet" role="dialog" aria-label="Activity log">
+  <div class="sheettop"><h2>Activity log</h2><button class="backbtn" data-close="actOverlay">Done</button></div>
+  <div id="actBody"></div>
 </div></div>
 
 <div class="overlay" id="newsOverlay"><div class="sheet" role="dialog" aria-label="What's new">
@@ -2058,10 +2099,11 @@ html.ios .sheet.schsheet{max-height:none}   /* v1.28.1: iPhone sheets are capped
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.37.0';
+const APP_VERSION = '1.38.0';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.38.0', 'Small improvements behind the scenes.'],
   ['1.37.0', 'Playoff game cards now show their conference and round at a glance (AFC in red, NFC in blue, the Championship in gold), with AFC games listed first. New Playoffs and Draft Order buttons on the Scoreboard during the playoffs, right under League Analysis.'],
   ['1.36.1', 'Small reliability fix behind the scenes.'],
   ['1.36.0', 'Playoff odds: when a team has nobody healthy at a spot (a QB on IR, a benched kicker), the odds now assume they pick up the best free agent in our league that week. Also fixed a name mix-up that gave a backup QB (Kyle Allen) Josh Allen\u2019s projections.'],
@@ -5238,6 +5280,7 @@ function openSettings(){
   $('#verVal').textContent = 'v' + APP_VERSION;
   $('#admVal').textContent = ADMIN ? 'On' : 'Off';
   $('#gsmVal').textContent = GSM ? 'On' : 'Off';
+  $('#actBtn').hidden = !ADMIN;   // v1.38.0: Activity log is admin-only
   const c = S.cbs[S.curWeek];
   $('#setData').innerHTML = 'Lineups and standings come from CBS (through our relay, about once a minute). Live stats come from ESPN every 10 seconds during games and are scored with our league’s rules; CBS’s own points are the cross-check.' +
     (c && c.err === 'cbs_key' ? '<br><b style="color:var(--amber)">The CBS key has expired. Lineups can’t refresh until it’s renewed.</b>' : '');
@@ -6837,6 +6880,115 @@ setInterval(function(){
   const sig = Object.keys(onlineChips()).sort().join(',');   // someone timed out (45 s) without saying goodbye
   if(sig !== CH.sig){ CH.sig = sig; render(); }
 }, 1000);
+/* v1.38.0 (Wes, Dec 8): Activity log. Every phone/laptop with a team saves its own line per day (Eastern) at
+   /fgt/act/<SEASON>/<YYYY-MM-DD>/<device+who> = { w: who ('8', '11-0' = Dallas (Wes), '11-1' = Dallas (Rick) = Safe Mode phone),
+   d: 1 = laptop/desktop, n: visits (a visit = opening the app, or coming back after 20+ min away), s: seconds open,
+   l: last seen (server time), tb: seconds per tab (h Scoreboard, m Matchup, s Standings, c Chat, o Playoffs pages) }.
+   Saved on each new visit, every 2 min while open, and when the app goes to the background. Firebase rules entry "act" (Dec 8).
+   Settings → Activity log (admin only) reads the last 30 days: last used + the past 7 days. */
+const ACT_GAP = 20 * 60000;
+const ACT_LAPTOP = (function(){ const u = navigator.userAgent || ''; if(/Mobi|Android|iPhone|iPad|iPod/i.test(u)) return 0; if(/Macintosh/.test(u) && navigator.maxTouchPoints > 1) return 0; return 1; })();
+var ACT = getLocal('act') || {}, ACTV = { data: null, at: 0, err: '', busy: false };
+function actWho(){ const t = String(S.team); return DUO[t] ? t + '-' + (GSM ? 1 : 0) : t; }
+function actTabKey(){ const v = S.view; return v === 'home' ? 'h' : v === 'match' ? 'm' : v === 'standings' ? 's' : v === 'chat' ? 'c' : 'o'; }
+function actTick(flush){
+  if(!S.team || typeof fetch !== 'function') return;
+  const now = srvNow(), day = pathDay(now), w = actWho(), key = String(CH.pid).replace(/[^A-Za-z0-9]/g, '') + 't' + w.replace('-', 'g');
+  let dirty = false;
+  if(ACT.day !== day || ACT.key !== key){ ACT = { day: day, key: key, w: w, n: 0, s: 0, tb: {}, la: ACT.la || 0, lw: 0 }; }
+  if(!document.hidden){
+    if(!ACT.n || !ACT.la || now - ACT.la > ACT_GAP){ ACT.n++; dirty = true; }
+    else { const dt = Math.min(now - ACT.la, 30000) / 1000; if(dt > 0){ ACT.s += dt; const k = actTabKey(); ACT.tb[k] = (ACT.tb[k] || 0) + dt; } }
+    ACT.la = now;
+  }
+  put('act', ACT);
+  if(!ACT.n || !(dirty || flush || now - ACT.lw > 120000)) return;
+  ACT.lw = now; put('act', ACT);
+  const tb = {}; Object.keys(ACT.tb).forEach(function(k){ tb[k] = Math.min(86400, Math.round(ACT.tb[k])); });
+  const body = { w: ACT.w, d: ACT_LAPTOP, n: Math.min(499, ACT.n), s: Math.min(86400, Math.round(ACT.s)), l: { '.sv': 'timestamp' }, tb: tb };
+  try{
+    fetch(DB + '/fgt/act/' + SEASON + '/' + ACT.day + '/' + ACT.key + '.json', { method: 'PUT', body: JSON.stringify(body), keepalive: !!flush })
+      .then(function(r){ ACTV.err = r.ok ? '' : 'error ' + r.status; if(!r.ok) ACT.lw = 0; })
+      .catch(function(){ ACTV.err = 'offline'; ACT.lw = 0; });
+  }catch(e){}
+}
+setInterval(function(){ if(!document.hidden) actTick(false); }, 15000);
+document.addEventListener('visibilitychange', function(){ actTick(document.hidden); });
+window.addEventListener('pagehide', function(){ actTick(true); });
+setTimeout(function(){ actTick(false); }, 2500);
+/* the admin page */
+const AC_LAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19h20"/></svg>';
+const AC_TAB = { h: 'Scoreboard', m: 'Matchup', s: 'Standings', c: 'Chat', o: 'Playoffs pages' };
+function actWhos(){ const out = []; for(let t = 1; t <= 12; t++){ const k = String(t); if(DUO[k]){ out.push(k + '-0'); out.push(k + '-1'); } else out.push(k); } return out; }
+function actName(w){ const t = w.split('-')[0], g = w.split('-')[1]; return (LEAGUE[t] || ('Team ' + t)) + (DUO[t] ? ' (' + DUO[t][g === '1' ? 1 : 0] + ')' : ''); }
+function actOwner(w){ const t = w.split('-')[0], g = w.split('-')[1]; if(DUO[t]) return g === '1' ? 'Rick · Safe Mode' : 'Wes'; return OWNERS[t] || ''; }
+function actDayAdd(day, k){ const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
+function actAgg(data, today){
+  const days7 = []; for(let k = 6; k >= 0; k--) days7.push(actDayAdd(today, -k));
+  const A = {}; actWhos().forEach(function(w){ A[w] = { w: w, last: 0, n7: 0, s7: 0, lap7: 0, tb: {}, days: {} }; });
+  let first = '';
+  Object.keys(data || {}).sort().forEach(function(day){
+    const nodes = data[day] || {}; if(!first) first = day;
+    Object.keys(nodes).forEach(function(id){ const x = nodes[id]; if(!x || typeof x !== 'object' || !A[x.w]) return; const a = A[x.w];
+      if(typeof x.l === 'number' && x.l > a.last) a.last = x.l;
+      if(days7.indexOf(day) < 0) return;
+      const n = +x.n || 0; a.n7 += n; a.s7 += +x.s || 0; if(x.d === 1) a.lap7 += n; a.days[day] = (a.days[day] || 0) + n;
+      Object.keys(x.tb || {}).forEach(function(k){ a.tb[k] = (a.tb[k] || 0) + (+x.tb[k] || 0); }); });
+  });
+  return { rows: actWhos().map(function(w){ return A[w]; }), days7: days7, first: first };
+}
+function actDur(sec){ sec = Math.round(sec || 0); if(sec < 60) return sec > 0 ? '<1m' : '0m'; const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60); return h ? h + 'h ' + m + 'm' : m + 'm'; }
+function actWhen(t, today){
+  if(!t) return '<span class="acwhen">No visits<em>since counting began</em></span>';
+  const d = new Date(t), day = pathDay(t), diff = Math.round((new Date(today + 'T12:00:00Z') - new Date(day + 'T12:00:00Z')) / 86400000);
+  const tm = d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  const dt = d.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+  const rel = diff <= 0 ? '<em class="t">(today)</em>' : diff === 1 ? '<em class="y">(yesterday)</em>' : '<em>(' + diff + ' days ago)</em>';
+  return '<span class="acwhen">' + esc(dt) + ' · ' + esc(tm) + rel + '</span>';
+}
+function actView(){
+  const today = pathDay(srvNow());
+  if(!ACTV.data) return ACTV.err ? '<p class="acerr">Couldn’t load the log (' + esc(ACTV.err) + '). It will try again in a minute.</p>' : '<p class="acnote">Loading…</p>';
+  const G = actAgg(ACTV.data, today), rows = G.rows.slice().sort(function(a, b){ return (b.last - a.last) || (b.n7 - a.n7); });
+  const active = G.rows.filter(function(a){ return a.last && pathDay(a.last) === today; }).length;
+  const vis = G.rows.reduce(function(t, a){ return t + a.n7; }, 0), sec = G.rows.reduce(function(t, a){ return t + a.s7; }, 0);
+  const lbl = function(day){ return new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'narrow' }); };
+  let h = '<div class="acsum"><div class="actile"><b>' + active + '<small> / ' + G.rows.length + '</small></b><span>On today</span></div>' +
+    '<div class="actile"><b>' + vis + '</b><span>Visits · 7 days</span></div><div class="actile"><b>' + esc(actDur(sec)) + '</b><span>Time · 7 days</span></div></div>';
+  if(ACTV.err) h += '<p class="acerr">Couldn’t refresh (' + esc(ACTV.err) + '). Showing the last copy.</p>';
+  if(!G.first || G.first > G.days7[0]){
+    const st = G.first || today, full = actDayAdd(st, 6);
+    h += '<p class="acnote">Counting started <b>' + esc(new Date(st + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '')) + '</b>, so the 7-day numbers fill in through <b>' + esc(new Date(full + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '')) + '</b>.</p>';
+  }
+  h += '<div class="achd"><span class="acdl">' + G.days7.map(function(d){ return '<span>' + esc(lbl(d)) + '</span>'; }).join('') + '</span><span>Last used</span></div><div class="aclist">';
+  const mx = Math.max.apply(null, rows.map(function(a){ return Math.max.apply(null, G.days7.map(function(d){ return a.days[d] || 0; })); }).concat([1]));
+  rows.forEach(function(a){
+    const t = a.w.split('-')[0];
+    const bars = G.days7.map(function(d){ const n = a.days[d] || 0; return '<i class="' + (n ? (d === today ? 'td' : '') : 'z') + '" style="height:' + (n ? Math.max(5, Math.round(18 * n / mx)) : 3) + 'px" title="' + esc(d + ': ' + n) + '"></i>'; }).join('');
+    let top = '', tv = 0; Object.keys(a.tb).forEach(function(k){ if(a.tb[k] > tv){ tv = a.tb[k]; top = k; } });
+    const st = a.n7 ? '<b>' + a.n7 + (a.n7 === 1 ? ' time' : ' times') + '</b> · ' + esc(actDur(a.s7)) + (top && a.s7 >= 60 ? ' · mostly ' + esc(AC_TAB[top]) : '') + (a.lap7 ? '<span class="aclap" title="Visits on a laptop">' + AC_LAP + a.lap7 + '</span>' : '') : 'Not in the past 7 days';
+    h += '<div class="acrow' + (a.n7 ? '' : ' idle') + '" data-key="ac-' + esc(a.w) + '">' + badge(poT(t)) + '<span class="acnm"><b>' + esc(actName(a.w)) + '</b><small>' + esc(actOwner(a.w)) + '</small></span>' + actWhen(a.last, today) +
+      '<span class="acln"><span class="acbars" aria-hidden="true">' + bars + '</span><span class="acst">' + st + '</span></span></div>';
+  });
+  h += '</div><p class="acfoot">A visit = opening the app, or coming back after 20+ minutes away. Time = minutes the app was open on screen. Dallas is split: Rick = the Grandpa Safe Mode phone, Wes = every other Dallas phone or laptop. The laptop icon counts visits from a laptop or desktop (this includes Claude checking the app in your Chrome).</p>';
+  return h;
+}
+function actRender(){ const b = $('#actBody'); if(b) b.innerHTML = actView(); }
+function actLoad(){
+  if(ACTV.busy || typeof fetch !== 'function') return; ACTV.busy = true;
+  const start = pathDay(srvNow() - 29 * 86400000), q = '?orderBy=' + encodeURIComponent('"$key"') + '&startAt=' + encodeURIComponent('"' + start + '"');
+  fetch(DB + '/fgt/act/' + SEASON + '.json' + q, { cache: 'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('error ' + r.status); return r.json(); })
+    .then(function(j){ ACTV.data = j && typeof j === 'object' ? j : {}; ACTV.err = ''; ACTV.at = Date.now(); })
+    .catch(function(e){ ACTV.err = String(e && e.message || 'offline').replace(/^Error: /, ''); if(/Failed to fetch|NetworkError|Load failed/i.test(ACTV.err)) ACTV.err = 'offline'; })
+    .then(function(){ ACTV.busy = false; actRender(); });
+}
+$('#actBtn').addEventListener('click', function(){
+  if(!ADMIN) return;
+  actTick(true);
+  closeOverlay($('#setOverlay')); setTimeout(function(){ actRender(); openOverlay($('#actOverlay')); setTimeout(actLoad, 400); }, 260);
+});
+setInterval(function(){ const o = $('#actOverlay'); if(o && o.classList.contains('show') && !document.hidden){ actLoad(); } }, 60000);
 /* --- chat pane (lives outside #view so typing never gets re-rendered away) --- */
 var pane = document.createElement('section');
 pane.id = 'chatPane'; pane.hidden = true;
@@ -6938,7 +7090,7 @@ var chatHook = function(){ placePane(); paintBadge(); };
 ['gesturestart', 'gesturechange'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false }); });
 document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
-window.__fgt = { pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
+window.__fgt = { actTick: actTick, actAgg: actAgg, actView: actView, actLoad: actLoad, ACTV: ACTV, actState: function(){ return ACT; }, pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
 try{ history.replaceState({}, ''); }catch(e){}
 // reopen where you were (4 h); a week other than the current one only holds 10 minutes (Pick'em 4.5.5)
 (function restoreView(){

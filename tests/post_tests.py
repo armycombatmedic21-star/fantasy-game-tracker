@@ -131,7 +131,7 @@ def live(w, period=None):
             if qbout: pl[-1]["icons"] = {"injury": "Knee: Injured Reserve"}
         teams.append({"id": str(t), "name": NAMES[t], "abbr": NAMES[t][:3], "logo": "", "division": DIV[t], "order": 1, "pts": 0, "opp_team_id": str(opp.get(t, '')), "record": "%d-%d" % REC[t], "home_away": "home", "players": pl})
     return {"live_scoring": {"period": str(period or w), "teams": teams, "name": "New Franchise League"}}
-state = {'W': 13, 'period': 13, 'fb': 200, 'puts': []}
+state = {'W': 13, 'period': 13, 'fb': 200, 'puts': [], 'act': [], 'actdata': {}}
 def route(r):
     u = r.request.url
     if 'workers.dev/live' in u:
@@ -148,6 +148,10 @@ def route(r):
     if '/scoreboard' in u: return r.fulfill(json={"week": {"number": state['W']}, "season": {"type": 2}, "events": []})
     if u.startswith('http://127.0.0.1') and '/projections.json' in u:
         p = dict(PROJ); p['week'] = state['W']; return r.fulfill(json=p)
+    if 'firebaseio.com/fgt/act/' in u:   # v1.38.0: Activity log saves (state['act'] = [path, body]) and reads (state['actdata'])
+        if r.request.method == 'PUT':
+            b = json.loads(r.request.post_data or '{}'); state['act'].append([u.split('firebaseio.com')[1].split('?')[0], b]); return r.fulfill(json=b)
+        return r.fulfill(json=state['actdata'])
     if 'firebaseio.com/fgt/path' in u:   # v1.36.1: trend saves (state['fb'] = status the database answers)
         if r.request.method == 'PUT': state['puts'].append(state['fb'])
         if state['fb'] != 200: return r.fulfill(status=state['fb'], json={"error": "Permission denied"})
@@ -379,6 +383,49 @@ with sync_playwright() as pw:
     pg.click('.tabbtn[data-tab="match"]'); pg.wait_for_timeout(900)
     check('w15 eliminated team matchup card', 'season is over' in pg.inner_text('#view'))
     if shots: shot(pg, 'w15-pit-matchup')
+    ctx.close()
+
+    # ===== v1.38.0 Activity log (admin): saves + the Settings page =====
+    T15 = fake_ms(15); H = 3600000
+    state['actdata'] = {
+        '2026-12-16': {'dA1t11g0': {'w': '11-0', 'd': 0, 'n': 3, 's': 1500, 'l': T15 - H, 'tb': {'h': 900, 'm': 600}},
+                       'dB1t11g0': {'w': '11-0', 'd': 1, 'n': 1, 's': 120, 'l': T15 - 3 * H, 'tb': {'h': 120}},
+                       'dC1t11g1': {'w': '11-1', 'd': 0, 'n': 2, 's': 600, 'l': T15 - 2 * H, 'tb': {'m': 600}}},
+        '2026-12-14': {'dD1t8': {'w': '8', 'd': 0, 'n': 4, 's': 2000, 'l': T15 - 2 * 86400000, 'tb': {'s': 2000}}},
+        '2026-12-10': {'dE1t3': {'w': '3', 'd': 0, 'n': 1, 's': 60, 'l': T15 - 6 * 86400000, 'tb': {'h': 60}}},
+        '2026-12-01': {'dF1t9': {'w': '9', 'd': 0, 'n': 2, 's': 300, 'l': T15 - 15 * 86400000, 'tb': {'h': 300}}}}
+    state['act'] = []
+    ctx, pg, errs = open_app(15, extra=ADM)
+    pg.wait_for_timeout(2500)
+    puts = [b for p, b in state['act']]
+    check('v1.38 activity: a visit is saved on open (Dallas (Wes), 1 visit, server time)', len(puts) >= 1 and puts[0].get('w') == '11-0' and puts[0].get('n') == 1 and puts[0].get('l') == {'.sv': 'timestamp'} and state['act'][0][0].startswith('/fgt/act/2026/2026-12-16/'), state['act'][:2])
+    pg.evaluate("window.__fgt.actTick(false)"); pg.wait_for_timeout(300)
+    check('v1.38 activity: checking again within 20 min is the same visit', pg.evaluate("window.__fgt.actState().n") == 1, pg.evaluate("window.__fgt.actState()"))
+    pg.evaluate("(function(){ const a = window.__fgt.actState(); a.la -= 21 * 60000; })()"); pg.evaluate("window.__fgt.actTick(false)"); pg.wait_for_timeout(300)
+    check('v1.38 activity: back after 20+ min = a 2nd visit, saved right away', pg.evaluate("window.__fgt.actState().n") == 2 and state['act'][-1][1].get('n') == 2, state['act'][-1])
+    pg.click('#gearBtn'); pg.wait_for_timeout(700)
+    check('v1.38 activity: Settings shows Activity log for admin', pg.evaluate("!document.getElementById('actBtn').hidden"))
+    pg.click('#actBtn'); pg.wait_for_timeout(1600)
+    body = pg.inner_text('#actBody')
+    rows = pg.evaluate("[...document.querySelectorAll('#actBody .acrow')].map(r => r.querySelector('.acnm').innerText.replace(/\\s+/g, ' ') + ' ' + r.querySelector('.acwhen').innerText.replace(/\\s+/g, ' ') + ' ' + r.querySelector('.acln').innerText.replace(/\\s+/g, ' '))")
+    check('v1.38 activity page: 13 rows (Dallas split in two)', len(rows) == 13, len(rows))
+    check('v1.38 activity page: most recent first = Dallas (Wes) (today), 4 times + laptop 1', rows and rows[0].startswith('Dallas (Wes)') and '(today)' in rows[0] and '4 times' in rows[0] and 'mostly Scoreboard' in rows[0] and pg.evaluate("document.querySelector('#actBody .acrow .aclap') && document.querySelector('#actBody .acrow .aclap').textContent") == '1', rows[:2])
+    check('v1.38 activity page: Dallas (Rick) separate, today, 2 times', len(rows) > 1 and rows[1].startswith('Dallas (Rick)') and '2 times' in rows[1] and 'Rick · Safe Mode' in rows[1], rows[1:2])
+    check('v1.38 activity page: Indianapolis (2 days ago), Buffalo (6 days ago)', any(r.startswith('Indianapolis') and '(2 days ago)' in r and '4 times' in r for r in rows) and any(r.startswith('Buffalo') and '(6 days ago)' in r and '1 time ' in r + ' ' for r in rows), [r for r in rows if r.startswith(('Indianapolis', 'Buffalo'))])
+    check('v1.38 activity page: Baltimore last used 15 days ago, not in the 7-day count', any(r.startswith('Baltimore') and '(15 days ago)' in r and 'Not in the past 7 days' in r for r in rows), [r for r in rows if r.startswith('Baltimore')])
+    tiles = pg.evaluate("[...document.querySelectorAll('#actBody .actile b')].map(b => b.textContent)")
+    check('v1.38 activity page: summary tiles (on today 2 / 13, visits 11, time 1h 11m)', tiles == ['2 / 13', '11', '1h 11m'], tiles)
+    if shots: pg.wait_for_timeout(300); shot(pg, 'v138-activity')
+    check('v1.38 activity: no JS errors', not errs, errs)
+    ctx.close()
+    state['act'] = []
+    ctx, pg, errs = open_app(15, extra="localStorage.setItem('fgt-gsm', JSON.stringify('ek7n5ti1hb'));")
+    pg.wait_for_timeout(2500)
+    check('v1.38 activity: Grandpa Safe Mode phone saves as Dallas (Rick)', any(b.get('w') == '11-1' for p, b in state['act']), state['act'][:1])
+    ctx.close()
+    ctx, pg, errs = open_app(15)
+    pg.click('#gearBtn'); pg.wait_for_timeout(700)
+    check('v1.38 activity: hidden when admin is off', pg.evaluate("document.getElementById('actBtn').hidden"))
     ctx.close()
 
     # ===== Week 17 final (season over) =====
