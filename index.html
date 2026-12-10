@@ -5798,8 +5798,18 @@ function nlWriteStory(F, s, pk, fol){
     function(){ return 'A week ago they sat at ' + nlPc(t.ti - t.d7) + '.'; },
     function(){ return 'They were at ' + nlPc(t.ti - t.d7) + ' a week ago.'; },
     function(){ return 'That’s ' + (t.d7 > 0 ? 'up ' : 'down ') + nlPts(t.d7) + ' points from a week ago.'; }]) : ''; };
-  const quiet = function(t, dir){ return !F.P ? '' : t.mv.some(function(m){ return (m.own ? 1 : -1) * (m.d > 0 ? 1 : -1) === dir; }) ? '' : pk('cause.none', [
-    'Nothing on their own roster moved much.', 'Their own projections barely changed.', 'The change came from elsewhere in the bracket.']); };
+  // v1.40.0: "nothing moved" only when it can be checked: rosters saved in the last edition, no move by this team, and no
+  // projection mover in their next game (a move can change a later week's lineup, e.g. a Week 16 defense) -> else say
+  // what they did, or nothing
+  const quiet = function(t, dir){
+    if(!F.P || F.moves == null) return '';
+    const mv = F.moves.filter(function(m){ return m.id === t.id; })[0];
+    if(mv){ const lb = function(a){ return nlList(a.map(nlRoLabel)); }, out = [];
+      if(mv.add.length) out.push('added ' + lb(mv.add)); if(mv.drop.length) out.push('dropped ' + lb(mv.drop));
+      if(mv.toIr.length) out.push('moved ' + lb(mv.toIr) + ' to IR'); if(mv.offIr.length) out.push('brought ' + lb(mv.offIr) + ' back from IR');
+      return out.length && out.join(' ').split(' ').length <= 16 ? 'They ' + nlList(out) + ' ' + (F.since || 'lately') + '.' : 'They made roster moves ' + (F.since || 'lately') + '.'; }
+    return t.mv.some(function(m){ return (m.own ? 1 : -1) * (m.d > 0 ? 1 : -1) === dir; }) ? '' : pk('cause.none', [
+      'They made no roster moves, and their next-game projections barely changed.', 'No roster moves for them, and little change in their next-game projections.', 'Their next-game lineup held steady, and they made no moves.']); };
   const P = function(a){ return a.filter(Boolean); };
   if(s.ty === 'riser' || s.ty === 'faller'){
     const t = s.t, up = s.ty === 'riser', X = t.n;
