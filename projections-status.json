@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T13:29:35+00:00",
+ "at": "2026-12-10T21:48:08+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "84",
+    "QB": "83",
     "RB": "147",
-    "WR": "235",
-    "TE": "138"
+    "WR": "231",
+    "TE": "137"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 474,
-   "secs": 3.4,
+   "records": 475,
+   "secs": 3.8,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 263
+    "injury_flags": 265
    }
   },
   "espn": {
    "ok": true,
    "records": 411,
-   "secs": 0.7,
+   "secs": 0.5,
    "info": {
     "players": 1067,
     "kept": 411,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 32.5,
+   "secs": 26.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
+  "Spencer Rattler NO",
+  "Woody Marks HOU",
   "Parker Washington JAX",
-  "Braelon Allen NYJ",
-  "Tee Higgins CIN",
-  "Rashee Rice KC",
-  "Emeka Egbuka TB",
+  "Josh Downs KC",
+  "Travis Etienne NO",
+  "Zay Flowers BAL",
+  "Kyle McCord MIA",
+  "Breece Hall NYJ",
+  "Jordan Addison MIN",
+  "Malik Nabers NYG",
   "Bo Nix DEN",
-  "J.J. McCarthy NYG",
-  "Tommy DeVito NE",
-  "DJ Moore BUF",
-  "Rome Odunze CHI",
-  "Caleb Douglas MIA",
-  "Sam Darnold SEA",
-  "Chris Olave NO",
   "Drake London ATL",
-  "Denzel Boston CLE",
-  "Garrett Wilson NYJ",
-  "Aaron Jones MIN",
-  "Jaylen Warren PIT",
+  "Jakobi Meyers JAX",
+  "Joe Milton III PHI",
+  "Caleb Douglas MIA",
+  "Jordan Mason MIN",
+  "Ashton Jeanty LV",
+  "Andy Dalton ATL",
+  "Kirk Cousins MIN",
   "Baker Mayfield TB",
-  "Derrick Henry BAL",
-  "Shedeur Sanders CLE",
-  "Cam Ward TEN",
-  "Stefon Diggs WAS",
-  "Geno Smith NYJ",
-  "Rhamondre Stevenson NE"
+  "Matthew Stafford LA",
+  "Quinshon Judkins CLE",
+  "J.J. McCarthy NYG",
+  "Garrett Wilson NYJ",
+  "Rome Odunze CHI"
  ],
- "fp_unmatched_5plus_count": 70,
+ "fp_unmatched_5plus_count": 68,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 485
+   "projected": 486
   },
   "16": {
    "sites": [
@@ -146,31 +146,31 @@
     "espn"
    ],
    "players": 685,
-   "projected": 490
+   "projected": 491
   },
   "nm_scale": {
    "QB": 1.032,
-   "RB": 0.9,
-   "WR": 1.032,
-   "TE": 1.164,
+   "RB": 0.901,
+   "WR": 1.028,
+   "TE": 1.159,
    "K": 1.032,
-   "DST": 1.099
+   "DST": 1.089
   }
  },
  "scorecard": "week 14: 637 pre-kickoff projections saved",
  "consensus": {
-  "used": 403,
-  "fallback": 62,
-  "single_source_blend": 44,
-  "out_by_injury": 63,
-  "no_source_zero": 105,
+  "used": 402,
+  "fallback": 64,
+  "single_source_blend": 46,
+  "out_by_injury": 64,
+  "no_source_zero": 103,
   "added_from_sites": 4,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 166,
-   "1": 64,
-   "2": 245,
-   "3": 118,
+   "0": 165,
+   "1": 66,
+   "2": 243,
+   "3": 119,
    "4": 40
   },
   "min_sources": 2
