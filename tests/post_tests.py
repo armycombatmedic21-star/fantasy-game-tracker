@@ -441,16 +441,20 @@ with sync_playwright() as pw:
     bad = []
     for tid, lu in E['lu'].items():
         s_ = round(sum(x[1] for x in lu[1]), 1)
-        if abs(s_ - E['nx'][tid][4]) > 0.051: bad.append(('sum', tid, s_, E['nx'][tid][4]))
+        if lu[0] != 14 and abs(s_ - E['nx'][tid][4]) > 0.051: bad.append(('sum', tid, s_, E['nx'][tid][4]))   # v1.41: this week's nx = the Scoreboard's numbers
         if lu[0] == 14 and abs(s_ - eng['cw'][tid]['m']) > 0.5: bad.append(('engine', tid, s_, eng['cw'][tid]['m']))
     check('v1.39 numbers: lineup total = sum of the 8 rows = the engine total', not bad, bad)
     bad = []
+    sbm = pg.evaluate("(function(){ const F = window.__fgt; return F.liveModel().model.matchups.filter(x => x.home && x.away).map(x => [x.home.id, x.away.id, F.ENG.res.m[x.key].wa, F.ENG.res.m[x.key].pa, F.ENG.res.m[x.key].pb]); })()")
     for g_ in E['g']:
-        w_, a_, b_, wa_ = g_[0], g_[1], g_[2], g_[3]
-        pa_ = eng['path'][str(w_)][a_][b_][1]; pb_ = eng['path'][str(w_)][b_][a_][1]
-        if abs(wa_ - pa_) > 0.0001 or abs(pa_ + pb_ - 1) > 0.0002: bad.append(('path', g_, pa_, pb_))
-        if (wa_ >= 0.5) != (g_[4] >= g_[5]): bad.append(('favorite', g_))
-    check('v1.39 numbers: game win % = engine path (both sides add to 100), favorite = bigger total', len(E['g']) == 2 and not bad, bad or E['g'])
+        m_ = [x for x in sbm if sorted([x[0], x[1]]) == sorted([g_[1], g_[2]])]
+        if not m_: bad.append(('no game', g_)); continue
+        x = m_[0]; fl = x[0] != g_[1]
+        wa_, pa_, pb_ = (1 - x[2], x[4], x[3]) if fl else (x[2], x[3], x[4])
+        if abs(wa_ - g_[3]) > 0.0002 or abs(pa_ - g_[4]) > 0.051 or abs(pb_ - g_[5]) > 0.051: bad.append(('scoreboard', g_, [wa_, pa_, pb_]))
+        n_ = E['nx'].get(g_[1])
+        if n_ and n_[0] == 14 and (abs(n_[3] - g_[3]) > 0.0002 or abs(n_[4] - g_[4]) > 0.051): bad.append(('nx', g_, n_))
+    check('v1.41 numbers: this week\'s games before kickoff = the Scoreboard (win %, projected totals), desks too', len(E['g']) == 2 and not bad, bad or E['g'])
     bad = []
     for tid, road in E['road'].items():
         for w_, reach_, ops in road:
@@ -525,6 +529,8 @@ with sync_playwright() as pw:
     SID15 = '2026-12-15-0830-tue'
     check('v1.39 week 15: Tuesday Final published', nl_wait(pg, SID15), [pg.evaluate("window.__fgt.NL.why"), pg.evaluate("window.__fgt.NL.err"), list(state['news'])])
     E15 = state['news'].get(SID15, {}); t15 = ' '.join(nl_texts(E15))
+    old = pg.evaluate("(function(){ const F = window.__fgt, e = F.NL.eds[%s]; if(!e) return null; const d = document.createElement('div'); d.className = 'nlsheet nltest'; d.innerHTML = F.nlEdHtml(e); document.body.appendChild(d); const r = [[...d.querySelectorAll('.nl-gw .mc.nlmc')].map(c => c.querySelector('.rows').innerText.replace(/\\s+/g, ' ').trim()).sort(), (d.querySelector('#nlWkNote') || {}).textContent]; d.remove(); return r; })()" % json.dumps(SID))
+    check('v1.41 an older week\'s edition: Scoreboard-style cards with the final scores, note says printed odds', bool(old) and len(old[0]) == 2 and any('101.2' in c and '94.6' in c for c in old[0]) and 'odds this edition printed' in (old[1] or ''), old)
     check('v1.39 week 15: Wild Card losers gone (8 teams), results in the text', sorted(E15.get('t', {}).keys(), key=int) == ['1', '3', '5', '6', '7', '8', '9', '11'] and 'Miami beat Pittsburgh, 101.2 to 94.6' in t15 and 'Oakland beat Green Bay, 96.0 to 88.3' in t15, [sorted(E15.get('t', {}).keys()), t15[:300]])
     check('v1.39 week 15: compared with the last edition (changes saved)', E15.get('sl') == 'since last edition' and len(E15.get('dl', {})) == 8, [E15.get('sl'), E15.get('dl')])
     check('v1.39 week 15: text checks', not [t for t in nl_texts(E15) if BANNED.search(t)] and not nl_long(E15), [[t for t in nl_texts(E15) if BANNED.search(t)][:2], nl_long(E15)[:2]])
@@ -573,11 +579,17 @@ with sync_playwright() as pw:
     # the edition sheet: live cards with tags, updating
     pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, e = %s; e.at = Date.now(); NL.eds[e.id] = F.nlNorm ? F.nlNorm(e) : e; NL.ids.push(e.id); NL.ids.sort(); F.nlOpen(); })()" % json.dumps(EF))
     pg.wait_for_timeout(1200)
-    lc = pg.evaluate("[...document.querySelectorAll('.nlsheet .nl-gcard.nl-live')].map(c => c.innerText.replace(/\\s+/g, ' '))")
-    check('v1.40 live cards: 2 games, scores, win %, who is left (SNF / MNF tags), live footer', len(lc) == 2 and any('35' in c and 'MNF' in c and 'Live · ' in c for c in lc) and any('SNF' in c for c in lc), lc)
-    check('v1.40 live note on the week section', 'Live cards use the lineups set on CBS' in pg.inner_text('#nlWkNote'), pg.inner_text('#nlWkNote'))
-    ch = pg.evaluate("(function(){ const c = document.querySelector('.nlsheet .nl-gcard.nl-live'); return c ? Math.round(c.getBoundingClientRect().height) : 0; })()")
-    check('v1.40 live card stays compact (under 200 px tall at 393)', 0 < ch < 200, ch)
+    SAME = "(function(){ const t = c => c.querySelector('.rows').innerText.replace(/\\s+/g, ' ').trim(), sb = [...document.querySelectorAll('#cards > .mc')].map(t).sort(), nl = [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')].map(t).sort(); return [nl, sb]; })()"
+    lc = pg.evaluate(SAME)
+    check('v1.41 newsletter cards = the Scoreboard cards (same rows: names, win %, records, owners, scores, projections)', len(lc[0]) == 2 and lc[0] == lc[1] and any('35' in c for c in lc[0]), lc)
+    nc = pg.evaluate("(function(){ const c = [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')]; return [c.filter(x => x.querySelector('.pin, .lfp, .mchead')).length, c.map(x => [...x.querySelectorAll('.cft b')].map(b => b.textContent).join(' ')).sort().join('|'), c.filter(x => x.querySelector('.cft svg')).length, document.querySelectorAll('.nlsheet .nl-gcard').length]; })()")
+    check('v1.41 newsletter cards: no pin, no LEFT pill; AFC / NFC Wild Card header with no crest; old cards gone', nc == [0, 'AFC Wild Card|NFC Wild Card', 0, 0], nc)
+    check('v1.41 Scoreboard headers: no crest', pg.evaluate("document.querySelectorAll('#cards .cft svg').length") == 0)
+    check('v1.41 week note: cards use the CBS lineups like the Scoreboard', 'Cards use the lineups set on CBS' in pg.inner_text('#nlWkNote'), pg.inner_text('#nlWkNote'))
+    ch = pg.evaluate("(function(){ return [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')].map(c => Math.round(c.getBoundingClientRect().height)); })()")
+    check('v1.41 newsletter cards are compact (under 130 px tall at 393)', len(ch) == 2 and all(0 < x < 130 for x in ch), ch)
+    pg.evaluate("window.__fgt.nlLiveIfOpen()"); pg.wait_for_timeout(300)
+    check('v1.41 live refresh keeps the Scoreboard cards', pg.evaluate(SAME) == lc and pg.evaluate("document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc').length") == 2)
     check('v1.40 Roster Moves box at the bottom of Around the League', pg.evaluate("!!document.querySelector('#nl-al .nl-brief.nl-rmv:last-child')") and 'Roster Moves' in pg.inner_text('#nl-al'), pg.inner_text('#nl-al')[-300:])
     check('v1.40 no sideways overflow with live cards (393)', pg.evaluate("(function(){ const s = document.querySelector('.nlsheet'); return s.scrollWidth <= s.clientWidth + 1; })()"))
     if shots: pg.evaluate("window.__fgt.nlGo && 0"); pg.evaluate("document.querySelector('#nl-wk').scrollIntoView()"); pg.wait_for_timeout(400); shot(pg, 'v140-live-cards', False)
@@ -614,16 +626,16 @@ with sync_playwright() as pw:
     check('v1.40 Monday text checks', not [t for t in nl_texts(EM) if BANNED.search(t)] and not nl_long(EM), [[t for t in nl_texts(EM) if BANNED.search(t)][:2], nl_long(EM)[:3]])
     pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, e = %s; e.at = Date.now(); NL.eds[e.id] = e; NL.ids.push(e.id); NL.ids.sort(); F.nlOpen(); })()" % json.dumps(EM))
     pg.wait_for_timeout(1200)
-    lc = pg.evaluate("[...document.querySelectorAll('.nlsheet .nl-gcard.nl-live')].map(c => c.innerText.replace(/\\s+/g, ' '))")
-    check('v1.40 Monday live cards: Oakland Final, Pittsburgh MNF ×2', len(lc) == 2 and any('Final' in c and 'Oakland moves on' in c for c in lc) and any('MNF ×2' in c for c in lc), lc)
+    lc = pg.evaluate(SAME)
+    check('v1.41 Monday newsletter cards = the Scoreboard cards (Oakland done, Pittsburgh still playing)', len(lc[0]) == 2 and lc[0] == lc[1], lc)
     if shots: pg.evaluate("document.querySelector('#nl-wk').scrollIntoView()"); pg.wait_for_timeout(400); shot(pg, 'v140-monday-cards', False)
     check('v1.40 Monday: no JS errors', not errs, errs)
     ctx.close()
     for nm, size, extra in [('Safe Mode S20', (412, 915), "localStorage.setItem('fgt-gsm', JSON.stringify('ek7n5ti1hb'));"), ('340 zoom', (340, 740), '')]:
         ctx, pg, errs = open_app(14, extra=extra, size=size); wait_ti(pg); pg.wait_for_timeout(1500)
         pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, e = %s; e.at = Date.now(); NL.eds[e.id] = e; NL.ids.push(e.id); NL.ids.sort(); F.nlOpen(); })()" % json.dumps(EM)); pg.wait_for_timeout(1200)
-        ov = pg.evaluate("(function(){ const s = document.querySelector('.nlsheet'), c = [...document.querySelectorAll('.nlsheet .nl-gcard.nl-live')]; return [s.scrollWidth <= s.clientWidth + 1, c.length, c.every(x => x.scrollWidth <= x.clientWidth + 1)]; })()")
-        check('v1.40 ' + nm + ': live cards fit', ov[0] and ov[1] == 2 and ov[2], ov)
+        ov = pg.evaluate("(function(){ const s = document.querySelector('.nlsheet'), c = [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')]; return [s.scrollWidth <= s.clientWidth + 1, c.length, c.every(x => x.scrollWidth <= x.clientWidth + 1)]; })()")
+        check('v1.41 ' + nm + ': newsletter cards fit', ov[0] and ov[1] == 2 and ov[2], ov)
         if shots: pg.evaluate("document.querySelector('#nl-wk').scrollIntoView()"); pg.wait_for_timeout(400); shot(pg, 'v140-' + nm.replace(' ', '-'), False)
         check('v1.40 ' + nm + ': no JS errors', not errs, errs)
         ctx.close()
