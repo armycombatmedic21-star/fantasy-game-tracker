@@ -4,7 +4,9 @@ name: Projections
 on:
   schedule:
     # v1.11.0 (Wes, Nov 13): more runs around injury news and inactive lists. Odd minutes: GitHub delays :00 runs the most.
-    - cron: "0 13 * * *"      # every day 8:00 AM ET
+    # v1.40.0 (Wes, Dec 9): morning runs moved off the top of the hour and ahead of the 8:30 AM newsletter editions
+    - cron: "47 11 * * *"     # every day 6:47 AM ET
+    - cron: "47 12 * * *"     # every day 7:47 AM ET (backup: GitHub sometimes drops or delays a scheduled run)
     - cron: "47 21 * * 3,4,5" # Wed-Fri 4:47 PM ET (after the daily injury reports; Friday = final game statuses)
     - cron: "17 15 * * 6"     # Saturday 10:17 AM ET
     - cron: "17 19 * * 6"     # Saturday 2:17 PM ET
