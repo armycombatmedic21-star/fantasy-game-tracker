@@ -2369,10 +2369,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.41.0';
+const APP_VERSION = '1.41.1';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.41.1', 'The Playoff Newsletter’s game odds and projections now use each team’s best healthy lineup again (players already playing count as set on CBS), so a lineup nobody has set yet doesn’t throw off the numbers. The Scoreboard still shows the lineups set on CBS.'],
   ['1.41.0', 'Cleaner playoff game cards: the AFC / NFC header now matches the newsletter. In The Playoff Newsletter, each game card is now the same card as on the Scoreboard, with the same win odds and projected scores (the lineups set on CBS), and takes up less room.'],
   ['1.40.1', 'Small improvements behind the scenes.'],
   ['1.40.0', 'The Playoff Newsletter now comes out every morning but Wednesday, about 8:30 AM: the Monday Roundup, Tuesday Final, Thursday Preview, Friday Report, Saturday Injury Report and Game Day on Sunday. Once a game starts, its card in the edition goes live with the score, projected final, win odds and who\u2019s left to play. A new Roster Moves box shows every team\u2019s pickups and drops, and the edition name on the Scoreboard card is bigger.'],
@@ -5496,20 +5497,16 @@ function nlGather(sl){
   // this week's games, next week's games already set, last week's results
   const win = function(w, a, b){ const o = pp.path[w] && pp.path[w][a] && pp.path[w][a][b]; return o ? nlR4(o[1]) : 0.5; };
   const tot = function(w, id){ const L = luOf(w, id); return L ? L.m : 0; };
-  // v1.40.0: games already under way use the Scoreboard's numbers (the lineups set on CBS, points scored so far), so the
-  // printed card, the story and the live card agree; sc keeps the score at press time for later editions.
-  // v1.41.0 (Wes, Dec 9): before kickoff too (the cards are the Scoreboard's cards now, so the story matches them)
+  // v1.41.1 (Wes, Dec 10): this week's games always use the engine's best-lineup numbers (players whose game has started
+  // keep their real CBS spot and points; every unlocked spot gets the best healthy player) — CBS lineups are often unset
+  // early in the week, so they misread the odds. sc keeps the score at press time (comeback story) with those numbers.
   const LG = nlLiveGames(); X.live = LG; E.sc = [];
   B.games.forEach(function(g){
     if(!g.a || !g.b || g.w < 14) return;
     if(g.w === W && g.res.st !== 'fin'){
-      const lg = LG && LG[nlGk(g.a, g.b)];
-      if(lg && lg.wa != null && lg.pa != null){
-        const o = nlOrient(lg, g.a);
-        E.g.push([W, g.a, g.b, nlR4(o.wa), nlR1(o.pa), nlR1(o.pb)]);
-        if(lg.on) E.sc.push([g.a, g.b, nlR1(o.A.pts), nlR1(o.B.pts), o.A.nLeft, o.B.nLeft, nlR4(o.wa), nlR1(o.pa), nlR1(o.pb)]);
-        [[g.a, g.b, o.wa, o.pa, o.pb], [g.b, g.a, 1 - o.wa, o.pb, o.pa]].forEach(function(x){ const n = E.nx[x[0]]; if(n && n[0] === W && String(n[1]) === String(x[1])){ n[3] = nlR4(x[2]); n[4] = nlR1(x[3]); n[5] = nlR1(x[4]); } });
-      } else E.g.push([W, g.a, g.b, win(W, g.a, g.b), tot(W, g.a), tot(W, g.b)]);
+      const lg = LG && LG[nlGk(g.a, g.b)], wa = win(W, g.a, g.b), ta = tot(W, g.a), tb = tot(W, g.b);
+      E.g.push([W, g.a, g.b, wa, ta, tb]);
+      if(lg && lg.on){ const o = nlOrient(lg, g.a); E.sc.push([g.a, g.b, nlR1(o.A.pts), nlR1(o.B.pts), o.A.nLeft, o.B.nLeft, wa, ta, tb]); }
     }
     else if(g.w === W + 1 && !g.res.win) E.ng.push([g.w, g.a, g.b, win(g.w, g.a, g.b), tot(g.w, g.a), tot(g.w, g.b)]);
     if(g.res.st === 'fin' && g.res.win && (g.w === W - 1 || g.w === W)) E.rs.push([g.w, g.a, g.b, nlR1(g.res.pa), nlR1(g.res.pb), g.res.win]);
@@ -6241,9 +6238,7 @@ function nlSinceItems(e){
     told[id] = 1; }); });
   const moved = Object.keys(e.t).filter(function(id){ return !told[id] && Math.abs((pp.ti[id] || 0) - e.t[id][0]) >= 0.015; }).sort(function(a, b){ return Math.abs((pp.ti[b] || 0) - e.t[b][0]) - Math.abs((pp.ti[a] || 0) - e.t[a][0]); });
   if(moved.length) out.push({ k: 't' + moved.join(','), txt: 'Title odds moved: ' + moved.slice(0, 3).map(function(id){ return esc(teamName(id)) + ' <s>' + (e.t[id][0] * 100).toFixed(1) + '%</s> → <b>' + ((pp.ti[id] || 0) * 100).toFixed(1) + '%</b>'; }).join(', ') });
-  Object.keys(e.nx).forEach(function(id){ const n = e.nx[id]; let o = pp.path[n[0]] && pp.path[n[0]][id] && pp.path[n[0]][id][n[1]];
-    if(num(n[0]) === num(S.curWeek)){   // v1.41.0: this week's game printed the Scoreboard's number, so compare with the Scoreboard's number now
-      const LG = nlLiveGames(), lg = LG && LG[nlGk(id, n[1])]; o = e.at >= NL_SB_AT && lg && lg.wa != null ? [null, nlOrient(lg, id).wa] : null; }
+  Object.keys(e.nx).forEach(function(id){ const n = e.nx[id]; const o = pp.path[n[0]] && pp.path[n[0]][id] && pp.path[n[0]][id][n[1]];
     if(!o || told[id] || told[n[1]]) return;
     const me = String(S.team), side = n[1] === me ? false : id === me ? true : o[1] >= 0.5;   // name the side whose number it is (yours, else the favorite)
     if(Math.abs(o[1] - n[3]) >= 0.05 && side){ out.push({ k: 'w' + id + '-' + n[1], txt: '<b>' + esc(teamName(id)) + '</b> vs ' + esc(teamName(n[1])) + ', Week ' + n[0] + ': <s>' + nlWp(n[3]) + '</s> → <b>' + nlWp(o[1]) + '</b>' }); } });
@@ -6307,12 +6302,17 @@ function nlPage(e, id){
 // scores; no pin, no LEFT pill) — about 110 px tall instead of 175. This week's games use the Scoreboard's live numbers
 // (the lineups set on CBS) before and during games, and update while the edition is open. An older week's card (or this
 // week's while the Scoreboard shows another week) uses the numbers the edition printed, and final scores once known.
-const NL_SB_AT = Date.UTC(2026, 11, 10, 5);   // editions from here on print this week's games with the Scoreboard's numbers (v1.41.0)
+// v1.41.1: the newsletter's numbers for a live card = the engine's best-lineup pass (started players as set on CBS, with
+// their points; open spots = best healthy player), the same numbers as the odds and the story; null while the engine runs
+function nlBestE(W, a, b){
+  const pp = ENG.res && ENG.res.pp, o = pp && pp.path && pp.path[W] && pp.path[W][a] && pp.path[W][a][b], ca = pp && pp.cw && pp.cw[a], cb = pp && pp.cw && pp.cw[b];
+  return o && ca && cb ? { wa: num(o[1]), pa: num(ca.m), pb: num(cb.m) } : null;
+}
 function nlSbCard(e, g){
   const W = num(g[0]), a = String(g[1]), b = String(g[2]);
   if(W === num(S.curWeek) && S.week === S.curWeek){
     const LM = liveModel(), mt = LM && LM.model.matchups.find(function(x){ return x.home && x.away && nlGk(x.home.id, x.away.id) === nlGk(a, b); });
-    if(mt) return card(mt, false, LM, { nl: 1, W: W, E: engMatch(mt.key) });
+    if(mt) return card(mt, false, LM, { nl: 1, W: W, E: nlBestE(W, String(mt.home.id), String(mt.away.id)) });
   }
   const r = poRes(W, a, b), fin = r.st === 'fin', on = fin || r.st === 'live';
   const T = function(id){ const p = poT(id); return { id: id, name: teamName(id), logo: p.logo, code: p.code, record: poRec(id) }; };
@@ -6327,7 +6327,7 @@ function nlLiveIfOpen(){
     const h = nlSbCard(e, g); if(el._h !== h){ el._h = h; el.innerHTML = h; } });
   const nt = NL.sheet.querySelector('#nlWkNote'); if(nt){ const t = nlWkNote(e); if(nt.textContent !== t) nt.textContent = t; }
 }
-function nlWkNote(e){ return 'Games ' + poDates(e.week).replace('–', 'through') + '. ' + (num(e.week) === num(S.curWeek) && S.week === S.curWeek ? 'Cards use the lineups set on CBS, like the Scoreboard, and update live.' : 'Cards show the odds this edition printed, and final scores once games end.'); }
+function nlWkNote(e){ return 'Games ' + poDates(e.week).replace('–', 'through') + '. ' + (num(e.week) === num(S.curWeek) && S.week === S.curWeek ? 'Odds and projections use each team’s best healthy lineup; players already playing count as set on CBS. Scores update live.' : 'Cards show the odds this edition printed, and final scores once games end.'); }
 function nlEdHtml(e){
   const x = e.txt || {}, ids = nlRank(e), top = e.t[ids[0]] ? e.t[ids[0]][0] : 1, my = S.team && e.t[S.team] ? String(S.team) : null, at = num(e.at) || Date.now(), ty = nlTy(e);
   let h = '<div class="nlhd"><button id="nlBack">‹ Scoreboard</button><span class="nl-t">Playoff Newsletter</span><button id="nlDone">Done</button></div>' +

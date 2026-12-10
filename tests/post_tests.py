@@ -441,20 +441,15 @@ with sync_playwright() as pw:
     bad = []
     for tid, lu in E['lu'].items():
         s_ = round(sum(x[1] for x in lu[1]), 1)
-        if lu[0] != 14 and abs(s_ - E['nx'][tid][4]) > 0.051: bad.append(('sum', tid, s_, E['nx'][tid][4]))   # v1.41: this week's nx = the Scoreboard's numbers
+        if abs(s_ - E['nx'][tid][4]) > 0.051: bad.append(('sum', tid, s_, E['nx'][tid][4]))   # v1.41: this week's nx = the Scoreboard's numbers
         if lu[0] == 14 and abs(s_ - eng['cw'][tid]['m']) > 0.5: bad.append(('engine', tid, s_, eng['cw'][tid]['m']))
     check('v1.39 numbers: lineup total = sum of the 8 rows = the engine total', not bad, bad)
     bad = []
-    sbm = pg.evaluate("(function(){ const F = window.__fgt; return F.liveModel().model.matchups.filter(x => x.home && x.away).map(x => [x.home.id, x.away.id, F.ENG.res.m[x.key].wa, F.ENG.res.m[x.key].pa, F.ENG.res.m[x.key].pb]); })()")
     for g_ in E['g']:
-        m_ = [x for x in sbm if sorted([x[0], x[1]]) == sorted([g_[1], g_[2]])]
-        if not m_: bad.append(('no game', g_)); continue
-        x = m_[0]; fl = x[0] != g_[1]
-        wa_, pa_, pb_ = (1 - x[2], x[4], x[3]) if fl else (x[2], x[3], x[4])
-        if abs(wa_ - g_[3]) > 0.0002 or abs(pa_ - g_[4]) > 0.051 or abs(pb_ - g_[5]) > 0.051: bad.append(('scoreboard', g_, [wa_, pa_, pb_]))
-        n_ = E['nx'].get(g_[1])
-        if n_ and n_[0] == 14 and (abs(n_[3] - g_[3]) > 0.0002 or abs(n_[4] - g_[4]) > 0.051): bad.append(('nx', g_, n_))
-    check('v1.41 numbers: this week\'s games before kickoff = the Scoreboard (win %, projected totals), desks too', len(E['g']) == 2 and not bad, bad or E['g'])
+        w_, a_, b_, wa_ = g_[0], g_[1], g_[2], g_[3]
+        pa_ = eng['path'][str(w_)][a_][b_][1]
+        if abs(wa_ - pa_) > 0.0001 or abs(g_[4] - eng['cw'][a_]['m']) > 0.5 or abs(g_[5] - eng['cw'][b_]['m']) > 0.5: bad.append(('best', g_, pa_))
+    check('v1.41.1 numbers: this week\'s games = the engine best lineups (path win %, cw totals)', len(E['g']) == 2 and not bad, bad or E['g'])
     bad = []
     for tid, road in E['road'].items():
         for w_, reach_, ops in road:
@@ -563,12 +558,10 @@ with sync_playwright() as pw:
     check('v1.40 rosters saved in the edition (12 teams, id|name|pos|nfl|status)', len(EF.get('ro', {})) == 12 and all(len(str(x).split('|')) == 5 for x in EF['ro']['11']), list(EF.get('ro', {}).items())[:1])
     eng = pg.evaluate("(function(){ const F = window.__fgt, m = F.liveModel().model.matchups.filter(x => x.home && x.away).map(x => [x.home.id, x.away.id, F.ENG.res.m[x.key].wa, F.ENG.res.m[x.key].pa, F.ENG.res.m[x.key].pb]); return m; })()")
     bad = []
+    pth = pg.evaluate("window.__fgt.ENG.res.pp.path[14]")
     for g in EF.get('g', []):
-        m = [x for x in eng if sorted([x[0], x[1]]) == sorted([g[1], g[2]])]
-        if not m: bad.append(['no match', g]); continue
-        x = m[0]; wa = x[2] if x[0] == g[1] else 1 - x[2]
-        if abs(wa - g[3]) > 0.0002: bad.append([g, x])
-    check('v1.40 Friday: games under way use the Scoreboard numbers (win %), score saved (sc)', len(EF.get('g', [])) == 2 and not bad and len(EF.get('sc', [])) == 2, [bad, EF.get('sc')])
+        if abs(pth[g[1]][g[2]][1] - g[3]) > 0.0002: bad.append([g, pth[g[1]][g[2]][1]])
+    check('v1.41.1 Friday: games under way use the engine best-lineup numbers (win %), score saved (sc)', len(EF.get('g', [])) == 2 and not bad and len(EF.get('sc', [])) == 2, [bad, EF.get('sc')])
     sc6 = [x for x in EF.get('sc', []) if '6' in (x[0], x[1])]
     check('v1.40 Friday: Miami 35, Pittsburgh 6 after Thursday night', sc6 and sorted([sc6[0][2], sc6[0][3]]) == [6, 35], sc6)
     check('v1.40 Friday Report leads with the early score ("after Thursday night")', 'Miami' in EF['txt']['hd'] and 'after Thursday night' in tf and EF['txt']['lk'].startswith('early:'), [EF['txt']['hd'], EF['txt']['lk'], tf[:300]])
@@ -579,13 +572,16 @@ with sync_playwright() as pw:
     # the edition sheet: live cards with tags, updating
     pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, e = %s; e.at = Date.now(); NL.eds[e.id] = F.nlNorm ? F.nlNorm(e) : e; NL.ids.push(e.id); NL.ids.sort(); F.nlOpen(); })()" % json.dumps(EF))
     pg.wait_for_timeout(1200)
-    SAME = "(function(){ const t = c => c.querySelector('.rows').innerText.replace(/\\s+/g, ' ').trim(), sb = [...document.querySelectorAll('#cards > .mc')].map(t).sort(), nl = [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')].map(t).sort(); return [nl, sb]; })()"
+    SAME = "(function(){ const t = c => [...c.querySelectorAll('.tn b, .sc > b')].map(x => x.textContent.trim()).join(' '), sb = [...document.querySelectorAll('#cards > .mc')].map(t).sort(), nl = [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')].map(t).sort(); return [nl, sb]; })()"
+    BEST = "(function(){ const pp = window.__fgt.ENG.res.pp; return [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')].map(c => { const k = c.closest('[data-nlg]').dataset.nlg.split('-').map(i => pp.cw[i] ? pp.cw[i].m.toFixed(1) : '?').sort().join(' '), v = [...c.querySelectorAll('.sc small')].map(x => x.textContent.trim()).sort().join(' '); return [k, v]; }); })()"
     lc = pg.evaluate(SAME)
-    check('v1.41 newsletter cards = the Scoreboard cards (same rows: names, win %, records, owners, scores, projections)', len(lc[0]) == 2 and lc[0] == lc[1] and any('35' in c for c in lc[0]), lc)
+    check('v1.41 newsletter cards: same teams and scores as the Scoreboard', len(lc[0]) == 2 and lc[0] == lc[1] and any('35' in c for c in lc[0]), lc)
+    bc = pg.evaluate(BEST)
+    check('v1.41.1 newsletter card projections = the engine best lineups (not CBS lineups)', len(bc) == 2 and all(x[0] == x[1] for x in bc), bc)
     nc = pg.evaluate("(function(){ const c = [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')]; return [c.filter(x => x.querySelector('.pin, .lfp, .mchead')).length, c.map(x => [...x.querySelectorAll('.cft b')].map(b => b.textContent).join(' ')).sort().join('|'), c.filter(x => x.querySelector('.cft svg')).length, document.querySelectorAll('.nlsheet .nl-gcard').length]; })()")
     check('v1.41 newsletter cards: no pin, no LEFT pill; AFC / NFC Wild Card header with no crest; old cards gone', nc == [0, 'AFC Wild Card|NFC Wild Card', 0, 0], nc)
     check('v1.41 Scoreboard headers: no crest', pg.evaluate("document.querySelectorAll('#cards .cft svg').length") == 0)
-    check('v1.41 week note: cards use the CBS lineups like the Scoreboard', 'Cards use the lineups set on CBS' in pg.inner_text('#nlWkNote'), pg.inner_text('#nlWkNote'))
+    check('v1.41.1 week note: best healthy lineups', 'best healthy lineup' in pg.inner_text('#nlWkNote'), pg.inner_text('#nlWkNote'))
     ch = pg.evaluate("(function(){ return [...document.querySelectorAll('.nlsheet .nl-gw .mc.nlmc')].map(c => Math.round(c.getBoundingClientRect().height)); })()")
     check('v1.41 newsletter cards are compact (under 130 px tall at 393)', len(ch) == 2 and all(0 < x < 130 for x in ch), ch)
     pg.evaluate("window.__fgt.nlLiveIfOpen()"); pg.wait_for_timeout(300)
