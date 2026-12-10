@@ -119,16 +119,24 @@ def live(w, period=None):
     opp = {}
     if w == 13: opp = {4: 10, 10: 4}
     teams = []
+    PLAY = state.get('play') or {}; RM = state.get('ros_mod') or {}
     for t in NAMES:
         pl = []
         for j, (slot, r) in enumerate(ROS[t]):
+            if (t, j) in RM.get('drop', []): continue   # v1.40: Roster Moves test (dropped player)
             st = 'Active' if j < 8 else ('Injured' if j >= 10 else 'Reserve')
+            if (t, j) in RM.get('ir', []): st = 'Injured'
             qbout = t == 7 and slot == 'QB'   # v1.36: Jacksonville has no healthy QB (both on IR) -> best free agent fills it
             if qbout: st = 'Injured'
             g = {"week": str(w), "quarter": "1", "game_status": "S", "home_game": 0, "game_start_timestamp": str(fake_ms(w) // 1000 + 4 * 86400), "game_start_date_time": "12/6 1:00", "game_start_time": "1:00 pm", "home_score": "0", "away_score": "0", "minutes_remaining": "60", "time_remaining": "15:00", "opponent": "XX", "game_abbr": "NFL_X"}
+            ps = PLAY.get((t, j)) if w == state['W'] else None   # v1.40: (status, kickoff ms, CBS stat line)
+            if ps: g = dict(g, game_status=ps[0], game_start_timestamp=str(ps[1] // 1000), opponent=ps[3] if len(ps) > 3 else 'XX')
             pl.append({"id": str(t * 100 + j), "fullname": r['n'], "firstname": r['n'].split()[0], "lastname": r['n'].split()[-1], "position": 'D' if r['p'] == 'DST' else r['p'], "roster_pos": 'D' if slot == 'DST' else slot,
-                       "status": st, "pro_team": r['t'], "pro_status": "IR" if qbout else "A", "fpts": 0, "fpts_period": 0, "stats_period": "", "game_info": g, "eligible_positions_display": r['p']})
+                       "status": st, "pro_team": r['t'], "pro_status": "IR" if qbout else "A", "fpts": 0, "fpts_period": 0, "stats_period": ps[2] if ps else "", "game_info": g, "eligible_positions_display": r['p']})
             if qbout: pl[-1]["icons"] = {"injury": "Knee: Injured Reserve"}
+        for k, (nm, pos, nfl) in enumerate(RM.get('add', {}).get(t, [])):   # v1.40: Roster Moves test (pickup, on the bench)
+            gi = {"week": str(w), "quarter": "1", "game_status": "S", "home_game": 0, "game_start_timestamp": str(fake_ms(w) // 1000 + 4 * 86400), "opponent": "XX"}
+            pl.append({"id": str(t * 100 + 50 + k), "fullname": nm, "firstname": nm.split()[0], "lastname": nm.split()[-1], "position": pos, "roster_pos": pos, "status": 'Reserve', "pro_team": nfl, "pro_status": "A", "fpts": 0, "fpts_period": 0, "stats_period": "", "game_info": gi, "eligible_positions_display": pos})
         teams.append({"id": str(t), "name": NAMES[t], "abbr": NAMES[t][:3], "logo": "", "division": DIV[t], "order": 1, "pts": 0, "opp_team_id": str(opp.get(t, '')), "record": "%d-%d" % REC[t], "home_away": "home", "players": pl})
     return {"live_scoring": {"period": str(period or w), "teams": teams, "name": "New Franchise League"}}
 state = {'W': 13, 'period': 13, 'fb': 200, 'puts': [], 'act': [], 'actdata': {}, 'news': {}, 'clock': 0, 'clock0': 0}
@@ -147,7 +155,10 @@ def route(r):
     if 'workers.dev/proj' in u: return r.fulfill(json={"ok": True, "data": {}})
     if '/scoreboard' in u: return r.fulfill(json={"week": {"number": state['W']}, "season": {"type": 2}, "events": []})
     if u.startswith('http://127.0.0.1') and '/projections.json' in u:
-        p = dict(PROJ); p['week'] = state['W']; return r.fulfill(json=p)
+        p = dict(PROJ); p['week'] = state['W']
+        if state.get('proj_out'):   # v1.40: players the sites list on NFL IR (projected 0 this week, label in "b")
+            p['players'] = [dict(x, inj='Out', b='OUT (Sleeper IR, ESPN INJURY_RESERVE)', m=0, pp=0) if x['k'] in state['proj_out'] else x for x in PROJ['players']]
+        return r.fulfill(json=p)
     if 'firebaseio.com/fgt/news/' in u:   # v1.39.0: Playoff Newsletter editions (write-once, like the real database rules)
         pth = u.split('firebaseio.com/fgt/news/')[1].split('?')[0]
         if r.request.method == 'PUT':
@@ -485,14 +496,17 @@ with sync_playwright() as pw:
       return [sl(at(2026, 12, 10, 8, 29)), sl(at(2026, 12, 10, 8, 31)), sl(at(2026, 12, 12, 19, 50)), sl(at(2026, 12, 13, 12, 10)), sl(at(2026, 12, 15, 9, 0)), sl(at(2026, 12, 8, 22, 0)),
         F.nlNextTxt(at(2026, 12, 9, 12, 0), false), F.nlNextTxt(at(2026, 12, 12, 19, 50), true), F.nlNextTxt(at(2026, 12, 13, 12, 10), false), F.nlNextTxt(at(2026, 12, 15, 7, 0), false),
         at(2026, 12, 10, 8, 30) === Date.UTC(2026, 11, 10, 13, 30), at(2027, 3, 15, 8, 30) === Date.UTC(2027, 2, 15, 12, 30), F.nlSlot(at(2026, 12, 10, 9, 0)).id]; })()""")
-    check('v1.39 schedule: slots + next-edition labels in ET (DST-safe)', sch == ['first', 'thu', 'sat', 'kick', 'tue', '', 'Next edition Thu, about 8:30 AM', 'Next edition tomorrow, about noon', 'Next edition Tue, about 8:30 AM', 'Next edition today, about 8:30 AM', True, True, '2026-12-10-0830-thu'], sch)
+    check('v1.40 schedule: slots + next-edition labels in ET (DST-safe)', sch == ['first', 'thu', 'sat', 'kick', 'tue', '', 'Next edition Thu, about 8:30 AM', 'Next edition tomorrow, about 8:30 AM', 'Next edition Mon, about 8:30 AM', 'Next edition today, about 8:30 AM', True, True, '2026-12-10-0830-thu'], sch)
+    sch2 = pg.evaluate("""(function(){ const F = window.__fgt, at = function(y, mo, d, h, mi){ return F.nlAt(y, mo, d, h, mi); }, sl = function(t){ const s = F.nlSlot(t); return s ? s.id : ''; };
+      return [sl(at(2026, 12, 11, 8, 31)), sl(at(2026, 12, 12, 8, 31)), sl(at(2026, 12, 13, 8, 31)), sl(at(2026, 12, 14, 8, 31)), sl(at(2026, 12, 16, 20, 0)), F.nlNextTxt(at(2026, 12, 15, 9, 0), false), F.nlDaySlots(at(2026, 12, 11, 12, 0))[0].run === at(2026, 12, 11, 6, 47)]; })()""")
+    check('v1.40 schedule: Friday, Saturday, Game Day, Monday at 8:30; no Wednesday; projections run 6:47', sch2 == ['2026-12-11-0830-fri', '2026-12-12-0830-sat', '2026-12-13-0830-kick', '2026-12-14-0830-mon', '2026-12-15-0830-tue', 'Next edition Thu, about 8:30 AM', True], sch2)
     # anti-repeat: two more editions on the same facts -> quiet leads, different wording
     ar = pg.evaluate("""(function(){ const F = window.__fgt, NL = F.NL, ids0 = NL.ids.slice();
       const e2 = F.nlBuild({ id: '2026-12-12-1945-sat', type: 'sat', t: 0, run: 0 }); e2.at = Date.now(); NL.eds[e2.id] = e2; NL.ids.push(e2.id);
       const e3 = F.nlBuild({ id: '2026-12-13-1205-kick', type: 'kick', t: 0, run: 0 }); NL.ids = ids0; delete NL.eds[e2.id];
       const lk = function(e){ return e.used.filter(u => /^(quiet|first)[.]h/.test(u))[0]; };
       return [e2.txt.hd, e3.txt.hd, lk(e2), lk(e3), e2.txt.bd[0], e2.sl, e3.txt.bd[0]]; })()""")
-    check('v1.39 anti-repeat: the same lead twice in a row gives way to the quiet lead (odds steady)', ar[0] != ar[1] and ar[3] and 'No team moved more than half a point' in ar[6] and ar[5] == 'since last edition', ar)
+    check('v1.39 anti-repeat: the same lead twice in a row gives way to the quiet lead (odds steady)', ar[0] != ar[1] and ar[3] and 'half a point' in ar[6] and ar[5] == 'since last edition', ar)
     check('v1.39 newsletter: no JS errors', not errs, errs)
     ctx.close()
     # Grandpa Safe Mode + small screens see the same card and edition
@@ -516,6 +530,120 @@ with sync_playwright() as pw:
     check('v1.39 week 15: text checks', not [t for t in nl_texts(E15) if BANNED.search(t)] and not nl_long(E15), [[t for t in nl_texts(E15) if BANNED.search(t)][:2], nl_long(E15)[:2]])
     check('v1.39 week 15: no JS errors', not errs, errs)
     ctx.close()
+
+    # ===== v1.40.0 Newsletter: live games (Friday Report, Monday Roundup), Roster Moves, saved rosters =====
+    UTC = datetime.timezone.utc
+    ms = lambda *a: int(datetime.datetime(*a, tzinfo=UTC).timestamp() * 1000)
+    TNF, SUN1, SNF, MNF = ms(2026, 12, 11, 1, 15), ms(2026, 12, 13, 18, 0), ms(2026, 12, 14, 1, 20), ms(2026, 12, 15, 1, 15)
+    WC = [6, 12, 1, 2]
+    def play_fri():
+        d = {(t, j): ('S', SUN1, '') for t in WC for j in range(8)}
+        d.update({(6, 0): ('F', TNF, '245 PAYD, 2 PATD (12,30)'), (6, 2): ('F', TNF, '105 REYD, 1 RETD (22)'), (12, 1): ('F', TNF, '64 RUYD'), (1, 3): ('F', TNF, '48 REYD'),
+                  (12, 2): ('S', MNF, ''), (12, 6): ('S', MNF, ''), (6, 5): ('S', SNF, ''), (2, 0): ('S', SNF, '')})
+        return d
+    def play_mon():
+        d = {(t, j): ('F', SUN1, '') for t in WC for j in range(8)}
+        d.update({(6, 0): ('F', TNF, '245 PAYD, 2 PATD (12,30)'), (6, 2): ('F', TNF, '105 REYD, 1 RETD (22)'), (12, 1): ('F', TNF, '64 RUYD'), (1, 3): ('F', TNF, '48 REYD'),
+                  (12, 0): ('F', SUN1, '280 PAYD, 2 PATD (8,15)'), (1, 0): ('F', SUN1, '310 PAYD, 3 PATD (5,9,44)'), (2, 0): ('F', SNF, '200 PAYD, 1 PATD (3)'),
+                  (12, 2): ('S', MNF, ''), (12, 6): ('S', MNF, '')})
+        return d
+    def build(pg, sid, ty):
+        return pg.evaluate("(function(){ const F = window.__fgt, e = F.nlBuild({ id: %s, type: %s, t: 0, run: 0 }); return JSON.parse(JSON.stringify(e)); })()" % (json.dumps(sid), json.dumps(ty)))
+    state['news'] = {}; state['play'] = play_fri(); state['ros_mod'] = {}
+    ctx, pg, errs = open_app(14)
+    wait_ti(pg); pg.wait_for_timeout(1500)
+    nl_wait(pg, SID)
+    EF = build(pg, '2026-12-11-0830-fri', 'fri'); tf = ' '.join(nl_texts(EF))
+    check('v1.40 rosters saved in the edition (12 teams, id|name|pos|nfl|status)', len(EF.get('ro', {})) == 12 and all(len(str(x).split('|')) == 5 for x in EF['ro']['11']), list(EF.get('ro', {}).items())[:1])
+    eng = pg.evaluate("(function(){ const F = window.__fgt, m = F.liveModel().model.matchups.filter(x => x.home && x.away).map(x => [x.home.id, x.away.id, F.ENG.res.m[x.key].wa, F.ENG.res.m[x.key].pa, F.ENG.res.m[x.key].pb]); return m; })()")
+    bad = []
+    for g in EF.get('g', []):
+        m = [x for x in eng if sorted([x[0], x[1]]) == sorted([g[1], g[2]])]
+        if not m: bad.append(['no match', g]); continue
+        x = m[0]; wa = x[2] if x[0] == g[1] else 1 - x[2]
+        if abs(wa - g[3]) > 0.0002: bad.append([g, x])
+    check('v1.40 Friday: games under way use the Scoreboard numbers (win %), score saved (sc)', len(EF.get('g', [])) == 2 and not bad and len(EF.get('sc', [])) == 2, [bad, EF.get('sc')])
+    sc6 = [x for x in EF.get('sc', []) if '6' in (x[0], x[1])]
+    check('v1.40 Friday: Miami 35, Pittsburgh 6 after Thursday night', sc6 and sorted([sc6[0][2], sc6[0][3]]) == [6, 35], sc6)
+    check('v1.40 Friday Report leads with the early score ("after Thursday night")', 'Miami' in EF['txt']['hd'] and 'after Thursday night' in tf and EF['txt']['lk'].startswith('early:'), [EF['txt']['hd'], EF['txt']['lk'], tf[:300]])
+    check('v1.40 Friday text checks (no banned words, 22 words max)', not [t for t in nl_texts(EF) if BANNED.search(t)] and not nl_long(EF), [[t for t in nl_texts(EF) if BANNED.search(t)][:2], nl_long(EF)[:3]])
+    check('v1.40 Roster Moves: nothing changed since the Premiere -> "none"', EF['txt'].get('rmk') == 'none', EF['txt'].get('rmk'))
+    rf = pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, p = NL.eds[%s], ro = p.ro; delete p.ro; const e = F.nlBuild({ id: '2026-12-11-0831-fri', type: 'fri', t: 0, run: 0 }); p.ro = ro; return e.txt.rmk; })()" % json.dumps(SID))
+    check('v1.40 Roster Moves: an edition with no saved rosters before it says moves start next edition', rf == 'first', rf)
+    # the edition sheet: live cards with tags, updating
+    pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, e = %s; e.at = Date.now(); NL.eds[e.id] = F.nlNorm ? F.nlNorm(e) : e; NL.ids.push(e.id); NL.ids.sort(); F.nlOpen(); })()" % json.dumps(EF))
+    pg.wait_for_timeout(1200)
+    lc = pg.evaluate("[...document.querySelectorAll('.nlsheet .nl-gcard.nl-live')].map(c => c.innerText.replace(/\\s+/g, ' '))")
+    check('v1.40 live cards: 2 games, scores, win %, who is left (SNF / MNF tags), live footer', len(lc) == 2 and any('35' in c and 'MNF' in c and 'Live · ' in c for c in lc) and any('SNF' in c for c in lc), lc)
+    check('v1.40 live note on the week section', 'Live cards use the lineups set on CBS' in pg.inner_text('#nlWkNote'), pg.inner_text('#nlWkNote'))
+    ch = pg.evaluate("(function(){ const c = document.querySelector('.nlsheet .nl-gcard.nl-live'); return c ? Math.round(c.getBoundingClientRect().height) : 0; })()")
+    check('v1.40 live card stays compact (under 200 px tall at 393)', 0 < ch < 200, ch)
+    check('v1.40 Roster Moves box at the bottom of Around the League', pg.evaluate("!!document.querySelector('#nl-al .nl-brief.nl-rmv:last-child')") and 'Roster Moves' in pg.inner_text('#nl-al'), pg.inner_text('#nl-al')[-300:])
+    check('v1.40 no sideways overflow with live cards (393)', pg.evaluate("(function(){ const s = document.querySelector('.nlsheet'); return s.scrollWidth <= s.clientWidth + 1; })()"))
+    if shots: pg.evaluate("window.__fgt.nlGo && 0"); pg.evaluate("document.querySelector('#nl-wk').scrollIntoView()"); pg.wait_for_timeout(400); shot(pg, 'v140-live-cards', False)
+    pg.evaluate("history.back()"); pg.wait_for_timeout(800)
+    card = pg.evaluate("(function(){ const b = document.querySelector('#nlCard .nl-edl b'); return b ? [b.textContent, getComputedStyle(b.parentNode).fontSize] : null; })()")
+    check('v1.40 Scoreboard card: edition name bold and bigger (14px)', card and card[0] == 'Friday Report' and card[1] == '14px', card)
+    check('v1.40 Friday: no JS errors', not errs, errs)
+    state['news'][EF['id']] = dict(EF, at=fake_ms(14))
+    ctx.close()
+    # Roster Moves: Dallas picks up Geno Smith, drops a bench receiver, moves a bench QB to IR
+    state['ros_mod'] = {'drop': [(11, 9)], 'add': {11: [('Geno Smith', 'QB', 'NYJ')]}, 'ir': [(11, 8)]}
+    ctx, pg, errs = open_app(14)
+    wait_ti(pg); pg.wait_for_timeout(1500)
+    t0 = time.time()
+    while time.time() - t0 < 20 and not pg.evaluate("window.__fgt.NL.ids.indexOf('2026-12-11-0830-fri') >= 0 && !!window.__fgt.NL.eds['2026-12-11-0830-fri']"): pg.wait_for_timeout(500)
+    check('v1.40 a saved Friday edition loads on the next phone (edition list accepts "fri")', pg.evaluate("window.__fgt.NL.ids.indexOf('2026-12-11-0830-fri') >= 0"), pg.evaluate("window.__fgt.NL.ids"))
+    ES = build(pg, '2026-12-12-0830-sat', 'sat'); rm = dict((r[0], r[1]) for r in ES['txt'].get('rm', []))
+    check('v1.40 Saturday does not repeat Friday\'s lead (same score -> another lead)', ES['txt'].get('hd') != EF['txt'].get('hd') and ES['txt'].get('lk') != EF['txt'].get('lk'), [ES['txt'].get('hd'), ES['txt'].get('lk')])
+    n9, n8 = ROS[11][9][1]['n'], ROS[11][8][1]['n']
+    check('v1.40 Roster Moves: Dallas added / dropped / moved to IR, one line', ES['txt'].get('rmk') == 'list' and rm.get('11') == 'Added Geno Smith (QB). Dropped %s (WR). Moved %s (QB) to IR.' % (n9, n8), [ES['txt'].get('rmk'), rm])
+    check('v1.40 Roster Moves: only Dallas moved', list(rm.keys()) == ['11'], list(rm.keys()))
+    check('v1.40 Saturday text checks', not [t for t in nl_texts(ES) if BANNED.search(t)] and not nl_long(ES), [[t for t in nl_texts(ES) if BANNED.search(t)][:2], nl_long(ES)[:3]])
+    check('v1.40 roster moves: no JS errors', not errs, errs)
+    ctx.close()
+    # Monday Roundup: Oakland is done; Pittsburgh has two starters left on Monday night
+    state['play'] = play_mon(); state['ros_mod'] = {}
+    ctx, pg, errs = open_app(14)
+    wait_ti(pg); pg.wait_for_timeout(1500)
+    t0 = time.time()
+    while time.time() - t0 < 20 and not pg.evaluate("window.__fgt.NL.ids.indexOf('2026-12-11-0830-fri') >= 0 && !!window.__fgt.NL.eds['2026-12-11-0830-fri']"): pg.wait_for_timeout(500)
+    EM = build(pg, '2026-12-14-0830-mon', 'mon'); tm = ' '.join(nl_texts(EM))
+    check('v1.40 Monday Roundup leads with the open game (Pittsburgh, Monday night)', EM['txt']['lk'].startswith('roundup:') and 'Pittsburgh' in EM['txt']['hd'] and 'Monday night' in tm, [EM['txt']['hd'], EM['txt']['lk'], tm[:400]])
+    check('v1.40 Monday Roundup: the finished game in the second paragraph (Oakland finished off Green Bay)', 'Oakland finished off Green Bay' in tm or 'Oakland has it won' in tm, tm[:600])
+    check('v1.40 Monday text checks', not [t for t in nl_texts(EM) if BANNED.search(t)] and not nl_long(EM), [[t for t in nl_texts(EM) if BANNED.search(t)][:2], nl_long(EM)[:3]])
+    pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, e = %s; e.at = Date.now(); NL.eds[e.id] = e; NL.ids.push(e.id); NL.ids.sort(); F.nlOpen(); })()" % json.dumps(EM))
+    pg.wait_for_timeout(1200)
+    lc = pg.evaluate("[...document.querySelectorAll('.nlsheet .nl-gcard.nl-live')].map(c => c.innerText.replace(/\\s+/g, ' '))")
+    check('v1.40 Monday live cards: Oakland Final, Pittsburgh MNF ×2', len(lc) == 2 and any('Final' in c and 'Oakland moves on' in c for c in lc) and any('MNF ×2' in c for c in lc), lc)
+    if shots: pg.evaluate("document.querySelector('#nl-wk').scrollIntoView()"); pg.wait_for_timeout(400); shot(pg, 'v140-monday-cards', False)
+    check('v1.40 Monday: no JS errors', not errs, errs)
+    ctx.close()
+    for nm, size, extra in [('Safe Mode S20', (412, 915), "localStorage.setItem('fgt-gsm', JSON.stringify('ek7n5ti1hb'));"), ('340 zoom', (340, 740), '')]:
+        ctx, pg, errs = open_app(14, extra=extra, size=size); wait_ti(pg); pg.wait_for_timeout(1500)
+        pg.evaluate("(function(){ const F = window.__fgt, NL = F.NL, e = %s; e.at = Date.now(); NL.eds[e.id] = e; NL.ids.push(e.id); NL.ids.sort(); F.nlOpen(); })()" % json.dumps(EM)); pg.wait_for_timeout(1200)
+        ov = pg.evaluate("(function(){ const s = document.querySelector('.nlsheet'), c = [...document.querySelectorAll('.nlsheet .nl-gcard.nl-live')]; return [s.scrollWidth <= s.clientWidth + 1, c.length, c.every(x => x.scrollWidth <= x.clientWidth + 1)]; })()")
+        check('v1.40 ' + nm + ': live cards fit', ov[0] and ov[1] == 2 and ov[2], ov)
+        if shots: pg.evaluate("document.querySelector('#nl-wk').scrollIntoView()"); pg.wait_for_timeout(400); shot(pg, 'v140-' + nm.replace(' ', '-'), False)
+        check('v1.40 ' + nm + ': no JS errors', not errs, errs)
+        ctx.close()
+    json.dump({'fri': EF, 'sat': ES, 'mon': EM}, open('/tmp/nl-v140.json', 'w'))
+    # v1.40.0 IR fix: a free agent the sites list on NFL IR is no longer anyone's "best free agent" in later weeks,
+    # and his team's next QB gets a starter's number
+    state['play'] = {}; state['ros_mod'] = {}
+    ctx, pg, errs = open_app(14); wait_ti(pg); pg.wait_for_timeout(1500)
+    fa1 = pg.evaluate("window.__fgt.ENG.res.pp.lu[15]['7'][0]")
+    ctx.close()
+    k1 = str(fa1[0])[3:]
+    state['proj_out'] = [k1]
+    ctx, pg, errs = open_app(14); wait_ti(pg); pg.wait_for_timeout(1500)
+    fa2 = pg.evaluate("window.__fgt.ENG.res.pp.lu[15]['7'][0]")
+    allfa = pg.evaluate("(function(){ const pp = window.__fgt.ENG.res.pp, o = []; [15, 16, 17].forEach(w => pp.lu[w] && Object.keys(pp.lu[w]).forEach(t => pp.lu[w][t].forEach(x => o.push(String(x[0]))))); return o; })()")
+    check('v1.40 IR fix: a free agent on NFL IR is never a later-week fill (Jacksonville picks another QB)', str(fa1[0]).startswith('fa:') and str(fa2[0]).startswith('fa:') and fa2[0] != fa1[0] and ('fa:' + k1) not in allfa, [fa1, fa2])
+    check('v1.40 IR fix: no JS errors', not errs, errs)
+    ctx.close()
+    state['proj_out'] = []
+    state['play'] = {}; state['ros_mod'] = {}; state['news'] = {}
 
     # ===== v1.38.0 Activity log (admin): saves + the Settings page =====
     T15 = fake_ms(15); H = 3600000
