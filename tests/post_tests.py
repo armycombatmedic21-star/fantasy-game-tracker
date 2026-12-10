@@ -643,6 +643,18 @@ with sync_playwright() as pw:
     check('v1.40 IR fix: no JS errors', not errs, errs)
     ctx.close()
     state['proj_out'] = []
+    # v1.40.1: Sneak Peek on the CURRENT week = each team's best lineup on this week's projections (the numbers behind the
+    # win %, = the Matchup tab's Optimal view), not the neutral later-week model
+    ctx, pg, errs = open_app(14, extra=ADM)
+    pg.click('.tabbtn[data-tab="standings"]'); pg.wait_for_timeout(800); pg.click('#ppeBtn'); wait_ti(pg); pg.wait_for_timeout(1200)
+    pg.click('#ppeSelBtn'); pg.wait_for_timeout(300); pg.click('[data-pt="12"]'); pg.wait_for_timeout(600)
+    pg.locator('[data-peek="14"]').click(); pg.wait_for_timeout(1200)
+    got = pg.evaluate("[...document.querySelectorAll('#peekOv .pkm .pts b')].map(b => b.textContent)")
+    want = pg.evaluate("(function(){ const pp = window.__fgt.ENG.res.pp, s = L => (Math.round(L.reduce((t, x) => t + (x ? x[1] : 0), 0) * 10) / 10).toFixed(1); return [s(pp.cw['12'].lu), s(pp.cw['6'].lu)]; })()")
+    note = pg.inner_text('#peekOv .pknote') if pg.query_selector('#peekOv .pknote') else ''
+    check('v1.40.1 Sneak Peek this week = best lineups on this week\'s projections (= Optimal), bench shown', got == want and 'Optimal view' in pg.inner_text('#peekOv') and pg.locator('#peekOv .benchlist .prow').count() >= 1, [got, want, note[:120]])
+    check('v1.40.1 Sneak Peek: no JS errors', not errs, errs)
+    ctx.close()
     state['play'] = {}; state['ros_mod'] = {}; state['news'] = {}
 
     # ===== v1.38.0 Activity log (admin): saves + the Settings page =====

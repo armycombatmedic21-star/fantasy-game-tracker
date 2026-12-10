@@ -2363,10 +2363,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.40.0';
+const APP_VERSION = '1.40.1';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.40.1', 'Small improvements behind the scenes.'],
   ['1.40.0', 'The Playoff Newsletter now comes out every morning but Wednesday, about 8:30 AM: the Monday Roundup, Tuesday Final, Thursday Preview, Friday Report, Saturday Injury Report and Game Day on Sunday. Once a game starts, its card in the edition goes live with the score, projected final, win odds and who\u2019s left to play. A new Roster Moves box shows every team\u2019s pickups and drops, and the edition name on the Scoreboard card is bigger.'],
   ['1.39.4', 'Small improvements behind the scenes.'],
   ['1.39.3', 'Small improvements behind the scenes.'],
@@ -4561,7 +4562,11 @@ function peekView(){
   const P = PATH.peek, pp = pathPP(); if(!P || !pp) return '';
   const t = P.t, w = P.w, r = pathRows(t, pp).find(function(x){ return x.w === w; });
   if(!r) return '<div class="empty">This round is no longer ahead.</div>';
-  const o = r.opps.find(function(x){ return x.id === P.b; }) || r.opps[0], b = o.id, LU = pp.lu[w] || {}, A = LU[t] || [], Bl = LU[b] || [];
+  const o = r.opps.find(function(x){ return x.id === P.b; }) || r.opps[0], b = o.id, LU = pp.lu[w] || {};
+  // v1.40.1 (Wes, Dec 9): the current week = each team's best lineup on THIS week's projections (the same lineups behind the
+  // win %, = the Matchup tab's Optimal view); later weeks = the sites' projections for that week
+  const cur = w === num(S.curWeek) && pp.cw && pp.cw[t] && pp.cw[b];
+  const A = cur ? pp.cw[t].lu : (LU[t] || []), Bl = cur ? pp.cw[b].lu : (LU[b] || []);
   const SL = ['QB', 'RB', 'WR', 'WR', 'FLEX', 'TE', 'K', 'DST'];
   const sum = function(L){ return L.reduce(function(s, x){ return s + (x ? x[1] : 0); }, 0); }, ta = sum(A), tb = sum(Bl), wa = Math.round(o.win * 100);
   const sdl = function(id){ const s = seedOf(id) || {}; return '#' + s.s + ' ' + esc(s.div || '') + ' · ' + esc(poRec(id)); };
@@ -4578,7 +4583,7 @@ function peekView(){
   h += '<div class="plist pklist"><div class="bnr st"><span class="sd l"></span><span class="mid"><h3>Best lineups</h3></span><span class="sd r"></span></div>' +
     SL.map(function(s, i){ return '<div class="prow pkrow">' + side(A[i], s, false) + '<span class="ctr"><span class="chip ' + s + '">' + s + '</span></span>' + side(Bl[i], s, true) + '</div>'; }).join('') + '</div>';
   // v1.35.1 (Wes): bench only (no IR section) — the rest of each roster, with that week's projection or why he can't play
-  const BN = pp.bn && pp.bn[w] || {}, bA = BN[t] || [], bB = BN[b] || [], nb = Math.max(bA.length, bB.length);
+  const BN = pp.bn && pp.bn[w] || {}, bA = cur ? pp.cw[t].bn || [] : BN[t] || [], bB = cur ? pp.cw[b].bn || [] : BN[b] || [], nb = Math.max(bA.length, bB.length);
   const bside = function(x, rt){
     if(!x) return '<div class="pside' + (rt ? ' r' : '') + '"></div>';
     const p = peekPlayer(x[0]); if(!p) return '<div class="pside' + (rt ? ' r' : '') + '"></div>';
@@ -4587,7 +4592,8 @@ function peekView(){
     for(let i = 0; i < nb; i++) h += '<div class="prow bench pkrow">' + bside(bA[i], false) + '<span class="ctr"><span class="chip">BN</span></span>' + bside(bB[i], true) + '</div>';
     h += '</div>'; }
   if([A, Bl].some(function(L){ return L.some(function(x){ return x && String(x[0]).indexOf('fa:') === 0; }); })) h += '<p class="pknote pkfan"><span class="pkfap">FREE AGENT</span> = a spot that team can’t fill that week, so the best free agent in our league is plugged in (each one used once).</p>';
-  h += '<p class="pknote">Not a real game. Each team’s best healthy lineup for Week ' + w + ' (skips injured players and NFL byes; a healthy player in the IR slot counts), using Sleeper + ESPN Week ' + w + ' projections — the same lineups the engine plays for the ' + wa + '%.</p>';
+  h += cur ? '<p class="pknote">This week’s game with each team’s best healthy lineup, on this week’s projections (CBS, Sleeper, ESPN, FantasyPros): the same lineups behind the ' + wa + '%, and the Matchup tab’s Optimal view. Players whose games are over count their real points.</p>' :
+    '<p class="pknote">Not a real game. Each team’s best healthy lineup for Week ' + w + ' (skips injured players and NFL byes; a healthy player in the IR slot counts), using Sleeper + ESPN Week ' + w + ' projections — the same lineups the engine plays for the ' + wa + '%.</p>';
   return h;
 }
 function peekPaint(){ if(peekSheet) try{ morph(peekSheet, peekView()); }catch(e){} }
@@ -7456,7 +7462,13 @@ function engineWorker(){
       Object.keys(g).forEach(function(k){ g[k].sort(function(a, b){ return b[1] - a[1]; }); });
       const sh = function(k){ return g[k].length ? g[k].shift() : ['', 0]; };
       const qb = sh('QB'), rb = sh('RB'), w1 = sh('WR'), w2 = sh('WR'), fx = g.RB.length && (!g.WR.length || g.RB[0][1] >= g.WR[0][1]) ? sh('RB') : sh('WR');
-      out[id] = { m: Math.round(mean(tot) * 10) / 10, lu: [qb, rb, w1, w2, fx, sh('TE'), sh('K'), sh('DST')] };
+      // v1.40.1 (Wes, Dec 9): this week's bench too (same numbers), for Sneak Peek on the current week = the Matchup tab's Optimal view
+      const PO = { QB: 0, RB: 1, WR: 2, TE: 3, K: 4, DST: 5 }, used = {};
+      const lu = [qb, rb, w1, w2, fx, sh('TE'), sh('K'), sh('DST')]; lu.forEach(function(x){ if(x[0]) used[x[0]] = 1; });
+      const bn = (T.bench || []).filter(function(q){ return q && !used[String(q.pid)]; }).map(function(q){ const p = best.p[q.pid], tag = q.out ? 'Out' : q.bye ? 'Bye' : '';
+        return [String(q.pid), tag ? null : p ? Math.round(p[0] * 10) / 10 : 0, tag, PO[q.pos] == null ? 9 : PO[q.pos]]; });
+      bn.sort(function(a, b){ return (a[2] ? 1 : 0) - (b[2] ? 1 : 0) || a[3] - b[3] || (b[1] || 0) - (a[1] || 0); });
+      out[id] = { m: Math.round(mean(tot) * 10) / 10, lu: lu, bn: bn.map(function(x){ return x.slice(0, 3); }) };
     });
     return out;
   }
