@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T23:51:10+00:00",
+ "at": "2026-12-10T03:09:20+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -9,8 +9,8 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "83",
-    "RB": "148",
+    "QB": "84",
+    "RB": "149",
     "WR": "235",
     "TE": "138"
    },
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 474,
-   "secs": 3.4,
+   "secs": 3.2,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 284
+    "injury_flags": 263
    }
   },
   "espn": {
    "ok": true,
-   "records": 410,
-   "secs": 1.1,
+   "records": 411,
+   "secs": 0.5,
    "info": {
     "players": 1067,
-    "kept": 410,
+    "kept": 411,
     "dropped": {
      "pos": 0,
      "team": 320,
-     "no_week_proj": 337
+     "no_week_proj": 336
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 165,
-   "secs": 30.5,
+   "records": 164,
+   "secs": 22.8,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 26
+    "no_projection": 27
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Geno Smith NYJ",
-  "Ollie Gordon II MIA",
-  "Jayden Daniels WAS",
-  "KC Concepcion CLE",
-  "Sam Darnold SEA",
-  "Josh Jacobs GB",
-  "Garrett Wilson NYJ",
-  "Quinshon Judkins CLE",
-  "Audric Estime NO",
-  "Drake London ATL",
-  "Tetairoa McMillan CAR",
+  "Trevor Lawrence JAX",
   "Jaylen Warren PIT",
-  "David Montgomery HOU",
+  "Pat Bryant DEN",
   "DJ Moore BUF",
-  "Josh Downs KC",
-  "Travis Etienne NO",
-  "Deebo Samuel Sr. SF",
-  "Jameson Williams DET",
-  "Blake Corum LA",
+  "Ladd McConkey LAC",
+  "Caleb Douglas MIA",
+  "Cam Ward TEN",
+  "Breece Hall NYJ",
+  "Tre Tucker LV",
+  "Drake London ATL",
   "Mike Evans SF",
-  "Rhamondre Stevenson NE",
+  "Shedeur Sanders CLE",
+  "KC Concepcion CLE",
+  "Denzel Boston CLE",
+  "Jonathan Taylor IND",
+  "Chris Olave NO",
+  "Parker Washington JAX",
   "Justin Herbert LAC",
-  "Bo Nix DEN",
-  "Zach Charbonnet SEA",
-  "Malik Nabers NYG"
+  "Kyren Williams LA",
+  "Jacory Croskey-Merritt WAS",
+  "Matthew Stafford LA",
+  "Braelon Allen NYJ",
+  "Baker Mayfield TB",
+  "Khalil Shakir BUF",
+  "Jakobi Meyers JAX"
  ],
- "fp_unmatched_5plus_count": 75,
+ "fp_unmatched_5plus_count": 70,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 486
+   "projected": 485
   },
   "16": {
    "sites": [
@@ -138,7 +138,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 491
+   "projected": 489
   },
   "17": {
    "sites": [
@@ -146,30 +146,30 @@
     "espn"
    ],
    "players": 685,
-   "projected": 492
+   "projected": 490
   },
   "nm_scale": {
-   "QB": 1.034,
-   "RB": 0.906,
-   "WR": 1.043,
-   "TE": 1.189,
-   "K": 1.039,
-   "DST": 1.086
+   "QB": 1.032,
+   "RB": 0.9,
+   "WR": 1.028,
+   "TE": 1.163,
+   "K": 1.031,
+   "DST": 1.097
   }
  },
  "scorecard": "week 14: 637 pre-kickoff projections saved",
  "consensus": {
-  "used": 398,
-  "fallback": 54,
-  "single_source_blend": 39,
-  "out_by_injury": 87,
-  "no_source_zero": 94,
+  "used": 403,
+  "fallback": 62,
+  "single_source_blend": 44,
+  "out_by_injury": 63,
+  "no_source_zero": 105,
   "added_from_sites": 4,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 165,
-   "1": 66,
-   "2": 244,
+   "0": 166,
+   "1": 64,
+   "2": 245,
    "3": 118,
    "4": 40
   },
