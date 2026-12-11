@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T06:13:20+00:00",
+ "at": "2026-12-11T11:11:12+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 408,
-   "secs": 0.5,
+   "secs": 1.1,
    "info": {
     "players": 1067,
     "kept": 408,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 20.8,
+   "secs": 23.0,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Audric Estime NO",
-  "Omarion Hampton LAC",
-  "Pat Bryant DEN",
-  "Breece Hall NYJ",
-  "Jonah Coleman DEN",
-  "Mike Evans SF",
-  "Tommy DeVito NE",
-  "KC Concepcion CLE",
-  "Andy Dalton ATL",
-  "Emeka Egbuka TB",
-  "Derrick Henry BAL",
-  "Kyle McCord MIA",
-  "Rashee Rice KC",
-  "Travis Etienne NO",
-  "D'Andre Swift CHI",
+  "Jalen Coker CAR",
+  "Baker Mayfield TB",
+  "Rome Odunze CHI",
+  "Braelon Allen NYJ",
+  "Ashton Jeanty LV",
+  "Jordan Love GB",
+  "Kyle Monangai CHI",
+  "Tee Higgins CIN",
+  "Saquon Barkley PHI",
+  "Stefon Diggs WAS",
   "Trevor Lawrence JAX",
-  "Jacoby Brissett BAL",
-  "Spencer Rattler NO",
-  "Luther Burden III CHI",
-  "Malik Nabers NYG",
-  "Jordan Mason MIN",
+  "Parker Washington JAX",
+  "D'Andre Swift CHI",
+  "Breece Hall NYJ",
   "Cam Ward TEN",
-  "Kyren Williams LA",
-  "Jameson Williams DET",
-  "Woody Marks HOU"
+  "Garrett Wilson NYJ",
+  "Omarion Hampton LAC",
+  "Jordan Mason MIN",
+  "Audric Estime NO",
+  "Caleb Douglas MIA",
+  "Luther Burden III CHI",
+  "Travis Etienne NO",
+  "Shedeur Sanders CLE",
+  "Jacoby Brissett BAL",
+  "Spencer Rattler NO"
  ],
- "fp_unmatched_5plus_count": 70,
+ "fp_unmatched_5plus_count": 69,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -149,12 +149,12 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.901,
-   "WR": 1.027,
-   "TE": 1.151,
-   "K": 1.034,
-   "DST": 1.09
+   "QB": 1.027,
+   "RB": 0.899,
+   "WR": 1.026,
+   "TE": 1.152,
+   "K": 1.032,
+   "DST": 1.092
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
