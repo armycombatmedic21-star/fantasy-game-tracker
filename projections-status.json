@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T12:48:11+00:00",
+ "at": "2026-12-11T14:52:06+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 473,
-   "secs": 3.8,
+   "secs": 3.3,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 408,
-   "secs": 0.7,
+   "secs": 0.4,
    "info": {
     "players": 1067,
     "kept": 408,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 32.4,
+   "secs": 26.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -93,32 +93,32 @@
  },
  "fp_unmatched_5plus": [
   "Chris Olave NO",
-  "Emeka Egbuka TB",
-  "Justin Herbert LAC",
-  "Pat Bryant DEN",
-  "Kyle Monangai CHI",
-  "Caleb Douglas MIA",
-  "Jonathan Taylor IND",
-  "Audric Estime NO",
-  "Josh Jacobs GB",
-  "Rhamondre Stevenson NE",
-  "Baker Mayfield TB",
-  "Chris Rodriguez Jr. JAX",
-  "Mike Evans SF",
-  "Jalen Coker CAR",
-  "Mason Rudolph PIT",
-  "Jonah Coleman DEN",
-  "Travis Etienne NO",
-  "Zay Flowers BAL",
-  "Khalil Shakir BUF",
+  "Josh Downs KC",
+  "Kirk Cousins MIN",
   "Drake London ATL",
-  "J.J. McCarthy NYG",
-  "Jacoby Brissett BAL",
+  "Jalen Coker CAR",
+  "Josh Jacobs GB",
+  "Garrett Wilson NYJ",
+  "Joe Milton III PHI",
+  "Emeka Egbuka TB",
+  "Zay Flowers BAL",
+  "Tre Tucker LV",
+  "Anthony Richardson IND",
+  "Mason Rudolph PIT",
+  "Tommy DeVito NE",
+  "Chase Brown CIN",
+  "Rhamondre Stevenson NE",
+  "Audric Estime NO",
+  "Shedeur Sanders CLE",
+  "Sam Darnold SEA",
+  "Jordan Love GB",
+  "Jacory Croskey-Merritt WAS",
+  "DJ Moore BUF",
+  "Baker Mayfield TB",
   "Aaron Jones MIN",
-  "Jameson Williams DET",
-  "Tommy DeVito NE"
+  "Jacoby Brissett BAL"
  ],
- "fp_unmatched_5plus_count": 70,
+ "fp_unmatched_5plus_count": 69,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 485
+   "projected": 484
   },
   "16": {
    "sites": [
@@ -152,24 +152,24 @@
    "QB": 1.031,
    "RB": 0.899,
    "WR": 1.026,
-   "TE": 1.154,
+   "TE": 1.155,
    "K": 1.033,
-   "DST": 1.093
+   "DST": 1.089
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
  "consensus": {
-  "used": 399,
-  "fallback": 64,
-  "single_source_blend": 46,
+  "used": 400,
+  "fallback": 63,
+  "single_source_blend": 45,
   "out_by_injury": 68,
   "no_source_zero": 102,
   "added_from_sites": 4,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 166,
-   "1": 67,
-   "2": 243,
+   "0": 167,
+   "1": 65,
+   "2": 244,
    "3": 117,
    "4": 40
   },
