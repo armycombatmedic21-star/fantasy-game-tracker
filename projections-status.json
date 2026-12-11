@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:52:06+00:00",
+ "at": "2026-12-11T21:48:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -10,9 +10,9 @@
    "requests": 4,
    "total_available": {
     "QB": "82",
-    "RB": "147",
-    "WR": "230",
-    "TE": "137"
+    "RB": "146",
+    "WR": "228",
+    "TE": "136"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 473,
-   "secs": 3.3,
+   "records": 466,
+   "secs": 3.7,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 268
+    "injury_flags": 253
    }
   },
   "espn": {
    "ok": true,
    "records": 408,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
     "players": 1067,
     "kept": 408,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 164,
-   "secs": 26.2,
+   "records": 163,
+   "secs": 32.1,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 27
+    "no_projection": 28
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Chris Olave NO",
-  "Josh Downs KC",
-  "Kirk Cousins MIN",
-  "Drake London ATL",
-  "Jalen Coker CAR",
-  "Josh Jacobs GB",
-  "Garrett Wilson NYJ",
-  "Joe Milton III PHI",
-  "Emeka Egbuka TB",
-  "Zay Flowers BAL",
-  "Tre Tucker LV",
-  "Anthony Richardson IND",
-  "Mason Rudolph PIT",
-  "Tommy DeVito NE",
-  "Chase Brown CIN",
-  "Rhamondre Stevenson NE",
   "Audric Estime NO",
-  "Shedeur Sanders CLE",
-  "Sam Darnold SEA",
-  "Jordan Love GB",
-  "Jacory Croskey-Merritt WAS",
-  "DJ Moore BUF",
-  "Baker Mayfield TB",
+  "Breece Hall NYJ",
+  "Ladd McConkey LAC",
+  "Cam Ward TEN",
+  "Drake London ATL",
+  "Spencer Rattler NO",
+  "Rashee Rice KC",
+  "J.J. McCarthy NYG",
+  "Omarion Hampton LAC",
+  "Trevor Lawrence JAX",
+  "Malik Nabers NYG",
+  "Jonah Coleman DEN",
+  "Geno Smith NYJ",
+  "Khalil Shakir BUF",
   "Aaron Jones MIN",
-  "Jacoby Brissett BAL"
+  "Jordan Mason MIN",
+  "Denzel Boston CLE",
+  "KC Concepcion CLE",
+  "D'Andre Swift CHI",
+  "Jacoby Brissett BAL",
+  "Luther Burden III CHI",
+  "Kyle Monangai CHI",
+  "Bo Nix DEN",
+  "Jacory Croskey-Merritt WAS",
+  "Shedeur Sanders CLE"
  ],
- "fp_unmatched_5plus_count": 69,
+ "fp_unmatched_5plus_count": 71,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 484
+   "projected": 485
   },
   "16": {
    "sites": [
@@ -149,28 +149,28 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.899,
-   "WR": 1.026,
-   "TE": 1.155,
+   "QB": 1.029,
+   "RB": 0.919,
+   "WR": 1.024,
+   "TE": 1.149,
    "K": 1.033,
-   "DST": 1.089
+   "DST": 1.092
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
  "consensus": {
-  "used": 400,
-  "fallback": 63,
-  "single_source_blend": 45,
-  "out_by_injury": 68,
-  "no_source_zero": 102,
+  "used": 398,
+  "fallback": 57,
+  "single_source_blend": 39,
+  "out_by_injury": 77,
+  "no_source_zero": 101,
   "added_from_sites": 4,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 167,
-   "1": 65,
-   "2": 244,
-   "3": 117,
+   "0": 172,
+   "1": 62,
+   "2": 243,
+   "3": 116,
    "4": 40
   },
   "min_sources": 2
