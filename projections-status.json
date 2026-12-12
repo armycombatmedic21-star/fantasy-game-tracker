@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:48:04+00:00",
+ "at": "2026-12-12T15:18:08+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 465,
-   "secs": 3.5,
+   "secs": 3.4,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 163,
-   "secs": 20.3,
+   "secs": 31.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Justin Herbert LAC",
-  "Denzel Boston CLE",
-  "Emeka Egbuka TB",
-  "Jameson Williams DET",
-  "Cam Ward TEN",
-  "Josh Jacobs GB",
-  "Omarion Hampton LAC",
-  "Dylan Sampson CLE",
-  "Kirk Cousins MIN",
   "DJ Moore BUF",
-  "Chris Olave NO",
+  "Tre Tucker LV",
+  "Jameson Williams DET",
+  "Tee Higgins CIN",
+  "Jalen Coker CAR",
   "Jordan Addison MIN",
-  "Kyle Monangai CHI",
-  "J.J. McCarthy NYG",
-  "DK Metcalf PIT",
-  "Mike Evans SF",
-  "Parker Washington JAX",
-  "Caleb Douglas MIA",
-  "Tommy DeVito NE",
-  "Kyren Williams LA",
+  "Mason Rudolph PIT",
   "Breece Hall NYJ",
-  "Chase Brown CIN",
-  "Spencer Rattler NO",
-  "Raheim Sanders CLE",
-  "Braelon Allen NYJ"
+  "Anthony Richardson IND",
+  "Sam Darnold SEA",
+  "J.J. McCarthy NYG",
+  "Baker Mayfield TB",
+  "Ladd McConkey LAC",
+  "Rome Odunze CHI",
+  "Jordan Love GB",
+  "Drake London ATL",
+  "Aaron Jones MIN",
+  "Braelon Allen NYJ",
+  "Stefon Diggs WAS",
+  "Josh Downs KC",
+  "Cam Ward TEN",
+  "Omarion Hampton LAC",
+  "Denzel Boston CLE",
+  "Jonah Coleman DEN",
+  "KC Concepcion CLE"
  ],
  "fp_unmatched_5plus_count": 71,
  "future": {
@@ -149,11 +149,11 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.914,
-   "WR": 1.029,
+   "QB": 1.029,
+   "RB": 0.911,
+   "WR": 1.028,
    "TE": 1.157,
-   "K": 1.031,
+   "K": 1.033,
    "DST": 1.092
   }
  },
