@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T11:48:09+00:00",
+ "at": "2026-12-12T12:48:04+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 465,
-   "secs": 3.6,
+   "secs": 3.5,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 407,
-   "secs": 0.5,
+   "secs": 0.9,
    "info": {
     "players": 1067,
     "kept": 407,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 163,
-   "secs": 29.4,
+   "secs": 20.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jameson Williams DET",
-  "Jacory Croskey-Merritt WAS",
-  "Jordan Addison MIN",
-  "Mike Evans SF",
-  "Khalil Shakir BUF",
-  "Stefon Diggs WAS",
-  "Bo Nix DEN",
   "Justin Herbert LAC",
-  "Tee Higgins CIN",
-  "Derrick Henry BAL",
-  "KC Concepcion CLE",
-  "Garrett Wilson NYJ",
-  "Sam Darnold SEA",
-  "Chase Brown CIN",
-  "Jalen Coker CAR",
-  "Tre Tucker LV",
-  "Aaron Jones MIN",
   "Denzel Boston CLE",
-  "Dylan Sampson CLE",
-  "Pat Bryant DEN",
-  "Ladd McConkey LAC",
+  "Emeka Egbuka TB",
+  "Jameson Williams DET",
+  "Cam Ward TEN",
   "Josh Jacobs GB",
-  "Baker Mayfield TB",
-  "Jaylen Warren PIT",
-  "Kirk Cousins MIN"
+  "Omarion Hampton LAC",
+  "Dylan Sampson CLE",
+  "Kirk Cousins MIN",
+  "DJ Moore BUF",
+  "Chris Olave NO",
+  "Jordan Addison MIN",
+  "Kyle Monangai CHI",
+  "J.J. McCarthy NYG",
+  "DK Metcalf PIT",
+  "Mike Evans SF",
+  "Parker Washington JAX",
+  "Caleb Douglas MIA",
+  "Tommy DeVito NE",
+  "Kyren Williams LA",
+  "Breece Hall NYJ",
+  "Chase Brown CIN",
+  "Spencer Rattler NO",
+  "Raheim Sanders CLE",
+  "Braelon Allen NYJ"
  ],
- "fp_unmatched_5plus_count": 72,
+ "fp_unmatched_5plus_count": 71,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 484
+   "projected": 485
   },
   "16": {
    "sites": [
@@ -149,11 +149,11 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.918,
-   "WR": 1.022,
-   "TE": 1.152,
-   "K": 1.032,
+   "QB": 1.03,
+   "RB": 0.914,
+   "WR": 1.029,
+   "TE": 1.157,
+   "K": 1.031,
    "DST": 1.092
   }
  },
