@@ -1,0 +1,21 @@
+# Newsletter bot: started by the fgt-cron Cloudflare Worker at 8:31 AM ET, every day but Wednesday (Dec 12, 2026).
+# Opens the app in a hidden browser so the 8:30 edition publishes even if nobody has the app open.
+name: Newsletter
+on:
+  workflow_dispatch:
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.49.1
+      - run: python .github/scripts/nl_bot.py
