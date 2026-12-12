@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T06:11:56+00:00",
+ "at": "2026-12-12T11:32:16+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 465,
-   "secs": 4.5,
+   "secs": 4.1,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 407,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
     "players": 1067,
     "kept": 407,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 163,
-   "secs": 32.7,
+   "secs": 29.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Ashton Jeanty LV",
+  "Cam Ward TEN",
+  "Andy Dalton ATL",
+  "Stefon Diggs WAS",
+  "Drake London ATL",
+  "Pat Bryant DEN",
+  "Derrick Henry BAL",
+  "Parker Washington JAX",
   "Jalen Coker CAR",
   "Mike Evans SF",
-  "D'Andre Swift CHI",
-  "Zay Flowers BAL",
-  "Shedeur Sanders CLE",
-  "Audric Estime NO",
-  "DK Metcalf PIT",
-  "Josh Jacobs GB",
-  "Rashee Rice KC",
-  "Pat Bryant DEN",
-  "Jonah Coleman DEN",
-  "Kyle Monangai CHI",
-  "J.J. McCarthy NYG",
-  "Jameson Williams DET",
-  "Breece Hall NYJ",
-  "Andy Dalton ATL",
-  "DJ Moore BUF",
-  "Denzel Boston CLE",
+  "Jakobi Meyers JAX",
+  "Kirk Cousins MIN",
+  "Jaylen Warren PIT",
+  "Justin Herbert LAC",
+  "Cam Skattebo NYG",
   "Tre Tucker LV",
-  "Garrett Wilson NYJ",
+  "Chase Brown CIN",
   "Kyren Williams LA",
-  "Geno Smith NYJ",
-  "Stefon Diggs WAS",
-  "Caleb Douglas MIA"
+  "Jonathan Taylor IND",
+  "Mason Rudolph PIT",
+  "Spencer Rattler NO",
+  "D'Andre Swift CHI",
+  "Travis Etienne NO",
+  "Kyle McCord MIA",
+  "Aaron Jones MIN",
+  "Raheim Sanders CLE"
  ],
- "fp_unmatched_5plus_count": 71,
+ "fp_unmatched_5plus_count": 72,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 485
+   "projected": 484
   },
   "16": {
    "sites": [
@@ -149,10 +149,10 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.028,
-   "RB": 0.913,
-   "WR": 1.026,
-   "TE": 1.155,
+   "QB": 1.029,
+   "RB": 0.915,
+   "WR": 1.027,
+   "TE": 1.15,
    "K": 1.031,
    "DST": 1.091
   }
