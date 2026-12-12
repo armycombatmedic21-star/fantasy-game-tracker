@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:18:08+00:00",
+ "at": "2026-12-12T19:18:14+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 465,
-   "secs": 3.4,
+   "secs": 4.5,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 248
+    "injury_flags": 249
    }
   },
   "espn": {
    "ok": true,
    "records": 407,
-   "secs": 0.9,
+   "secs": 0.7,
    "info": {
     "players": 1067,
     "kept": 407,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 163,
-   "secs": 31.9,
+   "secs": 30.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "DJ Moore BUF",
-  "Tre Tucker LV",
-  "Jameson Williams DET",
-  "Tee Higgins CIN",
-  "Jalen Coker CAR",
-  "Jordan Addison MIN",
-  "Mason Rudolph PIT",
-  "Breece Hall NYJ",
-  "Anthony Richardson IND",
-  "Sam Darnold SEA",
-  "J.J. McCarthy NYG",
-  "Baker Mayfield TB",
+  "Derrick Henry BAL",
+  "Marvin Harrison Jr. HOU",
   "Ladd McConkey LAC",
-  "Rome Odunze CHI",
   "Jordan Love GB",
-  "Drake London ATL",
+  "Chris Olave NO",
+  "Kyren Williams LA",
+  "Tee Higgins CIN",
+  "Parker Washington JAX",
+  "Garrett Wilson NYJ",
+  "Geno Smith NYJ",
+  "J.J. McCarthy NYG",
+  "Luther Burden III CHI",
+  "KC Concepcion CLE",
+  "Kirk Cousins MIN",
+  "Cam Skattebo NYG",
+  "Justin Herbert LAC",
+  "Anthony Richardson IND",
   "Aaron Jones MIN",
-  "Braelon Allen NYJ",
-  "Stefon Diggs WAS",
+  "Josh Jacobs GB",
+  "Kyle McCord MIA",
   "Josh Downs KC",
-  "Cam Ward TEN",
-  "Omarion Hampton LAC",
-  "Denzel Boston CLE",
-  "Jonah Coleman DEN",
-  "KC Concepcion CLE"
+  "Stefon Diggs WAS",
+  "Rome Odunze CHI",
+  "Pat Bryant DEN",
+  "Dylan Sampson CLE"
  ],
  "fp_unmatched_5plus_count": 71,
  "future": {
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 685,
-   "projected": 485
+   "projected": 484
   },
   "16": {
    "sites": [
@@ -149,12 +149,12 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.911,
-   "WR": 1.028,
-   "TE": 1.157,
+   "QB": 1.03,
+   "RB": 0.915,
+   "WR": 1.029,
+   "TE": 1.155,
    "K": 1.033,
-   "DST": 1.092
+   "DST": 1.093
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
@@ -162,13 +162,13 @@
   "used": 399,
   "fallback": 55,
   "single_source_blend": 38,
-  "out_by_injury": 79,
-  "no_source_zero": 100,
+  "out_by_injury": 80,
+  "no_source_zero": 99,
   "added_from_sites": 4,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 176,
-   "1": 57,
+   "0": 175,
+   "1": 58,
    "2": 243,
    "3": 117,
    "4": 40
