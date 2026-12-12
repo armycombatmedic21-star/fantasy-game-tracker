@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T11:32:16+00:00",
+ "at": "2026-12-12T11:48:09+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 465,
-   "secs": 4.1,
+   "secs": 3.6,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 163,
-   "secs": 29.9,
+   "secs": 29.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Cam Ward TEN",
-  "Andy Dalton ATL",
-  "Stefon Diggs WAS",
-  "Drake London ATL",
-  "Pat Bryant DEN",
-  "Derrick Henry BAL",
-  "Parker Washington JAX",
-  "Jalen Coker CAR",
+  "Jameson Williams DET",
+  "Jacory Croskey-Merritt WAS",
+  "Jordan Addison MIN",
   "Mike Evans SF",
-  "Jakobi Meyers JAX",
-  "Kirk Cousins MIN",
-  "Jaylen Warren PIT",
+  "Khalil Shakir BUF",
+  "Stefon Diggs WAS",
+  "Bo Nix DEN",
   "Justin Herbert LAC",
-  "Cam Skattebo NYG",
-  "Tre Tucker LV",
+  "Tee Higgins CIN",
+  "Derrick Henry BAL",
+  "KC Concepcion CLE",
+  "Garrett Wilson NYJ",
+  "Sam Darnold SEA",
   "Chase Brown CIN",
-  "Kyren Williams LA",
-  "Jonathan Taylor IND",
-  "Mason Rudolph PIT",
-  "Spencer Rattler NO",
-  "D'Andre Swift CHI",
-  "Travis Etienne NO",
-  "Kyle McCord MIA",
+  "Jalen Coker CAR",
+  "Tre Tucker LV",
   "Aaron Jones MIN",
-  "Raheim Sanders CLE"
+  "Denzel Boston CLE",
+  "Dylan Sampson CLE",
+  "Pat Bryant DEN",
+  "Ladd McConkey LAC",
+  "Josh Jacobs GB",
+  "Baker Mayfield TB",
+  "Jaylen Warren PIT",
+  "Kirk Cousins MIN"
  ],
  "fp_unmatched_5plus_count": 72,
  "future": {
@@ -150,11 +150,11 @@
   },
   "nm_scale": {
    "QB": 1.029,
-   "RB": 0.915,
-   "WR": 1.027,
-   "TE": 1.15,
-   "K": 1.031,
-   "DST": 1.091
+   "RB": 0.918,
+   "WR": 1.022,
+   "TE": 1.152,
+   "K": 1.032,
+   "DST": 1.092
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
