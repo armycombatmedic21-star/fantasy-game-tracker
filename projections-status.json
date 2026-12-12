@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T21:48:17+00:00",
+ "at": "2026-12-12T04:33:11+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 466,
-   "secs": 3.7,
+   "records": 465,
+   "secs": 3.2,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 253
+    "injury_flags": 248
    }
   },
   "espn": {
    "ok": true,
-   "records": 408,
-   "secs": 0.5,
+   "records": 407,
+   "secs": 0.4,
    "info": {
     "players": 1067,
-    "kept": 408,
+    "kept": 407,
     "dropped": {
      "pos": 0,
      "team": 321,
-     "no_week_proj": 338
+     "no_week_proj": 339
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 163,
-   "secs": 32.1,
+   "secs": 25.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Audric Estime NO",
-  "Breece Hall NYJ",
-  "Ladd McConkey LAC",
-  "Cam Ward TEN",
-  "Drake London ATL",
-  "Spencer Rattler NO",
-  "Rashee Rice KC",
-  "J.J. McCarthy NYG",
-  "Omarion Hampton LAC",
-  "Trevor Lawrence JAX",
-  "Malik Nabers NYG",
-  "Jonah Coleman DEN",
-  "Geno Smith NYJ",
-  "Khalil Shakir BUF",
-  "Aaron Jones MIN",
-  "Jordan Mason MIN",
-  "Denzel Boston CLE",
-  "KC Concepcion CLE",
-  "D'Andre Swift CHI",
-  "Jacoby Brissett BAL",
-  "Luther Burden III CHI",
-  "Kyle Monangai CHI",
-  "Bo Nix DEN",
   "Jacory Croskey-Merritt WAS",
-  "Shedeur Sanders CLE"
+  "Jordan Mason MIN",
+  "Zay Flowers BAL",
+  "Caleb Douglas MIA",
+  "Stefon Diggs WAS",
+  "Chase Brown CIN",
+  "Jacoby Brissett BAL",
+  "Mason Rudolph PIT",
+  "Dylan Sampson CLE",
+  "Jordan Love GB",
+  "Shedeur Sanders CLE",
+  "Chris Olave NO",
+  "Andy Dalton ATL",
+  "Braelon Allen NYJ",
+  "Bo Nix DEN",
+  "Woody Marks HOU",
+  "Kyle McCord MIA",
+  "Emeka Egbuka TB",
+  "Cam Skattebo NYG",
+  "Pat Bryant DEN",
+  "Tre Tucker LV",
+  "Raheim Sanders CLE",
+  "Ashton Jeanty LV",
+  "Omarion Hampton LAC",
+  "Malik Nabers NYG"
  ],
- "fp_unmatched_5plus_count": 71,
+ "fp_unmatched_5plus_count": 70,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -150,27 +150,27 @@
   },
   "nm_scale": {
    "QB": 1.029,
-   "RB": 0.919,
+   "RB": 0.916,
    "WR": 1.024,
-   "TE": 1.149,
+   "TE": 1.157,
    "K": 1.033,
-   "DST": 1.092
+   "DST": 1.093
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
  "consensus": {
-  "used": 398,
-  "fallback": 57,
-  "single_source_blend": 39,
-  "out_by_injury": 77,
-  "no_source_zero": 101,
+  "used": 399,
+  "fallback": 55,
+  "single_source_blend": 38,
+  "out_by_injury": 79,
+  "no_source_zero": 100,
   "added_from_sites": 4,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 172,
-   "1": 62,
+   "0": 176,
+   "1": 57,
    "2": 243,
-   "3": 116,
+   "3": 117,
    "4": 40
   },
   "min_sources": 2
