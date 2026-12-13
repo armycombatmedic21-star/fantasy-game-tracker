@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T13:22:39+00:00",
+ "at": "2026-12-13T16:01:06+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -9,8 +9,8 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "82",
-    "RB": "148",
+    "QB": "81",
+    "RB": "147",
     "WR": "227",
     "TE": "137"
    },
@@ -45,10 +45,10 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 462,
-   "secs": 3.7,
+   "records": 471,
+   "secs": 3.2,
    "info": {
-    "QB": 355,
+    "QB": 354,
     "RB": 752,
     "WR": 1365,
     "TE": 646,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 161,
-   "secs": 30.6,
+   "records": 158,
+   "secs": 38.3,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 30
+    "no_projection": 33
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Spencer Rattler NO",
-  "Ashton Jeanty LV",
-  "Tee Higgins CIN",
-  "Baker Mayfield TB",
-  "Rashee Rice KC",
-  "Jordan Love GB",
+  "Jordan Addison MIN",
+  "Sione Vaki DET",
   "Trevor Lawrence JAX",
-  "Geno Smith NYJ",
-  "Mike Evans SF",
-  "J.J. McCarthy NYG",
-  "Rome Odunze CHI",
-  "Bo Nix DEN",
-  "Mason Rudolph PIT",
-  "Shedeur Sanders CLE",
-  "Woody Marks HOU",
-  "Jacoby Brissett BAL",
-  "Omarion Hampton LAC",
-  "Marvin Harrison Jr. HOU",
-  "Jonah Coleman DEN",
-  "Audric Estime NO",
-  "Zay Flowers BAL",
-  "Ladd McConkey LAC",
   "Jaylen Warren PIT",
-  "Caleb Douglas MIA",
-  "Aaron Jones MIN"
+  "Spencer Rattler NO",
+  "Saquon Barkley PHI",
+  "Cam Ward TEN",
+  "Matthew Stafford LA",
+  "KC Concepcion CLE",
+  "Kyle McCord MIA",
+  "Tre Tucker LV",
+  "Rhamondre Stevenson NE",
+  "Mason Rudolph PIT",
+  "Garrett Wilson NYJ",
+  "Jordan Mason MIN",
+  "Dylan Sampson CLE",
+  "Emeka Egbuka TB",
+  "RJ Harvey DEN",
+  "Audric Estime NO",
+  "Josh Jacobs GB",
+  "Kyle Monangai CHI",
+  "Ashton Jeanty LV",
+  "Sam Darnold SEA",
+  "Geno Smith NYJ",
+  "Tee Higgins CIN"
  ],
  "fp_unmatched_5plus_count": 72,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 684,
-   "projected": 483
+   "projected": 484
   },
   "16": {
    "sites": [
@@ -137,7 +137,7 @@
     "espn"
    ],
    "players": 684,
-   "projected": 487
+   "projected": 489
   },
   "17": {
    "sites": [
@@ -145,35 +145,35 @@
     "espn"
    ],
    "players": 684,
-   "projected": 489
+   "projected": 491
   },
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.946,
-   "WR": 1.052,
-   "TE": 1.164,
-   "K": 1.033,
-   "DST": 1.091
+   "QB": 1.028,
+   "RB": 0.95,
+   "WR": 1.062,
+   "TE": 1.163,
+   "K": 1.03,
+   "DST": 1.093
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
  "consensus": {
   "used": 401,
-  "fallback": 51,
-  "single_source_blend": 34,
+  "fallback": 53,
+  "single_source_blend": 33,
   "out_by_injury": 81,
-  "no_source_zero": 100,
+  "no_source_zero": 98,
   "added_from_sites": 4,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.3",
-   "Isiah Pacheco DET RB 7.3"
+   "Isiah Pacheco DET RB 7.6"
   ],
   "sources_per_player": {
-   "0": 180,
-   "1": 51,
-   "2": 247,
-   "3": 116,
-   "4": 39
+   "0": 178,
+   "1": 53,
+   "2": 248,
+   "3": 114,
+   "4": 40
   },
   "min_sources": 2
  },
