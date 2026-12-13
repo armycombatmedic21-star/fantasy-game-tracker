@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T12:48:04+00:00",
+ "at": "2026-12-13T13:22:39+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 462,
-   "secs": 3.2,
+   "secs": 3.7,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 404,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
     "players": 1067,
     "kept": 404,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 161,
-   "secs": 22.9,
+   "secs": 30.6,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Cam Ward TEN",
-  "Tre Tucker LV",
-  "Jacory Croskey-Merritt WAS",
-  "Josh Cameron JAX",
-  "DK Metcalf PIT",
+  "Spencer Rattler NO",
+  "Ashton Jeanty LV",
+  "Tee Higgins CIN",
+  "Baker Mayfield TB",
+  "Rashee Rice KC",
+  "Jordan Love GB",
+  "Trevor Lawrence JAX",
+  "Geno Smith NYJ",
   "Mike Evans SF",
-  "Chase Brown CIN",
-  "Jordan Addison MIN",
-  "Tommy DeVito NE",
-  "Travis Etienne NO",
-  "Braelon Allen NYJ",
-  "Andy Dalton ATL",
-  "Justin Herbert LAC",
-  "DJ Moore BUF",
-  "Kyle Monangai CHI",
-  "Malik Nabers NYG",
-  "Drake London ATL",
-  "Cam Skattebo NYG",
-  "Kyren Williams LA",
-  "Raheim Sanders CLE",
-  "Jalen Coker CAR",
-  "Omarion Hampton LAC",
-  "Josh Downs KC",
+  "J.J. McCarthy NYG",
+  "Rome Odunze CHI",
+  "Bo Nix DEN",
   "Mason Rudolph PIT",
-  "Jaylen Warren PIT"
+  "Shedeur Sanders CLE",
+  "Woody Marks HOU",
+  "Jacoby Brissett BAL",
+  "Omarion Hampton LAC",
+  "Marvin Harrison Jr. HOU",
+  "Jonah Coleman DEN",
+  "Audric Estime NO",
+  "Zay Flowers BAL",
+  "Ladd McConkey LAC",
+  "Jaylen Warren PIT",
+  "Caleb Douglas MIA",
+  "Aaron Jones MIN"
  ],
- "fp_unmatched_5plus_count": 73,
+ "fp_unmatched_5plus_count": 72,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -150,10 +150,10 @@
   "nm_scale": {
    "QB": 1.029,
    "RB": 0.946,
-   "WR": 1.054,
-   "TE": 1.163,
-   "K": 1.032,
-   "DST": 1.09
+   "WR": 1.052,
+   "TE": 1.164,
+   "K": 1.033,
+   "DST": 1.091
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
