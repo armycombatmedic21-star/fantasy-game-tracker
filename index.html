@@ -4,7 +4,91 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="dark">
-<style>html,body{background:#060b16}</style>
+<style>html,body{background:#060b16}/* ---- v1.43.0 GAME WEATHER (Wes, Dec 13): icon in each player's kickoff pill + tap slide-up (before kickoff) ---- */
+.wxi{display:inline-grid;place-items:center;width:17px;height:17px;flex:none;color:var(--faint)}
+.wxi svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.wxi .sunc{fill:currentColor;fill-opacity:.22}
+.wxi.lv-g,.wxtl small.lv-g{color:var(--green)} .wxi.lv-o,.wxtl small.lv-o{color:var(--amber)} .wxi.lv-r,.wxi.lv-x,.wxtl small.lv-r,.wxtl small.lv-x{color:var(--red)} .wxi.lv-n,.wxtl small.lv-n{color:var(--faint)}
+.wxi svg[data-ic="sun"],.wxi svg[data-ic="moon"]{color:#ffcf33}
+.wxi svg[data-ic="sun"] .sunc,.wxi svg[data-ic="moon"] .sunc{fill-opacity:.45}
+.wxi.an .dr{animation:wxDrop 1.15s linear infinite}
+.wxi.an .dr:nth-of-type(2){animation-delay:-.38s} .wxi.an .dr:nth-of-type(3){animation-delay:-.76s}
+.wxi.an .fl{animation:wxFlake 2.6s ease-in-out infinite}
+.wxi.an .fl:nth-of-type(2){animation-delay:-.9s} .wxi.an .fl:nth-of-type(3){animation-delay:-1.7s}
+.wxi.an .wl{stroke-dasharray:15 7;animation:wxWind 1.25s linear infinite}
+.wxi.an .wl:nth-of-type(2){animation-duration:1.6s} .wxi.an .wl:nth-of-type(3){animation-duration:1.05s}
+.wxi.an .bolt{animation:wxBolt 2.8s ease-in-out infinite}
+.wxi.lv-x{animation:wxGlow 1.9s ease-in-out infinite}
+@keyframes wxDrop{0%{transform:translateY(-2px);opacity:0}25%{opacity:1}100%{transform:translateY(4px);opacity:0}}
+@keyframes wxFlake{0%{transform:translate(0,-2px);opacity:0}30%{opacity:1}100%{transform:translate(1.2px,4px);opacity:0}}
+@keyframes wxWind{to{stroke-dashoffset:-22}}
+@keyframes wxBolt{0%,62%,78%,100%{opacity:.35}66%,72%{opacity:1}}
+@keyframes wxGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,59,78,0))}50%{filter:drop-shadow(0 0 4px rgba(255,59,78,.95))}}
+@keyframes wxPill{0%,100%{box-shadow:0 0 0 0 rgba(255,59,78,0)}50%{box-shadow:0 0 0 2px rgba(255,59,78,.28),0 0 12px rgba(255,59,78,.45)}}
+/* the whole kickoff pill is the button (before kickoff); invisible tap zone ~44 px tall */
+.ck.pre.wxp{display:inline-flex;align-items:center;gap:4px;padding:0 4px 0 6px;overflow:visible;position:relative;cursor:pointer;max-width:100%;transition:transform .12s ease,background .12s ease}
+.pside.r .ck.pre.wxp{padding:0 6px 0 4px}
+.ck.pre.wxp .ckt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck.pre.wxp::after{content:'';position:absolute;inset:-11px -6px}
+.ck.pre.wxp:active{transform:scale(.95);background:rgba(255,255,255,.1)}
+.ck.pre.wxp.lv-o{border-color:rgba(255,176,32,.42);background:rgba(255,176,32,.07);color:#c9d5e6}
+.ck.pre.wxp.lv-r{border-color:rgba(255,59,78,.5);background:rgba(255,59,78,.08);color:#c9d5e6}
+.ck.pre.wxp.lv-x{border-color:rgba(255,59,78,.75);background:rgba(255,59,78,.12);color:#c9d5e6;animation:wxPill 1.9s ease-in-out infinite}
+/* during the game: small, still, not tappable */
+.wxs{display:inline-grid;place-items:center;flex:none;margin:0 2px;pointer-events:none;opacity:.92}
+.wxs .wxi{width:15px;height:15px}
+html.gsm .ck.pre.wxp{height:24px;font-size:11.5px;gap:5px}
+html.gsm .ck.pre.wxp .wxi{width:19px;height:19px}
+html.gsm .ck.pre.wxp::after{inset:-10px -6px}
+/* slide-up: fits on one screen, solid Done */
+html .overlay .sheet.wxsheet{max-height:94vh} html.ios .overlay .sheet.wxsheet{max-height:calc(var(--vvh,1vh)*94)}
+@supports (height:100dvh){html.ios .overlay .sheet.wxsheet{max-height:94dvh}}
+.wxsheet .sheettop{margin-bottom:8px}
+.wxsheet .backbtn{height:44px;padding:0 22px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:16px;font-weight:800;box-shadow:0 6px 18px rgba(79,141,255,.35)}
+.wxsheet .backbtn:active{transform:scale(.96)}
+html.gsm .wxsheet .backbtn{height:50px;padding:0 26px;font-size:18px;border-radius:14px}
+.wxgm{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.wxgm .lg{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--hair);flex:none;overflow:hidden}
+.wxgm .lg img{width:32px;height:32px;object-fit:contain}
+.wxgm .gt{flex:1;min-width:0}
+.wxgm .gt b{display:block;color:#fff;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.wxgm .gt span{display:block;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxv{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;border:1px solid var(--hair2);background:rgba(255,255,255,.03);margin-bottom:10px}
+.wxv .wxi{width:34px;height:34px}
+.wxv .wxi svg{stroke-width:1.6}
+.wxv b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px;color:#dce8f5}
+.wxv span{display:block;color:#c9d5e6;font-size:13.5px;font-weight:600;line-height:1.35;margin-top:2px}
+.wxv.lv-g{border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.06)}
+.wxv.lv-o{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.07)}
+.wxv.lv-r{border-color:rgba(255,59,78,.5);background:rgba(255,59,78,.08)}
+.wxv.lv-x{border-color:rgba(255,59,78,.8);background:rgba(255,59,78,.12);animation:wxPill 1.9s ease-in-out infinite}
+.wxv.lv-g b{color:var(--green)} .wxv.lv-o b{color:var(--amber)} .wxv.lv-r b,.wxv.lv-x b{color:#ff6b7a}
+.wxtl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.wxtl > div{padding:9px 10px 8px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--hair)}
+.wxtl small{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--faint)}
+.wxtl small i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.wxtl small em{font-style:normal;color:var(--faint)}
+.wxtl b{display:block;color:#fff;font-size:22px;font-weight:800;letter-spacing:-.5px;margin-top:3px;line-height:1.1}
+.wxtl b u{text-decoration:none;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0}
+.wxtl span{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px;line-height:1.3}
+.wxhr{border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--hair);padding:8px 6px;margin-bottom:9px}
+.wxhr .hd{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--faint);padding:0 6px 6px}
+.wxhr .cols{display:grid}
+.wxhr .c{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.wxhr .c + .c{border-left:1px solid var(--hair)}
+.wxhr .c em{font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.wxhr .c small{font-size:10.5px;font-weight:700;color:var(--faint)}
+.wxhr .c .wxi{width:21px;height:21px;margin:2px 0 0}
+.wxhr .c b{font-size:13px;font-weight:800;color:#dce8f5}
+.wxhr .c span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.wxin{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4;margin:0 2px 5px}
+.wxin b{color:#dce8f5;font-weight:800}
+.wxsrc{font-size:11px;color:var(--faint);font-weight:600;line-height:1.4;margin:0 2px}
+html.gsm .wxv b{font-size:18px} html.gsm .wxv span{font-size:14.5px}
+html.gsm .wxtl b{font-size:24px} html.gsm .wxtl span{font-size:13px}
+@media (max-width:350px){.wxtl b{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.wxi,.wxi *,.ck.pre.wxp,.wxv{animation:none!important}}
+</style>
 <script>try{if(localStorage.getItem('fgt-gsm'))document.documentElement.className+=' gsm';}catch(e){}try{if(/Android/i.test(navigator.userAgent))document.documentElement.className+=' android';}catch(e){}</script>
 <meta name="theme-color" content="#060b16">
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
@@ -2378,6 +2462,7 @@ html.ios .sheet.nlsheet{max-height:none}
   <div id="actBody"></div>
 </div></div>
 
+<div class="overlay" id="wxOverlay"><div class="sheet wxsheet" role="dialog" aria-label="Game weather"></div></div>
 <div class="overlay" id="newsOverlay"><div class="sheet" role="dialog" aria-label="What's new">
   <div class="sheettop"><h2>What&rsquo;s new</h2><button class="backbtn" data-close="newsOverlay">Done</button></div>
   <div id="newsList"></div>
@@ -2417,10 +2502,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.42.0';
+const APP_VERSION = '1.43.0';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.43.0', 'Game weather: on the Matchup screen, every player’s kickoff time now shows a weather icon for his game. Green means a dome or good weather, orange means some wind, rain or light snow, red means strong wind or steady snow, and pulsing red means severe wind or heavy snow. Before kickoff, tap the kickoff time to see the wind and gusts, the chance of rain or snow, the temperature and an hour-by-hour look from kickoff to the 4th quarter. It updates every 15 minutes (forecast from Open-Meteo). During the game the icon stays small; it’s gone once the game is final.'],
   ['1.42.0', 'Game Day gets its own look: on Sundays the newsletter card on the Scoreboard has two gold sparks running around its edge and a kickoff countdown (it turns into a LIVE pill once games start), and the edition opens with a Game Day masthead. The Playoff Newsletter’s headlines from Thursday through Game Day now always come from the games being played that week, and an injury to a team that’s resting no longer makes the news unless it lasts past their next game. Visual changes: sparks + countdown on the Sunday newsletter card, Game Day masthead.'],
   ['1.41.1', 'The Playoff Newsletter’s game odds and projections now use each team’s best healthy lineup again (players already playing count as set on CBS), so a lineup nobody has set yet doesn’t throw off the numbers. The Scoreboard still shows the lineups set on CBS.'],
   ['1.41.0', 'Cleaner playoff game cards: the AFC / NFC header now matches the newsletter. In The Playoff Newsletter, each game card is now the same card as on the Scoreboard, with the same win odds and projected scores (the lineups set on CBS), and takes up less room.'],
@@ -2793,7 +2879,7 @@ function parseScoreboard(data){
     const comp = (ev.competitions || [])[0]; if(!comp) return;
     const st = (ev.status && ev.status.type) || {};
     const g = { id: String(ev.id), date: ev.date || '', state: st.state || 'pre', completed: !!st.completed, statusName: st.name || '', detail: st.shortDetail || '',
-                clock: (ev.status && ev.status.displayClock) || '', period: (ev.status && ev.status.period) || 0, neutral: !!comp.neutralSite, home: '', away: '', scores: {},
+                clock: (ev.status && ev.status.displayClock) || '', period: (ev.status && ev.status.period) || 0, neutral: !!comp.neutralSite, venue: (comp.venue && comp.venue.fullName) || '', home: '', away: '', scores: {},
                 lp: (comp.situation && comp.situation.lastPlay && comp.situation.lastPlay.id) ? String(comp.situation.lastPlay.id) : '', rz: '' };
     // v1.9.0: red zone = ESPN situation.isRedZone + the team with the ball (possession is ESPN's team id)
     // v1.28.2: ESPN's isRedZone can stick after a drive (Nov 22: RED ZONE on Miami at "3rd & 13 at BUF 40"), so the yard
@@ -2984,6 +3070,7 @@ function playerLive(pl, teamId){
   L.kick = kickText(kd);
   const opp = g ? (g.home === pl.nfl ? g.away : g.home) : nflAb(gi.opponent);
   const at = g ? (g.neutral ? 'vs' : (g.home === pl.nfl ? 'vs' : '@')) : (gi.home_game ? 'vs' : '@');
+  L.home = g ? g.home : (at === 'vs' ? pl.nfl : opp); L.away = g ? g.away : (at === 'vs' ? opp : pl.nfl); L.kd = kd ? kd.getTime() : 0; L.neutral = !!(g && g.neutral); L.venue = g ? g.venue : '';   // v1.43.0 weather
   const my = g ? g.scores[pl.nfl] : num(gi.home_game ? gi.home_score : gi.away_score), their = g ? g.scores[opp] : num(gi.home_game ? gi.away_score : gi.home_score);
   if(L.state === 'bye') L.line = pl.ir ? 'IR · no game' : 'Bye';
   else if(L.state === 'pre') L.line = L.kick + ' ' + at + ' ' + opp;
@@ -3546,7 +3633,7 @@ function side(p, L, r){
     '<div class="ptop"><span class="nfl">' + img(nflLogo(p.nfl), p.nfl) + '</span><span class="ppos ' + esc(p.pos) + '">' + esc(p.pos) + '</span><span class="ppt"><b class="' + zero + (L.glow ? ' glow' : '') + '">' + show + '</b>' + (L.mismatch ? '<small class="cbsx">CBS ' + p.cbsPts + '</small>' : (ep ? '<small class="pj' + (PJB ? ' pjb' : '') + '">' + ep[0].toFixed(1) + '</small>' : ADV && (st === 'pre' || st === 'in') && LDG() ? '<small class="pj">' + ldB(26, 10, 4) + '</small>' : '')) + '</span></div>' +
     pnmHtml(p, ci, r) +
     (L.evt && L.evt.kind !== 'td' ? '<span class="evt ' + L.evt.kind + (L.evt.pulse ? ' pulse' : '') + '">' + esc(L.evt.lab) + '</span>' : '') +
-    pillRow(L, cls) + hot(p, L) + '</div>';
+    pillRow(L, cls, r, p) + hot(p, L) + '</div>';
 }
 // v1.11.0 (Wes, Nov 13): CBS injury letter in red (#E62626), slow pulse; left side after the team, right side before the
 // name (toward the middle). If name + team + letter don't fit, the name is cut with "…" (untagged names wrap like before).
@@ -3567,14 +3654,209 @@ function ijSync(){ document.querySelectorAll('#view .ijt').forEach(function(e){ 
 // v1.9.0 (Wes, Nov 12): clock pill (green dot + white quarter/time, no game score; before kickoff the start time and
 // opponent; "Final" after) and, on the inside, a RED ZONE (red) or TOUCHDOWN (gold, 3 min) pill. If the words don't fit,
 // fitPills() switches that row to RZ / TD.
-function pillRow(L, cls){
+/* ---------- v1.43.0 GAME WEATHER (Wes, Dec 13, Phases 1+2) ----------
+   Every player's kickoff pill gets a weather icon for his NFL game (current week only). Before kickoff the whole pill is a
+   button that opens the Game weather slide-up; during the game the icon is small, still and info only (it steps aside for
+   RED ZONE / TOUCHDOWN); once his game is final it's gone. Colors: green = indoors or no real weather; orange = wind 15–19 mph,
+   rain >= 60%, storms >= 50%, light snow; red = wind 20–24 or steady snow (>= 0.5 in and >= 60%); red pulsing = wind 25+ or
+   heavy snow (>= 2 in); gray = no forecast (more than 7 days out, can't reach the service, neutral site). The icon shows what
+   sets the color; temperature never does. Domes / skylights / retractable roofs (expected closed) are always a green dome.
+   Forecast: Open-Meteo (free, no key; CC BY, credited in the slide-up). One request covers every open-air stadium with a
+   game left this week; the phone asks on open, on coming back and every 15 min, and again on a tap if it's 15+ min old.
+   Saved on the phone; older than 3 h -> gray "Forecast unavailable". Not part of any projection (that's Phase 3). */
+// ESPN code -> [lat, lon, stadium, city, roof]  roof: open | dome | retract (counted as closed)
+const WX_ST = {
+  ARI: [33.5276, -112.2626, 'State Farm Stadium', 'Glendale', 'retract'], ATL: [33.7554, -84.4008, 'Mercedes-Benz Stadium', 'Atlanta', 'retract'],
+  BAL: [39.2780, -76.6227, 'M&T Bank Stadium', 'Baltimore', 'open'], BUF: [42.7720, -78.7870, 'Highmark Stadium', 'Orchard Park', 'open'],
+  CAR: [35.2258, -80.8528, 'Bank of America Stadium', 'Charlotte', 'open'], CHI: [41.8623, -87.6167, 'Soldier Field', 'Chicago', 'open'],
+  CIN: [39.0954, -84.5160, 'Paycor Stadium', 'Cincinnati', 'open'], CLE: [41.5061, -81.6995, 'Huntington Bank Field', 'Cleveland', 'open'],
+  DAL: [32.7473, -97.0945, 'AT&T Stadium', 'Arlington', 'retract'], DEN: [39.7439, -105.0201, 'Empower Field at Mile High', 'Denver', 'open'],
+  DET: [42.3400, -83.0456, 'Ford Field', 'Detroit', 'dome'], GB: [44.5013, -88.0622, 'Lambeau Field', 'Green Bay', 'open'],
+  HOU: [29.6847, -95.4107, 'NRG Stadium', 'Houston', 'retract'], IND: [39.7601, -86.1639, 'Lucas Oil Stadium', 'Indianapolis', 'retract'],
+  JAX: [30.3239, -81.6373, 'EverBank Stadium', 'Jacksonville', 'open'], KC: [39.0489, -94.4839, 'Arrowhead Stadium', 'Kansas City', 'open'],
+  LV: [36.0909, -115.1833, 'Allegiant Stadium', 'Las Vegas', 'dome'], LAC: [33.9535, -118.3392, 'SoFi Stadium', 'Inglewood', 'dome'],
+  LAR: [33.9535, -118.3392, 'SoFi Stadium', 'Inglewood', 'dome'], MIA: [25.9580, -80.2389, 'Hard Rock Stadium', 'Miami Gardens', 'open'],
+  MIN: [44.9737, -93.2577, 'U.S. Bank Stadium', 'Minneapolis', 'dome'], NE: [42.0909, -71.2643, 'Gillette Stadium', 'Foxborough', 'open'],
+  NO: [29.9511, -90.0812, 'Caesars Superdome', 'New Orleans', 'dome'], NYG: [40.8135, -74.0745, 'MetLife Stadium', 'East Rutherford', 'open'],
+  NYJ: [40.8135, -74.0745, 'MetLife Stadium', 'East Rutherford', 'open'], PHI: [39.9008, -75.1675, 'Lincoln Financial Field', 'Philadelphia', 'open'],
+  PIT: [40.4468, -80.0158, 'Acrisure Stadium', 'Pittsburgh', 'open'], SF: [37.4030, -121.9700, 'Levi’s Stadium', 'Santa Clara', 'open'],
+  SEA: [47.5952, -122.3316, 'Lumen Field', 'Seattle', 'open'], TB: [27.9759, -82.5033, 'Raymond James Stadium', 'Tampa', 'open'],
+  TEN: [36.1665, -86.7713, 'Nissan Stadium', 'Nashville', 'open'], WSH: [38.9078, -76.8645, 'Northwest Stadium', 'Landover', 'open']
+};
+const WX_EVERY = 15 * 60000, WX_STALE = 3 * 3600000, WX_AHEAD = 7 * 86400000;
+const WX = { d: {}, at: 0, tryAt: 0, chk: 0, busy: false, fail: 0, gm: {}, inG: {}, open: '' };
+(function(){ const sv = getLocal('wx'); if(sv && sv.d && sv.at){ WX.d = sv.d; WX.at = sv.at; } })();
+const WX_CLOUD_HI = '<path d="M6.6 14.2h10.9a3.4 3.4 0 0 0 .3-6.8 5.4 5.4 0 0 0-10.4-1.1A3.95 3.95 0 0 0 6.6 14.2z"/>';
+const WX_ICON = {
+  sun: '<circle class="sunc" cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/>',
+  moon: '<path class="sunc" d="M15.6 4.4a7.7 7.7 0 1 0 4 13.6 6.2 6.2 0 0 1-4-13.6z"/>',
+  cloud: '<path d="M6.6 18.2h10.9a3.4 3.4 0 0 0 .3-6.8 5.4 5.4 0 0 0-10.4-1.1A3.95 3.95 0 0 0 6.6 18.2z"/>',
+  rain: WX_CLOUD_HI + '<path class="dr" d="M8.6 17.2l-.9 2.6"/><path class="dr" d="M12.4 17.2l-.9 2.6"/><path class="dr" d="M16.2 17.2l-.9 2.6"/>',
+  storm: WX_CLOUD_HI + '<path class="bolt" d="M12.6 15.4l-2.2 3.4h2.9l-1.9 3.2"/><path class="dr" d="M8 17.2l-.8 2.3"/><path class="dr" d="M16.4 17.2l-.8 2.3"/>',
+  snow: WX_CLOUD_HI + '<path class="fl" d="M8.4 18.2h.01" stroke-width="2.6"/><path class="fl" d="M12.2 19.4h.01" stroke-width="2.6"/><path class="fl" d="M16 18.2h.01" stroke-width="2.6"/>',
+  wind: '<path class="wl" d="M2.8 9.2h10.6a2.9 2.9 0 1 0-2.9-2.9"/><path class="wl" d="M2.8 13h15.4a2.9 2.9 0 1 1-2.9 2.9"/><path class="wl" d="M2.8 16.8h7.4"/>',
+  dome: '<path d="M4.2 12.4a7.8 7.8 0 0 1 15.6 0"/><path d="M4.2 12.4q7.8 2.6 15.6 0"/><path d="M12 4.6v9.1M8.7 5.4c-1.1 2-1.5 4.4-1.4 7.7M15.3 5.4c1.1 2 1.5 4.4 1.4 7.7"/><path d="M4.2 12.4v5.4q7.8 3.6 15.6 0v-5.4"/><path d="M8.3 14.8v4M12 15.3v4.3M15.7 14.8v4"/>'
+};
+function wxSvg(k){ return '<svg viewBox="0 0 24 24" data-ic="' + k + '" aria-hidden="true">' + (WX_ICON[k] || WX_ICON.cloud) + '</svg>'; }
+function wxIco(e, still){ return '<i class="wxi lv-' + e.lv + (!still && (e.lv === 'o' || e.lv === 'r' || e.lv === 'x') ? ' an' : '') + '">' + wxSvg(e.ic) + '</i>'; }
+function wxLv(t){ return ['', 'g', 'o', 'r', 'x'][t] || 'g'; }
+function wxTierW(w){ return w >= 25 ? 4 : w >= 20 ? 3 : w >= 15 ? 2 : 1; }
+// one game's hours (kickoff hour + 3) -> level, icon and the numbers the slide-up shows; from = now while the game is on
+function wxEval(hours, from){
+  let H = hours.filter(function(h){ return !from || h.t + 3600000 > from; }); if(!H.length) H = hours.slice(-1);
+  let W = 0, G = 0, P = 0, sn = 0, pk = '', clear = 0;
+  H.forEach(function(h){ W = Math.max(W, h.w); G = Math.max(G, h.g); sn += h.sn || 0; if(h.sky === 'sun') clear++; if(h.k && h.p >= P){ P = h.p; pk = h.k; } });
+  sn = Math.round(sn * 10) / 10;
+  const tw = wxTierW(W);
+  let tp = 1;
+  if(pk === 'snow') tp = sn >= 2 ? 4 : (sn >= .5 && P >= 60) ? 3 : P >= 40 ? 2 : 1;
+  else if(pk === 'storm') tp = P >= 50 ? 2 : 1;
+  else if(pk === 'rain') tp = P >= 60 ? 2 : 1;
+  const tier = Math.max(tw, tp);
+  const ic = tier > 1 ? (tw > tp ? 'wind' : pk) : (pk && P >= 30) ? pk : clear * 2 >= H.length ? (H[0].day === 0 ? 'moon' : 'sun') : 'cloud';
+  return { lv: wxLv(tier), ic: ic, W: W, G: G, P: P, pk: pk, sn: sn, T: H[0].tp, F: H[0].fl, tw: tw, tp: tp, H: H };
+}
+// L (or a saved game) -> what to show; null = no icon (other weeks, final, bye)
+function wxFor(L){
+  if(!L || !L.home || !isCurrentWeek() || L.state === 'post' || L.state === 'bye') return null;
+  const st = WX_ST[L.home], now = Date.now(), kick = L.kd || 0;
+  if(L.neutral || !st) return { lv: 'n', ic: 'cloud', why: 'site' };
+  if(st[4] !== 'open') return { lv: 'g', ic: 'dome', in: true, roof: st[4] };
+  if(kick && kick - WX_AHEAD > now) return { lv: 'n', ic: 'cloud', why: 'far' };
+  const d = WX.d[L.home];
+  if(!d || !d.h || now - WX.at > WX_STALE) return { lv: 'n', ic: 'cloud', why: 'none' };
+  const k0 = kick - kick % 3600000, H = d.h.filter(function(h){ return h.t >= k0 && h.t <= k0 + 3 * 3600000; });
+  if(!H.length) return { lv: 'n', ic: 'cloud', why: 'none' };
+  return wxEval(H, L.state === 'in' ? now : 0);
+}
+// open-air stadiums with a game left this week: ESPN's scoreboard first, CBS game info as backup
+function wxWant(){
+  const out = {}, now = Date.now();
+  const add = function(home, kick, neutral){
+    const st = WX_ST[home]; if(!st || st[4] !== 'open' || neutral || !kick || out[home]) return;
+    if(kick + 4.5 * 3600000 < now || kick - WX_AHEAD > now) return;
+    out[home] = kick;
+  };
+  const sb = S.curWeek && S.sb[S.curWeek] && S.sb[S.curWeek].parsed;
+  if(sb) Object.keys(sb.events).forEach(function(id){ const g = sb.events[id]; if(g.state !== 'post' && g.date) add(g.home, Date.parse(g.date), g.neutral); });
+  const m = S.curWeek ? weekModel() : null;
+  if(m && num(m.week) === num(S.curWeek)) Object.keys(m.teams).forEach(function(id){
+    const T = m.teams[id]; (T.lineup || []).concat(T.bench || []).forEach(function(p){
+      const gi = p && p.gi; if(!gi || !gi.game_start_timestamp || gi.game_status === 'F') return;
+      add(num(gi.home_game) ? p.nfl : nflAb(gi.opponent), num(gi.game_start_timestamp) * 1000, false);
+    });
+  });
+  return out;
+}
+const WX_SNOW = [71, 73, 75, 77, 85, 86], WX_STORM = [95, 96, 99];
+function wxKind(code, p, tp, sn){
+  if(sn > 0 || WX_SNOW.indexOf(code) >= 0) return 'snow';
+  if(WX_STORM.indexOf(code) >= 0) return 'storm';
+  if((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+  return p >= 30 ? (tp <= 32 ? 'snow' : 'rain') : '';
+}
+function wxTick(){
+  const now = Date.now();
+  if(document.hidden || WX.busy || now - WX.tryAt < 120000 || now - WX.chk < 30000) return;
+  WX.chk = now;
+  const want = wxWant(), ks = Object.keys(want); if(!ks.length){ WX.chk = now - 27000; return; }   // games not loaded yet: look again in 3 s
+  const have = ks.every(function(k){ const d = WX.d[k], k0 = want[k] - want[k] % 3600000; return d && d.h && d.h.some(function(h){ return h.t === k0; }); });
+  if(have && now - WX.at < WX_EVERY) return;   // fresh and covers every game
+  WX.tryAt = now;
+  const kicks = ks.map(function(k){ return want[k]; }), a = Math.min.apply(null, kicks), b = Math.max.apply(null, kicks);
+  const hr = function(ms){ return new Date(ms - ms % 3600000).toISOString().slice(0, 13) + ':00'; };
+  const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + ks.map(function(k){ return WX_ST[k][0]; }).join(',') +
+    '&longitude=' + ks.map(function(k){ return WX_ST[k][1]; }).join(',') +
+    '&hourly=temperature_2m,apparent_temperature,precipitation_probability,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,is_day' +
+    '&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timeformat=unixtime&timezone=GMT' +
+    '&start_hour=' + hr(Math.min(a, now)) + '&end_hour=' + hr(b + 4 * 3600000);
+  WX.busy = true;
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 15000);
+  fetch(u, { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function(r){ if(!r.ok) throw new Error('wx ' + r.status); return r.json(); })
+    .then(function(j){
+      const list = Array.isArray(j) ? j : [j]; if(list.length !== ks.length) throw new Error('wx count');
+      const d = {};
+      list.forEach(function(x, i){
+        const h = x && x.hourly; if(!h || !h.time) return;
+        const cm = /cm/.test((x.hourly_units && x.hourly_units.snowfall) || ''), r0 = function(v){ return Math.round(num(v)); };
+        d[ks[i]] = { h: h.time.map(function(t, n){
+          const p = r0(h.precipitation_probability && h.precipitation_probability[n]), tp = r0(h.temperature_2m[n]), sn = Math.max(0, num(h.snowfall && h.snowfall[n]) / (cm ? 2.54 : 1)), code = r0(h.weather_code && h.weather_code[n]);
+          return { t: t * 1000, w: r0(h.wind_speed_10m[n]), g: r0(h.wind_gusts_10m[n]), p: p, k: wxKind(code, p, tp, sn), sn: sn, tp: tp, fl: r0(h.apparent_temperature[n]),
+                   sky: code <= 1 ? 'sun' : 'cloud', day: h.is_day ? r0(h.is_day[n]) : 1 };
+        }) };
+      });
+      if(!Object.keys(d).length) throw new Error('wx empty');
+      WX.d = d; WX.at = Date.now(); WX.fail = 0; put('wx', { d: d, at: WX.at });
+    })
+    .catch(function(){ WX.fail = Date.now(); })
+    .then(function(){ clearTimeout(to); WX.busy = false; render(); wxRefresh(); });
+}
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) WX.chk = 0; });   // back in the app: check right away (runs before the main tick)
+function wxClock(ms){ return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+function wxSheetHtml(k){
+  const g = WX.gm[k]; if(!g) return '';
+  const e = wxFor(g) || { lv: 'n', ic: 'cloud', why: 'none' }, st = WX_ST[k], live = g.state === 'in';
+  const roof = e.in ? (e.roof === 'retract' ? 'Roof expected closed' : 'Indoors') : g.neutral || !st ? 'Neutral site' : 'Open air';
+  let say;
+  if(e.in) say = ['Indoors', e.roof === 'retract' ? 'Retractable roof, expected closed. Weather won’t touch this game.' : 'Roof on. Weather won’t touch this game.'];
+  else if(e.lv === 'n') say = e.why === 'far' ? ['Forecast not out yet', 'Weather shows up within 7 days of kickoff.'] : e.why === 'site' ? ['No forecast for this stadium', 'This game isn’t at a team’s home stadium.'] : ['Forecast unavailable', 'Couldn’t reach the weather service. It tries again every few minutes.'];
+  else if(e.lv === 'g') say = ['Good football weather', 'Nothing here should change scoring.'];
+  else if(e.ic === 'wind') say = e.lv === 'x' ? ['Severe wind', 'Games with 25+ mph wind have averaged about 19% fewer passing yards and fewer field goal tries.']
+    : e.lv === 'r' ? ['Windy', 'Passing and long field goals take a hit. Games with 16–25 mph wind have averaged about 7% fewer passing yards.'] : ['Breezy', 'Passing may dip a little.'];
+  else if(e.ic === 'snow') say = e.lv === 'x' ? ['Heavy snow', 'Big drop in passing. Running gets a boost.'] : e.lv === 'r' ? ['Steady snow', 'Less passing, more running.'] : ['Light snow', 'Light snow barely changes scoring.'];
+  else if(e.ic === 'storm') say = ['Storms likely', 'Lightning can pause the game. Small effect on scoring.'];
+  else say = ['Rain likely', 'A wet ball: a little less passing, a little more running. Small effect.'];
+  let h = '<div class="sheettop"><h2>Game weather</h2><button class="backbtn" data-close="wxOverlay">Done</button></div>' +
+    '<div class="wxgm"><span class="lg">' + img(nflLogo(g.away), g.away) + '</span><span class="gt"><b>' + esc(g.away) + ' @ ' + esc(k) + '</b><span>' + esc(g.venue || (st ? st[2] : '')) + '</span><span>' +
+    (live ? 'In progress' : esc(kickText(new Date(g.kd)))) + ' · ' + roof + '</span></span><span class="lg">' + img(nflLogo(k), k) + '</span></div>' +
+    '<div class="wxv lv-' + e.lv + '">' + wxIco(e) + '<div><b>' + say[0] + '</b><span>' + say[1] + '</span></div></div>';
+  if(e.H && e.H.length){
+    const dry = !e.pk || e.P < 10, pl = dry ? 'RAIN' : e.pk === 'snow' ? 'SNOW' : e.pk === 'storm' ? 'STORMS' : 'RAIN';
+    h += '<div class="wxtl">' +
+      '<div><small class="lv-' + wxLv(e.tw) + '"><i></i><em>WIND</em></small><b>' + e.W + ' <u>mph</u></b><span>Gusts ' + e.G + '</span></div>' +
+      '<div><small class="lv-' + (dry ? 'g' : wxLv(e.tp)) + '"><i></i><em>' + pl + '</em></small><b>' + (dry ? '0%' : e.P + '%') + '</b><span>' +
+        (dry ? 'Dry' : e.pk === 'snow' ? (e.sn < .5 ? 'Light' : 'About ' + e.sn + ' in') : e.pk === 'storm' ? 'Chance of storms' : 'Chance of rain') + '</span></div>' +
+      '<div><small class="lv-n"><i></i><em>TEMP</em></small><b>' + e.T + '°</b><span>Feels ' + e.F + '°</span></div></div>';
+    const Q = ['Kickoff', '2nd qtr', '3rd qtr', '4th qtr'], H = e.H.slice(0, 4), off = Math.max(0, 4 - e.H.length);
+    h += '<div class="wxhr"><div class="hd">' + (live ? 'REST OF THE GAME' : 'KICKOFF TO FINAL') + '</div><div class="cols" style="grid-template-columns:repeat(' + H.length + ',minmax(0,1fr))">' + H.map(function(x, i){
+      const e1 = wxEval([x], 0);
+      return '<div class="c"><em>' + new Date(x.t).toLocaleTimeString([], { hour: 'numeric' }) + '</em><small>' + (Q[i + off] || '') + '</small>' + wxIco(e1, true) + '<b>' + x.w + ' mph</b><span>' +
+        (x.k && x.p >= 10 ? x.p + '% ' + (x.k === 'storm' ? 'storm' : x.k) : 'Dry') + '</span></div>';
+    }).join('') + '</div></div>';
+  }
+  const ins = WX.inG[k] ? Object.keys(WX.inG[k]) : [];
+  if(ins.length) h += '<div class="wxin">In this game: <b>' + ins.map(esc).join('</b> · <b>') + '</b></div>';
+  if(!e.in) h += '<div class="wxsrc">' + (WX.at ? 'Updated ' + wxClock(WX.at) : 'Not updated yet') + ' · Forecast: Open-Meteo' + (e.H && e.H.length ? ' · Effects: Covers/OVERcast (2,720 games), PFF, Fantasy Footballers' : '') + '</div>';
+  return h;
+}
+function wxRefresh(){ const ov = document.getElementById('wxOverlay'); if(ov && ov.classList.contains('show') && WX.open){ ov.querySelector('.sheet').innerHTML = wxSheetHtml(WX.open); } }
+function wxOpen(k){
+  const ov = document.getElementById('wxOverlay'); if(!ov || !WX.gm[k]) return;
+  WX.open = k; ov.querySelector('.sheet').innerHTML = wxSheetHtml(k); openOverlay(ov);
+  if(Date.now() - WX.at >= WX_EVERY){ WX.tryAt = 0; WX.chk = 0; wxTick(); }   // a tap refreshes a 15+ min old forecast (the sheet updates itself)
+}
+// tap target: the pill (and its invisible zone). Some browsers report the row button as the target, so check the spot too.
+function wxHit(e){
+  const t = e.target; let w = t.closest && t.closest('[data-wx]'); if(w) return w;
+  const row = t.closest && t.closest('[data-row]'); if(!row || e.clientX == null) return null;
+  const c = row.querySelectorAll('[data-wx]');
+  for(let i = 0; i < c.length; i++){ const b = c[i].getBoundingClientRect(); if(e.clientX >= b.left - 6 && e.clientX <= b.right + 6 && e.clientY >= b.top - 11 && e.clientY <= b.bottom + 11) return c[i]; }
+  return null;
+}
+function pillRow(L, cls, r, p){
   const st = L.state;
   if(st === 'bye') return '<span class="pgm">' + esc(L.line) + '</span>';
+  const e = st === 'pre' || st === 'in' ? wxFor(L) : null;   // v1.43.0 game weather
+  if(e){ WX.gm[L.home] = { home: L.home, away: L.away, kd: L.kd, neutral: L.neutral, venue: L.venue, state: st };
+    if(p){ const a = WX.inG[L.home] || (WX.inG[L.home] = {}); a[p.pos === 'DST' ? p.name : shortName(p.name)] = 1; } }
   const ck = st === 'in' ? '<span class="ck live"><i class="dot"></i>' + esc(L.clock || '') + '</span>'
-    : st === 'pre' ? '<span class="ck pre">' + esc(L.line) + '</span>' : '<span class="ck fin">Final</span>';
+    : st === 'pre' ? (e ? '<span class="ck pre wxp' + (e.lv === 'o' || e.lv === 'r' || e.lv === 'x' ? ' lv-' + e.lv : '') + '" role="button" tabindex="0" data-wx="' + esc(L.home) + '" aria-label="Game weather">' +
+        (r ? wxIco(e) : '') + '<span class="ckt">' + esc(L.line) + '</span>' + (r ? '' : wxIco(e)) + '</span>' : '<span class="ck pre">' + esc(L.line) + '</span>')
+    : '<span class="ck fin">Final</span>';
   const td = L.evt && L.evt.kind === 'td' && st !== 'pre', rz = !td && st === 'in' && L.rz;
   const tag = td ? '<span class="stp td"><b class="w">TOUCHDOWN</b><b class="n">TD</b></span>' : rz ? '<span class="stp rz"><b class="w">RED ZONE</b><b class="n">RZ</b></span>' : '';
-  return '<span class="pills ' + cls + '">' + ck + tag + '</span>';
+  const ws = st === 'in' && e && e.lv !== 'n' && !tag ? '<span class="wxs">' + wxIco(e, true) + '</span>' : '';   // during the game: still, info only; steps aside for RED ZONE / TOUCHDOWN
+  return '<span class="pills ' + cls + '">' + ck + ws + tag + '</span>';
 }
 function fitPills(){
   const ps = document.querySelectorAll('#view .pills'); if(!ps.length) return;
@@ -3820,6 +4102,7 @@ function soloList(m, games){
   return first.concat(games, rest);
 }
 function matchView(){
+  WX.inG = {};   // v1.43.0
   const X = matchList();
   const cw = isCurrentWeek();
   let h = '<div class="mhead"><button class="back" id="back">‹ Scoreboard</button><span class="mtitle">Matchup</span><div class="hbtns">' +
@@ -6939,12 +7222,13 @@ $('#view').addEventListener('click', function(e){
   if(t.closest('#next')){ go(1); return; }
   const dt = t.closest('.detail');
   if(dt && S.open){ S.open = null; render(); return; }
+  const wxb = wxHit(e); if(wxb){ wxOpen(wxb.dataset.wx); return; }   // v1.43.0 game weather (before kickoff)
   const r = t.closest('[data-row]');
   if(r){ const i = +r.dataset.row; S.open = (S.open && S.open.k === S.curKey && S.open.i === i) ? null : { k: S.curKey, i: i }; render(); return; }
   const sd = t.closest('[data-std]'); if(sd){ delete S.stOpen[sd.dataset.std]; render(); return; }
   const sr = t.closest('[data-st]'); if(sr){ const id = sr.dataset.st; if(S.stOpen[id]) delete S.stOpen[id]; else S.stOpen[id] = 1; render(); return; }
 });
-$('#view').addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('mc')) e.target.click(); });
+$('#view').addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('mc')) e.target.click(); if((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.wx){ e.preventDefault(); e.stopPropagation(); wxOpen(e.target.dataset.wx); } });
 $('#tabBar').addEventListener('click', function(e){
   const b = e.target.closest('.tabbtn'); if(!b) return;
   const v = b.dataset.tab;
@@ -7299,6 +7583,7 @@ function tick(){
   const settle = !live && isCurrentWeek() && boxSettling();
   if(S.curWeek && isCurrentWeek() && now - last.sb >= (live ? 10000 : (soon || settle ? 30000 : 300000))){ last.sb = now; loadSb(S.curWeek); }
   if(now - last.st >= 600000){ last.st = now; loadStandings(); }
+  wxTick();   // v1.43.0 weather: on open, on return, every 15 min
 }
 let lastRender = 0;
 setInterval(function(){ tick(); if(!document.hidden && Date.now() - lastRender > 5000){ lastRender = Date.now(); render(); } }, 1000);
@@ -8630,7 +8915,7 @@ var chatHook = function(){ placePane(); paintBadge(); };
 ['gesturestart', 'gesturechange'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false }); });
 document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
-window.__fgt = { NL: NL, nlBuild: nlBuild, nlNorm: nlNorm, nlLiveGames: nlLiveGames, nlLiveIfOpen: nlLiveIfOpen, nlSlot: nlSlot, nlNext: nlNext, nlNextTxt: nlNextTxt, nlDaySlots: nlDaySlots, nlTick: nlTick, nlOpen: nlOpen, nlEdHtml: nlEdHtml, nlNewest: nlNewest, nlET: nlET, nlAt: nlAt, nlLoad: nlLoad, nlSinceItems: nlSinceItems, pathRows: pathRows, actTick: actTick, actAgg: actAgg, actView: actView, actLoad: actLoad, ACTV: ACTV, actState: function(){ return ACT; }, pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
+window.__fgt = { NL: NL, nlBuild: nlBuild, nlNorm: nlNorm, nlLiveGames: nlLiveGames, nlLiveIfOpen: nlLiveIfOpen, nlSlot: nlSlot, nlNext: nlNext, nlNextTxt: nlNextTxt, nlDaySlots: nlDaySlots, nlTick: nlTick, nlOpen: nlOpen, nlEdHtml: nlEdHtml, nlNewest: nlNewest, nlET: nlET, nlAt: nlAt, nlLoad: nlLoad, nlSinceItems: nlSinceItems, pathRows: pathRows, actTick: actTick, actAgg: actAgg, actView: actView, actLoad: actLoad, ACTV: ACTV, actState: function(){ return ACT; }, pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, WX: WX, wxTick: wxTick, wxFor: wxFor, wxWant: wxWant, wxSheetHtml: wxSheetHtml, wxOpen: wxOpen, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
 try{ history.replaceState({}, ''); }catch(e){}
 // reopen where you were (4 h); a week other than the current one only holds 10 minutes (Pick'em 4.5.5)
 (function restoreView(){
