@@ -501,11 +501,19 @@ with sync_playwright() as pw:
     check('v1.40 schedule: Friday, Saturday, Game Day, Monday at 8:30; no Wednesday; projections run 6:47', sch2 == ['2026-12-11-0830-fri', '2026-12-12-0830-sat', '2026-12-13-0830-kick', '2026-12-14-0830-mon', '2026-12-15-0830-tue', 'Next edition Thu, about 8:30 AM', True], sch2)
     # anti-repeat: two more editions on the same facts -> quiet leads, different wording
     ar = pg.evaluate("""(function(){ const F = window.__fgt, NL = F.NL, ids0 = NL.ids.slice();
-      const e2 = F.nlBuild({ id: '2026-12-12-1945-sat', type: 'sat', t: 0, run: 0 }); e2.at = Date.now(); NL.eds[e2.id] = e2; NL.ids.push(e2.id);
-      const e3 = F.nlBuild({ id: '2026-12-13-1205-kick', type: 'kick', t: 0, run: 0 }); NL.ids = ids0; delete NL.eds[e2.id];
+      const e2 = F.nlBuild({ id: '2026-12-15-0830-tue', type: 'tue', t: 0, run: 0 }); e2.at = Date.now(); NL.eds[e2.id] = e2; NL.ids.push(e2.id);
+      const e3 = F.nlBuild({ id: '2026-12-15-1930-tue', type: 'tue', t: 0, run: 0 }); NL.ids = ids0; delete NL.eds[e2.id];
       const lk = function(e){ return e.used.filter(u => /^(quiet|first)[.]h/.test(u))[0]; };
       return [e2.txt.hd, e3.txt.hd, lk(e2), lk(e3), e2.txt.bd[0], e2.sl, e3.txt.bd[0]]; })()""")
     check('v1.39 anti-repeat: the same lead twice in a row gives way to the quiet lead (odds steady)', ar[0] != ar[1] and ar[3] and 'half a point' in ar[6] and ar[5] == 'since last edition', ar)
+    # v1.42.0 (Wes, Dec 13): Thursday through Game Day the lead is the games being played (never a team on a bye)
+    gd = pg.evaluate("""(function(){ const F = window.__fgt, NL = F.NL, ids0 = NL.ids.slice(), T = F.ENG.res.pp;
+      const e2 = F.nlBuild({ id: '2026-12-12-1945-sat', type: 'sat', t: 0, run: 0 }); e2.at = Date.now(); NL.eds[e2.id] = e2; NL.ids.push(e2.id);
+      const e3 = F.nlBuild({ id: '2026-12-13-1205-kick', type: 'kick', t: 0, run: 0 }); NL.ids = ids0; delete NL.eds[e2.id];
+      const play = {}; (e3.g || []).forEach(g => { play[g[1]] = 1; play[g[2]] = 1; });
+      const lkTeams = e => String(e.txt.lk || '').split(':')[1] ? String(e.txt.lk).split(':')[1].split(',').map(x => x.split('@')[0]).join('-').split('-').filter(Boolean) : [];
+      return [e2.txt.hd, e3.txt.hd, e3.txt.lk, e3.txt.dk, lkTeams(e2).every(id => play[id]), lkTeams(e3).every(id => play[id]) && lkTeams(e3).length === 4, e3.txt.bd[0]]; })()""")
+    check('v1.42 game week: Saturday and Game Day lead with the playing teams; Game Day = the games (who faces Buffalo and Indianapolis)', gd[0] != gd[1] and gd[2].startswith('stakes:') and gd[4] and gd[5] and 'Buffalo' in gd[1] and 'Indianapolis' in gd[1] and 'Buffalo and Indianapolis' in gd[3] and 'The winner gets Buffalo in Week 15.' in gd[6], gd)
     check('v1.39 newsletter: no JS errors', not errs, errs)
     ctx.close()
     # Grandpa Safe Mode + small screens see the same card and edition
