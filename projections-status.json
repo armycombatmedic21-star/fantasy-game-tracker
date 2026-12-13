@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T11:48:03+00:00",
+ "at": "2026-12-13T12:48:04+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 462,
-   "secs": 3.4,
+   "secs": 3.2,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -59,22 +59,22 @@
   },
   "espn": {
    "ok": true,
-   "records": 405,
+   "records": 404,
    "secs": 0.4,
    "info": {
     "players": 1067,
-    "kept": 405,
+    "kept": 404,
     "dropped": {
      "pos": 0,
      "team": 318,
-     "no_week_proj": 344
+     "no_week_proj": 345
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 161,
-   "secs": 20.0,
+   "secs": 22.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rhamondre Stevenson NE",
-  "Jakobi Meyers JAX",
-  "Josh Jacobs GB",
-  "Anthony Richardson IND",
-  "Braelon Allen NYJ",
-  "Geno Smith NYJ",
-  "Kyle Monangai CHI",
-  "Stefon Diggs WAS",
-  "Jaylen Warren PIT",
-  "Ladd McConkey LAC",
   "Cam Ward TEN",
+  "Tre Tucker LV",
+  "Jacory Croskey-Merritt WAS",
+  "Josh Cameron JAX",
+  "DK Metcalf PIT",
+  "Mike Evans SF",
+  "Chase Brown CIN",
+  "Jordan Addison MIN",
+  "Tommy DeVito NE",
+  "Travis Etienne NO",
+  "Braelon Allen NYJ",
+  "Andy Dalton ATL",
+  "Justin Herbert LAC",
   "DJ Moore BUF",
-  "D'Andre Swift CHI",
-  "Breece Hall NYJ",
-  "Denzel Boston CLE",
-  "Tony Pollard TEN",
-  "Tee Higgins CIN",
-  "Kyle McCord MIA",
-  "Derrick Henry BAL",
+  "Kyle Monangai CHI",
   "Malik Nabers NYG",
-  "Dylan Sampson CLE",
-  "Jacoby Brissett BAL",
-  "Jordan Love GB",
-  "Kirk Cousins MIN",
-  "Zay Flowers BAL"
+  "Drake London ATL",
+  "Cam Skattebo NYG",
+  "Kyren Williams LA",
+  "Raheim Sanders CLE",
+  "Jalen Coker CAR",
+  "Omarion Hampton LAC",
+  "Josh Downs KC",
+  "Mason Rudolph PIT",
+  "Jaylen Warren PIT"
  ],
- "fp_unmatched_5plus_count": 71,
+ "fp_unmatched_5plus_count": 73,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -148,31 +148,32 @@
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.027,
-   "RB": 0.931,
-   "WR": 1.052,
-   "TE": 1.161,
+   "QB": 1.029,
+   "RB": 0.946,
+   "WR": 1.054,
+   "TE": 1.163,
    "K": 1.032,
-   "DST": 1.092
+   "DST": 1.09
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
  "consensus": {
-  "used": 400,
-  "fallback": 52,
-  "single_source_blend": 35,
+  "used": 401,
+  "fallback": 51,
+  "single_source_blend": 34,
   "out_by_injury": 81,
   "no_source_zero": 100,
   "added_from_sites": 4,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 4.3"
+   "Chigoziem Okonkwo WAS TE 4.3",
+   "Isiah Pacheco DET RB 7.3"
   ],
   "sources_per_player": {
    "0": 180,
-   "1": 52,
-   "2": 245,
+   "1": 51,
+   "2": 247,
    "3": 116,
-   "4": 40
+   "4": 39
   },
   "min_sources": 2
  },
