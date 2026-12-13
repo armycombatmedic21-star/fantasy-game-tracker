@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T03:20:23+00:00",
+ "at": "2026-12-13T04:56:23+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 462,
-   "secs": 3.4,
+   "secs": 3.6,
    "info": {
     "QB": 355,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 405,
-   "secs": 0.5,
+   "secs": 0.7,
    "info": {
     "players": 1067,
     "kept": 405,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 162,
-   "secs": 25.5,
+   "records": 161,
+   "secs": 29.1,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 29
+    "no_projection": 30
    }
   },
   "fp": {
@@ -87,38 +87,38 @@
   }
  },
  "checks": {
-  "players": 684,
+  "players": 683,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Matthew Stafford LA",
-  "Woody Marks HOU",
-  "Derrick Henry BAL",
-  "Kirk Cousins MIN",
-  "Travis Etienne NO",
-  "Drake London ATL",
-  "DJ Moore BUF",
-  "Breece Hall NYJ",
-  "Omarion Hampton LAC",
-  "Chris Olave NO",
-  "Jakobi Meyers JAX",
-  "Chase Brown CIN",
-  "Denzel Boston CLE",
+  "Braelon Allen NYJ",
   "Audric Estime NO",
-  "Geno Smith NYJ",
-  "Rashee Rice KC",
-  "Luther Burden III CHI",
-  "Malik Nabers NYG",
-  "Marvin Harrison Jr. HOU",
-  "D'Andre Swift CHI",
+  "DJ Moore BUF",
+  "Mike Evans SF",
+  "Caleb Douglas MIA",
+  "Khalil Shakir BUF",
+  "Pat Bryant DEN",
+  "Ashton Jeanty LV",
   "Jacoby Brissett BAL",
+  "Chase Brown CIN",
+  "Tee Higgins CIN",
+  "Rome Odunze CHI",
+  "Jordan Addison MIN",
   "Jordan Love GB",
   "Cam Skattebo NYG",
-  "Aaron Jones MIN",
-  "Spencer Rattler NO"
+  "KC Concepcion CLE",
+  "Rashee Rice KC",
+  "Tommy DeVito NE",
+  "Kyren Williams LA",
+  "J.J. McCarthy NYG",
+  "Jonah Coleman DEN",
+  "Woody Marks HOU",
+  "Emeka Egbuka TB",
+  "Zay Flowers BAL",
+  "Breece Hall NYJ"
  ],
- "fp_unmatched_5plus_count": 72,
+ "fp_unmatched_5plus_count": 71,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -128,7 +128,7 @@
     "sleeper",
     "espn"
    ],
-   "players": 685,
+   "players": 684,
    "projected": 483
   },
   "16": {
@@ -136,7 +136,7 @@
     "sleeper",
     "espn"
    ],
-   "players": 685,
+   "players": 684,
    "projected": 487
   },
   "17": {
@@ -144,27 +144,29 @@
     "sleeper",
     "espn"
    ],
-   "players": 685,
+   "players": 684,
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.024,
-   "RB": 0.927,
-   "WR": 1.05,
-   "TE": 1.157,
-   "K": 1.031,
-   "DST": 1.093
+   "QB": 1.025,
+   "RB": 0.931,
+   "WR": 1.046,
+   "TE": 1.152,
+   "K": 1.032,
+   "DST": 1.092
   }
  },
- "scorecard": "week 14: 596 pre-kickoff projections saved",
+ "scorecard": "week 14: 595 pre-kickoff projections saved",
  "consensus": {
   "used": 400,
   "fallback": 52,
   "single_source_blend": 35,
   "out_by_injury": 81,
   "no_source_zero": 100,
-  "added_from_sites": 5,
-  "added_4plus": [],
+  "added_from_sites": 4,
+  "added_4plus": [
+   "Chigoziem Okonkwo WAS TE 4.3"
+  ],
   "sources_per_player": {
    "0": 180,
    "1": 52,
@@ -176,7 +178,7 @@
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 685,
+ "players": 684,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
