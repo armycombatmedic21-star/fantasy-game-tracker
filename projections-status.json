@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T16:48:09+00:00",
+ "at": "2026-12-13T17:31:08+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -11,8 +11,8 @@
    "total_available": {
     "QB": "77",
     "RB": "143",
-    "WR": "221",
-    "TE": "132"
+    "WR": "220",
+    "TE": "131"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 459,
-   "secs": 3.7,
+   "records": 458,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 258
+    "injury_flags": 261
    }
   },
   "espn": {
    "ok": true,
-   "records": 404,
+   "records": 403,
    "secs": 0.7,
    "info": {
     "players": 1067,
-    "kept": 404,
+    "kept": 403,
     "dropped": {
      "pos": 0,
      "team": 318,
-     "no_week_proj": 345
+     "no_week_proj": 346
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 157,
-   "secs": 35.2,
+   "secs": 36.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Sione Vaki DET",
-  "Tommy DeVito NE",
-  "Travis Etienne NO",
-  "Audric Estime NO",
-  "Breece Hall NYJ",
-  "Sam Darnold SEA",
-  "Pat Bryant DEN",
-  "Rashee Rice KC",
-  "Caleb Douglas MIA",
-  "Khalil Shakir BUF",
-  "Luther Burden III CHI",
-  "Raheim Sanders CLE",
-  "Drake London ATL",
-  "Spencer Rattler NO",
-  "RJ Harvey DEN",
-  "Dylan Sampson CLE",
-  "J.J. McCarthy NYG",
-  "Marvin Harrison Jr. HOU",
-  "Kyle Monangai CHI",
+  "Saquon Barkley PHI",
+  "Jacory Croskey-Merritt WAS",
   "Jacoby Brissett BAL",
+  "Sione Vaki DET",
+  "Chase Brown CIN",
+  "Anthony Richardson IND",
+  "Breece Hall NYJ",
+  "Derrick Henry BAL",
+  "Trevor Lawrence JAX",
+  "Rome Odunze CHI",
+  "Kyren Williams LA",
+  "Rashee Rice KC",
+  "Jordan Mason MIN",
+  "Mason Rudolph PIT",
+  "Tee Higgins CIN",
+  "Chris Olave NO",
+  "Cam Ward TEN",
+  "Denzel Boston CLE",
+  "Deebo Samuel Sr. SF",
+  "Tre Tucker LV",
+  "Marvin Harrison Jr. HOU",
+  "Rhamondre Stevenson NE",
   "Justin Herbert LAC",
-  "KC Concepcion CLE",
-  "Josh Downs KC",
-  "Cam Skattebo NYG",
-  "DK Metcalf PIT"
+  "Josh Cameron JAX",
+  "Emeka Egbuka TB"
  ],
- "fp_unmatched_5plus_count": 74,
+ "fp_unmatched_5plus_count": 72,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -145,23 +145,23 @@
     "espn"
    ],
    "players": 684,
-   "projected": 491
+   "projected": 490
   },
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.95,
-   "WR": 1.061,
-   "TE": 1.152,
-   "K": 1.03,
-   "DST": 1.094
+   "QB": 1.031,
+   "RB": 0.941,
+   "WR": 1.077,
+   "TE": 1.149,
+   "K": 1.028,
+   "DST": 1.092
   }
  },
  "scorecard": "week 14: 595 pre-kickoff projections saved",
  "consensus": {
   "used": 396,
-  "fallback": 49,
-  "single_source_blend": 29,
-  "out_by_injury": 99,
+  "fallback": 48,
+  "single_source_blend": 28,
+  "out_by_injury": 100,
   "no_source_zero": 89,
   "added_from_sites": 4,
   "added_4plus": [
@@ -169,9 +169,9 @@
    "Isiah Pacheco DET RB 7.5"
   ],
   "sources_per_player": {
-   "0": 183,
-   "1": 52,
-   "2": 245,
+   "0": 186,
+   "1": 50,
+   "2": 244,
    "3": 113,
    "4": 40
   },
