@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:08:12+00:00",
+ "at": "2026-12-14T02:41:07+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 448,
-   "secs": 3.3,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 282
+    "injury_flags": 285
    }
   },
   "espn": {
    "ok": true,
    "records": 398,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
-    "players": 1067,
+    "players": 1068,
     "kept": 398,
     "dropped": {
      "pos": 0,
      "team": 318,
-     "no_week_proj": 351
+     "no_week_proj": 352
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 156,
-   "secs": 33.5,
+   "secs": 35.0,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "RJ Harvey DEN",
-  "Rome Odunze CHI",
-  "Shedeur Sanders CLE",
+  "Mason Rudolph PIT",
+  "Baker Mayfield TB",
+  "Garrett Wilson NYJ",
+  "Jordan Mason MIN",
   "Justin Herbert LAC",
-  "Rashee Rice KC",
-  "KC Concepcion CLE",
-  "Matthew Stafford LA",
-  "Josh Jacobs GB",
-  "Saquon Barkley PHI",
-  "Jacoby Brissett BAL",
+  "Ashton Jeanty LV",
+  "Jayden Daniels WAS",
+  "Kirk Cousins MIN",
+  "Jacory Croskey-Merritt WAS",
+  "Jalen Coker CAR",
+  "Caleb Douglas MIA",
+  "Joe Milton III PHI",
+  "Travis Etienne NO",
+  "Breece Hall NYJ",
+  "Cam Ward TEN",
   "Tony Pollard TEN",
-  "Jaylen Warren PIT",
   "Drake London ATL",
-  "Chris Olave NO",
-  "Rhamondre Stevenson NE",
-  "Marvin Harrison Jr. HOU",
-  "Raheim Sanders CLE",
-  "Blake Corum LA",
-  "Malik Nabers NYG",
-  "Stefon Diggs WAS",
-  "Jonah Coleman DEN",
-  "Audric Estime NO",
-  "Deebo Samuel Sr. SF",
+  "Jaylen Warren PIT",
   "Tre Tucker LV",
-  "Josh Cameron JAX"
+  "Ladd McConkey LAC",
+  "DJ Moore BUF",
+  "Josh Downs KC",
+  "Khalil Shakir BUF",
+  "Chris Olave NO",
+  "Josh Jacobs GB"
  ],
- "fp_unmatched_5plus_count": 74,
+ "fp_unmatched_5plus_count": 75,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 683,
-   "projected": 483
+   "projected": 484
   },
   "16": {
    "sites": [
@@ -145,18 +145,18 @@
     "espn"
    ],
    "players": 683,
-   "projected": 491
+   "projected": 493
   },
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.967,
-   "WR": 1.078,
-   "TE": 1.144,
-   "K": 1.028,
+   "QB": 1.031,
+   "RB": 0.957,
+   "WR": 1.077,
+   "TE": 1.141,
+   "K": 1.027,
    "DST": 1.094
   }
  },
- "scorecard": "week 14: 82 pre-kickoff projections saved",
+ "scorecard": "week 14: 42 pre-kickoff projections saved",
  "consensus": {
   "used": 391,
   "fallback": 42,
