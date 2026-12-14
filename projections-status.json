@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T04:00:01+00:00",
+ "at": "2026-12-14T06:00:08+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 398,
-   "secs": 0.8,
+   "secs": 0.6,
    "info": {
     "players": 1068,
     "kept": 398,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 156,
-   "secs": 32.6,
+   "secs": 48.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Breece Hall NYJ",
-  "RJ Harvey DEN",
-  "Mason Rudolph PIT",
-  "Pat Bryant DEN",
-  "Blake Corum LA",
-  "Raheim Sanders CLE",
-  "Sam Darnold SEA",
   "Andy Dalton ATL",
-  "Denzel Boston CLE",
-  "Jakobi Meyers JAX",
-  "Ladd McConkey LAC",
-  "Kirk Cousins MIN",
-  "Khalil Shakir BUF",
-  "Cam Ward TEN",
+  "Rome Odunze CHI",
+  "Pat Bryant DEN",
   "Carnell Tate TEN",
-  "Zay Flowers BAL",
-  "Trevor Lawrence JAX",
-  "Deebo Samuel Sr. SF",
+  "Cam Ward TEN",
+  "Bo Nix DEN",
+  "Jakobi Meyers JAX",
+  "Raheim Sanders CLE",
+  "Travis Etienne NO",
+  "Woody Marks HOU",
+  "Denzel Boston CLE",
+  "Jordan Addison MIN",
+  "Jordan Mason MIN",
+  "Rhamondre Stevenson NE",
+  "Josh Downs KC",
+  "Cam Skattebo NYG",
+  "Ladd McConkey LAC",
+  "Shedeur Sanders CLE",
+  "Jalen Coker CAR",
+  "Dylan Sampson CLE",
+  "Kirk Cousins MIN",
+  "RJ Harvey DEN",
+  "Emeka Egbuka TB",
   "Stefon Diggs WAS",
-  "DJ Moore BUF",
-  "Rashee Rice KC",
-  "KC Concepcion CLE",
-  "Tre Tucker LV",
-  "Drake London ATL",
-  "Sione Vaki DET"
+  "Josh Jacobs GB"
  ],
  "fp_unmatched_5plus_count": 74,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 683,
-   "projected": 484
+   "projected": 485
   },
   "16": {
    "sites": [
@@ -150,10 +150,10 @@
   "nm_scale": {
    "QB": 1.032,
    "RB": 0.968,
-   "WR": 1.077,
+   "WR": 1.079,
    "TE": 1.148,
    "K": 1.027,
-   "DST": 1.092
+   "DST": 1.094
   }
  },
  "scorecard": "week 14: 42 pre-kickoff projections saved",
