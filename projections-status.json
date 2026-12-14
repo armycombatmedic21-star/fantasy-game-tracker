@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T08:58:22+00:00",
+ "at": "2026-12-14T11:48:15+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -12,7 +12,7 @@
     "QB": "74",
     "RB": "140",
     "WR": "211",
-    "TE": "130"
+    "TE": "129"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 448,
-   "secs": 3.4,
+   "secs": 4.1,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 156,
-   "secs": 26.2,
+   "secs": 30.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Anthony Richardson IND",
-  "Mason Rudolph PIT",
-  "Jayden Daniels WAS",
-  "Josh Jacobs GB",
-  "Malik Nabers NYG",
-  "Deebo Samuel Sr. SF",
-  "Trevor Lawrence JAX",
-  "Tony Pollard TEN",
-  "Bo Nix DEN",
-  "Breece Hall NYJ",
-  "Sione Vaki DET",
-  "Garrett Wilson NYJ",
-  "J.J. McCarthy NYG",
-  "Bhayshul Tuten JAX",
-  "Raheim Sanders CLE",
-  "Jacory Croskey-Merritt WAS",
-  "Cam Ward TEN",
-  "Jordan Addison MIN",
+  "Aaron Jones MIN",
+  "Jonah Coleman DEN",
+  "Marvin Harrison Jr. HOU",
+  "Rhamondre Stevenson NE",
+  "Baker Mayfield TB",
+  "Josh Cameron JAX",
+  "Matthew Stafford LA",
   "Tommy DeVito NE",
-  "Ashton Jeanty LV",
-  "Luther Burden III CHI",
-  "Khalil Shakir BUF",
-  "Denzel Boston CLE",
-  "Kirk Cousins MIN",
-  "DJ Moore BUF"
+  "Trevor Lawrence JAX",
+  "Jacory Croskey-Merritt WAS",
+  "Garrett Wilson NYJ",
+  "Chase Brown CIN",
+  "Saquon Barkley PHI",
+  "Cam Skattebo NYG",
+  "Carnell Tate TEN",
+  "Jayden Daniels WAS",
+  "Chris Olave NO",
+  "Josh Jacobs GB",
+  "Audric Estime NO",
+  "Tee Higgins CIN",
+  "Caleb Douglas MIA",
+  "Dylan Sampson CLE",
+  "Kyle McCord MIA",
+  "Jalen Coker CAR",
+  "Zay Flowers BAL"
  ],
- "fp_unmatched_5plus_count": 73,
+ "fp_unmatched_5plus_count": 74,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -148,12 +148,12 @@
    "projected": 493
   },
   "nm_scale": {
-   "QB": 1.03,
+   "QB": 1.031,
    "RB": 0.968,
-   "WR": 1.078,
-   "TE": 1.145,
-   "K": 1.027,
-   "DST": 1.094
+   "WR": 1.075,
+   "TE": 1.147,
+   "K": 1.026,
+   "DST": 1.093
   }
  },
  "scorecard": "week 14: 42 pre-kickoff projections saved",
