@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T07:08:22+00:00",
+ "at": "2026-12-14T08:58:22+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "74",
     "RB": "140",
-    "WR": "212",
+    "WR": "211",
     "TE": "130"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 448,
-   "secs": 4.5,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 398,
-   "secs": 0.8,
+   "secs": 0.5,
    "info": {
     "players": 1068,
     "kept": 398,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 156,
-   "secs": 35.0,
+   "secs": 26.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Pat Bryant DEN",
-  "Denzel Boston CLE",
-  "Raheim Sanders CLE",
-  "Saquon Barkley PHI",
-  "KC Concepcion CLE",
-  "Tre Tucker LV",
-  "Malik Nabers NYG",
-  "Mike Evans SF",
-  "Khalil Shakir BUF",
-  "Jalen Coker CAR",
-  "Cam Ward TEN",
-  "Carnell Tate TEN",
-  "Josh Jacobs GB",
-  "Josh Cameron JAX",
-  "J.J. McCarthy NYG",
-  "Andy Dalton ATL",
-  "Ladd McConkey LAC",
-  "Justin Herbert LAC",
-  "Shedeur Sanders CLE",
-  "Jordan Addison MIN",
-  "Chase Brown CIN",
-  "Blake Corum LA",
-  "Chris Olave NO",
   "Anthony Richardson IND",
-  "Caleb Douglas MIA"
+  "Mason Rudolph PIT",
+  "Jayden Daniels WAS",
+  "Josh Jacobs GB",
+  "Malik Nabers NYG",
+  "Deebo Samuel Sr. SF",
+  "Trevor Lawrence JAX",
+  "Tony Pollard TEN",
+  "Bo Nix DEN",
+  "Breece Hall NYJ",
+  "Sione Vaki DET",
+  "Garrett Wilson NYJ",
+  "J.J. McCarthy NYG",
+  "Bhayshul Tuten JAX",
+  "Raheim Sanders CLE",
+  "Jacory Croskey-Merritt WAS",
+  "Cam Ward TEN",
+  "Jordan Addison MIN",
+  "Tommy DeVito NE",
+  "Ashton Jeanty LV",
+  "Luther Burden III CHI",
+  "Khalil Shakir BUF",
+  "Denzel Boston CLE",
+  "Kirk Cousins MIN",
+  "DJ Moore BUF"
  ],
- "fp_unmatched_5plus_count": 74,
+ "fp_unmatched_5plus_count": 73,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -148,12 +148,12 @@
    "projected": 493
   },
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.956,
+   "QB": 1.03,
+   "RB": 0.968,
    "WR": 1.078,
-   "TE": 1.148,
+   "TE": 1.145,
    "K": 1.027,
-   "DST": 1.093
+   "DST": 1.094
   }
  },
  "scorecard": "week 14: 42 pre-kickoff projections saved",
