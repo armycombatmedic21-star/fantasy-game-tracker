@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:08:04+00:00",
+ "at": "2026-12-14T00:08:12+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 14,
@@ -10,9 +10,9 @@
    "requests": 4,
    "total_available": {
     "QB": "74",
-    "RB": "141",
-    "WR": "214",
-    "TE": "129"
+    "RB": "140",
+    "WR": "212",
+    "TE": "130"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 453,
-   "secs": 3.2,
+   "records": 448,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 646,
     "K": 157,
     "DST": 30,
-    "injury_flags": 270
+    "injury_flags": 282
    }
   },
   "espn": {
    "ok": true,
-   "records": 403,
-   "secs": 0.5,
+   "records": 398,
+   "secs": 0.4,
    "info": {
     "players": 1067,
-    "kept": 403,
+    "kept": 398,
     "dropped": {
      "pos": 0,
      "team": 318,
-     "no_week_proj": 346
+     "no_week_proj": 351
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 156,
-   "secs": 33.2,
+   "secs": 33.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Omarion Hampton LAC",
-  "Garrett Wilson NYJ",
-  "Breece Hall NYJ",
-  "Cam Skattebo NYG",
-  "Trevor Lawrence JAX",
-  "KC Concepcion CLE",
+  "RJ Harvey DEN",
+  "Rome Odunze CHI",
+  "Shedeur Sanders CLE",
+  "Justin Herbert LAC",
   "Rashee Rice KC",
-  "Bo Nix DEN",
-  "Aaron Jones MIN",
+  "KC Concepcion CLE",
+  "Matthew Stafford LA",
+  "Josh Jacobs GB",
+  "Saquon Barkley PHI",
+  "Jacoby Brissett BAL",
   "Tony Pollard TEN",
-  "Sam Darnold SEA",
-  "Tommy DeVito NE",
-  "J.J. McCarthy NYG",
-  "Sione Vaki DET",
-  "Joe Milton III PHI",
   "Jaylen Warren PIT",
-  "Josh Downs KC",
-  "Josh Cameron JAX",
-  "Woody Marks HOU",
   "Drake London ATL",
-  "Geno Smith NYJ",
-  "DJ Moore BUF",
-  "Derrick Henry BAL",
-  "Jordan Mason MIN",
-  "Ashton Jeanty LV"
+  "Chris Olave NO",
+  "Rhamondre Stevenson NE",
+  "Marvin Harrison Jr. HOU",
+  "Raheim Sanders CLE",
+  "Blake Corum LA",
+  "Malik Nabers NYG",
+  "Stefon Diggs WAS",
+  "Jonah Coleman DEN",
+  "Audric Estime NO",
+  "Deebo Samuel Sr. SF",
+  "Tre Tucker LV",
+  "Josh Cameron JAX"
  ],
- "fp_unmatched_5plus_count": 73,
+ "fp_unmatched_5plus_count": 74,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 683,
-   "projected": 484
+   "projected": 483
   },
   "16": {
    "sites": [
@@ -148,31 +148,31 @@
    "projected": 491
   },
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.952,
-   "WR": 1.082,
-   "TE": 1.143,
-   "K": 1.029,
+   "QB": 1.03,
+   "RB": 0.967,
+   "WR": 1.078,
+   "TE": 1.144,
+   "K": 1.028,
    "DST": 1.094
   }
  },
- "scorecard": "week 14: 211 pre-kickoff projections saved",
+ "scorecard": "week 14: 82 pre-kickoff projections saved",
  "consensus": {
-  "used": 394,
+  "used": 391,
   "fallback": 42,
   "single_source_blend": 25,
-  "out_by_injury": 107,
-  "no_source_zero": 90,
+  "out_by_injury": 111,
+  "no_source_zero": 89,
   "added_from_sites": 3,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.3",
    "Isiah Pacheco DET RB 7.5"
   ],
   "sources_per_player": {
-   "0": 189,
-   "1": 48,
-   "2": 243,
-   "3": 113,
+   "0": 196,
+   "1": 44,
+   "2": 239,
+   "3": 114,
    "4": 40
   },
   "min_sources": 2
