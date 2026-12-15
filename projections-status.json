@@ -1,18 +1,18 @@
 {
- "at": "2026-12-15T00:08:05+00:00",
+ "at": "2026-12-15T08:57:59+00:00",
  "ok": true,
  "runner": "github-actions",
- "week": 14,
+ "week": 15,
  "fp_fetch": {
   "code": 0,
   "info": {
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "73",
-    "RB": "138",
-    "WR": "209",
-    "TE": "130"
+    "QB": "84",
+    "RB": "153",
+    "WR": "238",
+    "TE": "140"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -30,7 +30,7 @@
     "scrimage_yards_100",
     "scrimage_yards_200"
    ],
-   "api_week": 14,
+   "api_week": 15,
    "by_pos": {
     "QB": 10,
     "RB": 10,
@@ -45,40 +45,40 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 435,
-   "secs": 3.2,
+   "records": 496,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
     "WR": 1365,
     "TE": 646,
     "K": 157,
-    "DST": 30,
-    "injury_flags": 292
+    "DST": 32,
+    "injury_flags": 294
    }
   },
   "espn": {
    "ok": true,
-   "records": 398,
-   "secs": 0.9,
+   "records": 426,
+   "secs": 0.4,
    "info": {
     "players": 1069,
-    "kept": 398,
+    "kept": 426,
     "dropped": {
      "pos": 0,
-     "team": 317,
-     "no_week_proj": 354
+     "team": 318,
+     "no_week_proj": 325
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 156,
-   "secs": 37.0,
+   "records": 177,
+   "secs": 23.0,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 35
+    "no_projection": 14
    }
   },
   "fp": {
@@ -87,99 +87,90 @@
   }
  },
  "checks": {
-  "players": 682,
+  "players": 689,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Sam Darnold SEA",
-  "Chris Olave NO",
-  "Sione Vaki DET",
-  "Deebo Samuel Sr. SF",
-  "Jordan Addison MIN",
-  "Breece Hall NYJ",
-  "KC Concepcion CLE",
-  "Jalen Coker CAR",
-  "RJ Harvey DEN",
-  "Rashee Rice KC",
-  "Tee Higgins CIN",
-  "Tre Tucker LV",
-  "Trevor Lawrence JAX",
-  "Josh Cameron JAX",
-  "Rhamondre Stevenson NE",
-  "Jacoby Brissett BAL",
-  "Baker Mayfield TB",
-  "Jakobi Meyers JAX",
-  "Kirk Cousins MIN",
-  "Blake Corum LA",
-  "Jaylen Warren PIT",
-  "Audric Estime NO",
-  "Andy Dalton ATL",
+  "Jacory Croskey-Merritt WAS",
+  "Jared Goff DET",
+  "Anthony Richardson IND",
   "DJ Moore BUF",
-  "Justin Herbert LAC"
+  "Stefon Diggs WAS",
+  "Cam Skattebo NYG",
+  "Rashee Rice KC",
+  "Jaylen Waddle DEN",
+  "Denzel Boston CLE",
+  "Derrick Henry BAL",
+  "Ollie Gordon II MIA",
+  "Josh Jacobs GB",
+  "Aaron Jones MIN",
+  "Tyler Allgeier ARI",
+  "Joe Milton III PHI",
+  "Chris Olave NO",
+  "Deebo Samuel Sr. SF",
+  "Geno Smith NYJ",
+  "Jawhar Jordan HOU",
+  "Kyle Monangai CHI",
+  "Zay Flowers BAL",
+  "Josh Downs KC",
+  "Adonai Mitchell NYJ",
+  "Bo Nix DEN",
+  "D'Andre Swift CHI"
  ],
- "fp_unmatched_5plus_count": 75,
+ "fp_unmatched_5plus_count": 85,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
   ],
-  "15": {
-   "sites": [
-    "sleeper",
-    "espn"
-   ],
-   "players": 683,
-   "projected": 480
-  },
   "16": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 683,
-   "projected": 486
+   "players": 690,
+   "projected": 487
   },
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 683,
-   "projected": 489
+   "players": 690,
+   "projected": 490
   },
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.976,
-   "WR": 1.076,
-   "TE": 1.148,
-   "K": 1.028,
-   "DST": 1.093
+   "QB": 1.03,
+   "RB": 0.925,
+   "WR": 1.044,
+   "TE": 1.094,
+   "K": 1.05,
+   "DST": 1.056
   }
  },
- "scorecard": "week 14: 42 pre-kickoff projections saved",
+ "scorecard": "week 15: 689 pre-kickoff projections saved",
  "consensus": {
-  "used": 390,
-  "fallback": 34,
-  "single_source_blend": 21,
-  "out_by_injury": 114,
-  "no_source_zero": 95,
-  "added_from_sites": 3,
+  "used": 413,
+  "fallback": 49,
+  "single_source_blend": 35,
+  "out_by_injury": 117,
+  "no_source_zero": 106,
+  "added_from_sites": 4,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 4.3",
-   "Isiah Pacheco DET RB 7.5"
+   "Chigoziem Okonkwo WAS TE 4.2"
   ],
   "sources_per_player": {
-   "0": 205,
-   "1": 36,
-   "2": 238,
-   "3": 114,
+   "0": 187,
+   "1": 80,
+   "2": 250,
+   "3": 128,
    "4": 40
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 683,
+ "players": 690,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
