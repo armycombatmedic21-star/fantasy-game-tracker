@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T11:48:06+00:00",
+ "at": "2026-12-15T12:48:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 496,
-   "secs": 3.2,
+   "records": 500,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 426,
-   "secs": 0.9,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 426,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 177,
-   "secs": 21.9,
+   "secs": 33.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -87,41 +87,42 @@
   }
  },
  "checks": {
-  "players": 689,
+  "players": 688,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
   "Jordan Mason MIN",
-  "Jonah Coleman DEN",
-  "Fernando Mendoza LV",
-  "Ladd McConkey LAC",
-  "Saquon Barkley PHI",
-  "Ollie Gordon II MIA",
-  "Sam Darnold SEA",
-  "Kedon Slovis ARI",
+  "Cam Skattebo NYG",
+  "Zach Charbonnet SEA",
+  "Jacory Croskey-Merritt WAS",
+  "J.J. McCarthy NYG",
+  "Jacoby Brissett BAL",
+  "Travis Etienne NO",
+  "Baker Mayfield TB",
+  "Chase Brown CIN",
+  "Jeremiyah Love ARI",
+  "Woody Marks HOU",
+  "Aaron Jones MIN",
+  "Dak Prescott DAL",
   "Derrick Henry BAL",
   "Joe Milton III PHI",
   "Anthony Richardson IND",
-  "Chase Brown CIN",
+  "D'Andre Swift CHI",
+  "Geno Smith NYJ",
+  "DK Metcalf PIT",
+  "Mike Evans SF",
+  "George Pickens DAL",
+  "Shedeur Sanders CLE",
   "Chris Olave NO",
-  "Jameson Williams DET",
-  "Omar Cooper Jr. NYJ",
-  "Pat Bryant DEN",
-  "Tommy DeVito NE",
-  "Deebo Samuel Sr. SF",
-  "Breece Hall NYJ",
-  "Dak Prescott DAL",
-  "Cam Skattebo NYG",
-  "Woody Marks HOU",
-  "Jacoby Brissett BAL",
-  "Tyler Allgeier ARI",
-  "Bhayshul Tuten JAX"
+  "Jalen Coker CAR",
+  "Pat Bryant DEN"
  ],
- "fp_unmatched_5plus_count": 84,
+ "fp_unmatched_5plus_count": 85,
  "future": {
   "added_for_future": [
-   "De'Zhaun Stribling SF WR"
+   "De'Zhaun Stribling SF WR",
+   "Travis Hunter JAX WR"
   ],
   "16": {
    "sites": [
@@ -140,30 +141,30 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.033,
+   "QB": 1.031,
    "RB": 0.925,
-   "WR": 1.048,
-   "TE": 1.096,
-   "K": 1.049,
-   "DST": 1.054
+   "WR": 1.05,
+   "TE": 1.097,
+   "K": 1.05,
+   "DST": 1.055
   }
  },
- "scorecard": "week 15: 689 pre-kickoff projections saved",
+ "scorecard": "week 15: 688 pre-kickoff projections saved",
  "consensus": {
-  "used": 413,
-  "fallback": 49,
-  "single_source_blend": 35,
-  "out_by_injury": 117,
+  "used": 414,
+  "fallback": 50,
+  "single_source_blend": 36,
+  "out_by_injury": 115,
   "no_source_zero": 106,
-  "added_from_sites": 4,
+  "added_from_sites": 3,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.2"
   ],
   "sources_per_player": {
-   "0": 187,
-   "1": 80,
-   "2": 250,
-   "3": 128,
+   "0": 184,
+   "1": 83,
+   "2": 249,
+   "3": 129,
    "4": 40
   },
   "min_sources": 2
