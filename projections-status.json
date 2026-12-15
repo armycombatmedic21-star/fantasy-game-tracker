@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T12:48:17+00:00",
+ "at": "2026-12-15T19:24:51+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 500,
-   "secs": 3.6,
+   "records": 503,
+   "secs": 3.9,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -59,27 +59,22 @@
   },
   "espn": {
    "ok": true,
-   "records": 426,
-   "secs": 0.5,
+   "records": 430,
+   "secs": 0.6,
    "info": {
     "players": 1069,
-    "kept": 426,
+    "kept": 430,
     "dropped": {
      "pos": 0,
      "team": 318,
-     "no_week_proj": 325
+     "no_week_proj": 321
     }
    }
   },
   "cbs": {
-   "ok": true,
-   "records": 177,
-   "secs": 33.1,
-   "info": {
-    "rostered": 191,
-    "calls": 5,
-    "no_projection": 14
-   }
+   "ok": false,
+   "error": "RuntimeError: worker live/rosters: no teams",
+   "secs": 41.7
   },
   "fp": {
    "ok": true,
@@ -87,38 +82,38 @@
   }
  },
  "checks": {
-  "players": 688,
+  "players": 685,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jordan Mason MIN",
+  "Andy Dalton ATL",
+  "Ollie Gordon II MIA",
   "Cam Skattebo NYG",
-  "Zach Charbonnet SEA",
-  "Jacory Croskey-Merritt WAS",
-  "J.J. McCarthy NYG",
-  "Jacoby Brissett BAL",
-  "Travis Etienne NO",
-  "Baker Mayfield TB",
-  "Chase Brown CIN",
-  "Jeremiyah Love ARI",
-  "Woody Marks HOU",
-  "Aaron Jones MIN",
-  "Dak Prescott DAL",
-  "Derrick Henry BAL",
-  "Joe Milton III PHI",
-  "Anthony Richardson IND",
-  "D'Andre Swift CHI",
-  "Geno Smith NYJ",
-  "DK Metcalf PIT",
-  "Mike Evans SF",
-  "George Pickens DAL",
+  "Caleb Douglas MIA",
+  "C.J. Stroud HOU",
+  "Ladd McConkey LAC",
+  "Josh Downs KC",
+  "Fernando Mendoza LV",
+  "Kyle Monangai CHI",
   "Shedeur Sanders CLE",
+  "Rhamondre Stevenson NE",
+  "Woody Marks HOU",
+  "Kedon Slovis ARI",
+  "Aaron Jones MIN",
   "Chris Olave NO",
-  "Jalen Coker CAR",
-  "Pat Bryant DEN"
+  "Jawhar Jordan HOU",
+  "Drake London ATL",
+  "Rome Odunze CHI",
+  "Derrick Henry BAL",
+  "Jaylen Warren PIT",
+  "Stefon Diggs WAS",
+  "Luther Burden III CHI",
+  "Deebo Samuel Sr. SF",
+  "Anthony Richardson IND",
+  "Kirk Cousins MIN"
  ],
- "fp_unmatched_5plus_count": 85,
+ "fp_unmatched_5plus_count": 83,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -129,49 +124,46 @@
     "sleeper",
     "espn"
    ],
-   "players": 690,
-   "projected": 487
+   "players": 687,
+   "projected": 484
   },
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 690,
-   "projected": 490
+   "players": 687,
+   "projected": 487
   },
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.925,
-   "WR": 1.05,
-   "TE": 1.097,
-   "K": 1.05,
-   "DST": 1.055
+   "QB": 1.013,
+   "RB": 0.937,
+   "WR": 1.038,
+   "TE": 1.065,
+   "K": 1.049,
+   "DST": 1.004
   }
  },
- "scorecard": "week 15: 688 pre-kickoff projections saved",
+ "scorecard": "week 15: 685 pre-kickoff projections saved",
  "consensus": {
-  "used": 414,
-  "fallback": 50,
-  "single_source_blend": 36,
-  "out_by_injury": 115,
-  "no_source_zero": 106,
-  "added_from_sites": 3,
-  "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 4.2"
-  ],
+  "used": 415,
+  "fallback": 52,
+  "single_source_blend": 38,
+  "out_by_injury": 113,
+  "no_source_zero": 105,
+  "added_from_sites": 0,
+  "added_4plus": [],
   "sources_per_player": {
-   "0": 184,
-   "1": 83,
-   "2": 249,
-   "3": 129,
-   "4": 40
+   "0": 188,
+   "1": 74,
+   "2": 383,
+   "3": 40
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 690,
+ "players": 687,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
