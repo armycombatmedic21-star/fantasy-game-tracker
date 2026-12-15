@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T10:21:40+00:00",
+ "at": "2026-12-15T11:48:06+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -12,7 +12,7 @@
     "QB": "84",
     "RB": "153",
     "WR": "238",
-    "TE": "140"
+    "TE": "139"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 496,
-   "secs": 3.5,
+   "secs": 3.2,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 426,
-   "secs": 0.5,
+   "secs": 0.9,
    "info": {
     "players": 1069,
     "kept": 426,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 177,
-   "secs": 24.3,
+   "secs": 21.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Saquon Barkley PHI",
-  "Caleb Williams CHI",
-  "Konata Mumpfield LA",
-  "Kedon Slovis ARI",
+  "Jordan Mason MIN",
+  "Jonah Coleman DEN",
+  "Fernando Mendoza LV",
   "Ladd McConkey LAC",
-  "KC Concepcion CLE",
-  "Aaron Jones MIN",
-  "Tyler Allgeier ARI",
-  "Andy Dalton ATL",
-  "Travis Etienne NO",
-  "Jalen Coker CAR",
-  "Rashee Rice KC",
-  "Jaylen Warren PIT",
-  "Parker Washington JAX",
-  "Rhamondre Stevenson NE",
+  "Saquon Barkley PHI",
   "Ollie Gordon II MIA",
-  "D'Andre Swift CHI",
-  "Ashton Jeanty LV",
-  "George Pickens DAL",
   "Sam Darnold SEA",
+  "Kedon Slovis ARI",
+  "Derrick Henry BAL",
+  "Joe Milton III PHI",
+  "Anthony Richardson IND",
+  "Chase Brown CIN",
+  "Chris Olave NO",
+  "Jameson Williams DET",
+  "Omar Cooper Jr. NYJ",
+  "Pat Bryant DEN",
   "Tommy DeVito NE",
-  "Jordan Addison MIN",
-  "Kyle Monangai CHI",
-  "Omarion Hampton LAC",
-  "Zay Flowers BAL"
+  "Deebo Samuel Sr. SF",
+  "Breece Hall NYJ",
+  "Dak Prescott DAL",
+  "Cam Skattebo NYG",
+  "Woody Marks HOU",
+  "Jacoby Brissett BAL",
+  "Tyler Allgeier ARI",
+  "Bhayshul Tuten JAX"
  ],
- "fp_unmatched_5plus_count": 85,
+ "fp_unmatched_5plus_count": 84,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR"
@@ -140,12 +140,12 @@
    "projected": 490
   },
   "nm_scale": {
-   "QB": 1.03,
+   "QB": 1.033,
    "RB": 0.925,
-   "WR": 1.043,
-   "TE": 1.095,
-   "K": 1.05,
-   "DST": 1.056
+   "WR": 1.048,
+   "TE": 1.096,
+   "K": 1.049,
+   "DST": 1.054
   }
  },
  "scorecard": "week 15: 689 pre-kickoff projections saved",
