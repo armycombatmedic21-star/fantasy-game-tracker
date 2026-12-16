@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T12:48:16+00:00",
+ "at": "2026-12-16T20:26:11+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "84",
     "RB": "153",
-    "WR": "238",
+    "WR": "236",
     "TE": "140"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,36 +45,36 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 505,
-   "secs": 3.6,
+   "records": 503,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
-    "WR": 1365,
-    "TE": 646,
+    "WR": 1364,
+    "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 250
+    "injury_flags": 252
    }
   },
   "espn": {
    "ok": true,
-   "records": 430,
+   "records": 429,
    "secs": 0.6,
    "info": {
     "players": 1069,
-    "kept": 430,
+    "kept": 429,
     "dropped": {
      "pos": 0,
      "team": 319,
-     "no_week_proj": 320
+     "no_week_proj": 321
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 176,
-   "secs": 26.9,
+   "secs": 28.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Blake Corum LA",
   "Andy Dalton ATL",
-  "Garrett Wilson NYJ",
-  "Khalil Shakir BUF",
-  "Sam Darnold SEA",
-  "Cam Skattebo NYG",
-  "Braelon Allen NYJ",
-  "DeVonta Smith PHI",
+  "Jameson Williams DET",
   "J.J. McCarthy NYG",
-  "DJ Moore BUF",
-  "RJ Harvey DEN",
-  "KC Concepcion CLE",
-  "Nico Collins HOU",
-  "Deebo Samuel Sr. SF",
-  "Ted Hurst III TB",
-  "Trevor Lawrence JAX",
-  "C.J. Stroud HOU",
-  "Davante Adams LA",
-  "Malik Willis MIA",
-  "Jalen Coker CAR",
+  "Jacory Croskey-Merritt WAS",
+  "Zay Flowers BAL",
+  "Aaron Jones MIN",
+  "Tyler Allgeier ARI",
   "Jacoby Brissett BAL",
-  "Geno Smith NYJ",
-  "Kirk Cousins MIN",
-  "Woody Marks HOU",
-  "Stefon Diggs WAS"
+  "Emeka Egbuka TB",
+  "Garrett Wilson NYJ",
+  "Shedeur Sanders CLE",
+  "Rome Odunze CHI",
+  "Braelon Allen NYJ",
+  "Baker Mayfield TB",
+  "Parker Washington JAX",
+  "Adonai Mitchell NYJ",
+  "Luther Burden III CHI",
+  "Drake London ATL",
+  "Jaylen Warren PIT",
+  "Chase Brown CIN",
+  "Bo Nix DEN",
+  "Samaje Perine CIN",
+  "Ashton Jeanty LV",
+  "Kedon Slovis ARI",
+  "Khalil Shakir BUF"
  ],
- "fp_unmatched_5plus_count": 86,
+ "fp_unmatched_5plus_count": 84,
  "future": {
   "added_for_future": [
    "De'Zhaun Stribling SF WR",
@@ -130,7 +130,7 @@
     "espn"
    ],
    "players": 689,
-   "projected": 483
+   "projected": 485
   },
   "17": {
    "sites": [
@@ -138,33 +138,33 @@
     "espn"
    ],
    "players": 689,
-   "projected": 486
+   "projected": 487
   },
   "nm_scale": {
-   "QB": 1.011,
-   "RB": 0.916,
-   "WR": 1.044,
+   "QB": 1.015,
+   "RB": 0.949,
+   "WR": 1.049,
    "TE": 1.087,
    "K": 1.046,
-   "DST": 1.05
+   "DST": 1.047
   }
  },
  "scorecard": "week 15: 687 pre-kickoff projections saved",
  "consensus": {
   "used": 426,
-  "fallback": 72,
-  "single_source_blend": 55,
-  "out_by_injury": 72,
-  "no_source_zero": 115,
+  "fallback": 69,
+  "single_source_blend": 52,
+  "out_by_injury": 74,
+  "no_source_zero": 116,
   "added_from_sites": 2,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.2"
   ],
   "sources_per_player": {
-   "0": 186,
-   "1": 72,
-   "2": 258,
-   "3": 129,
+   "0": 187,
+   "1": 71,
+   "2": 259,
+   "3": 128,
    "4": 40
   },
   "min_sources": 2
