@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T05:15:34+00:00",
+ "at": "2026-12-16T06:08:31+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -12,7 +12,7 @@
     "QB": "84",
     "RB": "153",
     "WR": "238",
-    "TE": "139"
+    "TE": "140"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 505,
-   "secs": 3.9,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 430,
-   "secs": 0.6,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 430,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 175,
-   "secs": 30.3,
+   "secs": 27.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Quinshon Judkins CLE",
-  "Cam Skattebo NYG",
-  "Jakobi Meyers JAX",
-  "Jared Goff DET",
-  "Drake London ATL",
-  "Andy Dalton ATL",
-  "Bhayshul Tuten JAX",
+  "Nico Collins HOU",
+  "Sam Darnold SEA",
+  "Davante Adams LA",
+  "Konata Mumpfield LA",
+  "Pat Bryant DEN",
+  "Ladd McConkey LAC",
+  "Saquon Barkley PHI",
   "Jaylen Waddle DEN",
-  "Javonte Williams DAL",
-  "Carson Beck ARI",
-  "Woody Marks HOU",
-  "Travis Etienne NO",
-  "Jeremiyah Love ARI",
-  "Stefon Diggs WAS",
-  "Kyren Williams LA",
-  "Baker Mayfield TB",
-  "Blake Corum LA",
-  "KC Concepcion CLE",
-  "Omarion Hampton LAC",
-  "Spencer Rattler NO",
-  "Jordan Mason MIN",
-  "Denzel Boston CLE",
   "Jaylen Warren PIT",
-  "Mike Evans SF",
-  "Ollie Gordon II MIA"
+  "KC Concepcion CLE",
+  "Fernando Mendoza LV",
+  "Jeremiyah Love ARI",
+  "DeVonta Smith PHI",
+  "DJ Moore BUF",
+  "Braelon Allen NYJ",
+  "Jared Goff DET",
+  "Zach Charbonnet SEA",
+  "Jacory Croskey-Merritt WAS",
+  "Drake London ATL",
+  "Emeka Egbuka TB",
+  "Dak Prescott DAL",
+  "Tommy DeVito NE",
+  "Chris Olave NO",
+  "Deebo Samuel Sr. SF",
+  "Josh Downs KC"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -141,12 +141,12 @@
    "projected": 486
   },
   "nm_scale": {
-   "QB": 1.024,
-   "RB": 0.923,
-   "WR": 1.049,
-   "TE": 1.096,
-   "K": 1.049,
-   "DST": 1.046
+   "QB": 1.025,
+   "RB": 0.925,
+   "WR": 1.048,
+   "TE": 1.101,
+   "K": 1.05,
+   "DST": 1.047
   }
  },
  "scorecard": "week 15: 687 pre-kickoff projections saved",
