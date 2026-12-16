@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T21:25:48+00:00",
+ "at": "2026-12-16T21:48:16+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 503,
-   "secs": 3.4,
+   "secs": 3.7,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 255
+    "injury_flags": 257
    }
   },
   "espn": {
    "ok": true,
    "records": 429,
-   "secs": 1.1,
+   "secs": 0.6,
    "info": {
     "players": 1069,
     "kept": 429,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 176,
-   "secs": 29.2,
+   "secs": 35.6,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,36 +92,35 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jaylen Warren PIT",
+  "Chase Brown CIN",
+  "Andy Dalton ATL",
+  "Ted Hurst III TB",
+  "Deebo Samuel Sr. SF",
   "Omar Cooper Jr. NYJ",
-  "Joe Milton III PHI",
-  "Jared Goff DET",
-  "Emeka Egbuka TB",
-  "Justin Herbert LAC",
-  "Kedon Slovis ARI",
-  "RJ Harvey DEN",
-  "Konata Mumpfield LA",
-  "Patrick Mahomes KC",
-  "Mike Evans SF",
+  "Pat Bryant DEN",
   "Rhamondre Stevenson NE",
-  "Malik Nabers NYG",
-  "Stefon Diggs WAS",
-  "Garrett Wilson NYJ",
+  "DeVonta Smith PHI",
+  "Emeka Egbuka TB",
+  "Kyle Monangai CHI",
+  "Adonai Mitchell NYJ",
+  "Javonte Williams DAL",
+  "Jordan Addison MIN",
+  "Cam Skattebo NYG",
+  "Jaylen Warren PIT",
+  "Travis Etienne NO",
+  "Jameson Williams DET",
+  "Kirk Cousins MIN",
+  "Trevor Lawrence JAX",
   "Bo Nix DEN",
-  "Ollie Gordon II MIA",
-  "Ladd McConkey LAC",
-  "Jordan Mason MIN",
-  "Quinshon Judkins CLE",
-  "Jalen Coker CAR",
-  "Tommy DeVito NE",
-  "Kyren Williams LA",
-  "Drake London ATL",
-  "Malik Willis MIA"
+  "Baker Mayfield TB",
+  "Joe Milton III PHI",
+  "Malik Willis MIA",
+  "Nico Collins HOU",
+  "Quinshon Judkins CLE"
  ],
- "fp_unmatched_5plus_count": 84,
+ "fp_unmatched_5plus_count": 85,
  "future": {
   "added_for_future": [
-   "De'Zhaun Stribling SF WR",
    "Joey Aguilar ARI QB",
    "Travis Hunter JAX WR"
   ],
@@ -130,7 +129,7 @@
     "sleeper",
     "espn"
    ],
-   "players": 690,
+   "players": 689,
    "projected": 485
   },
   "17": {
@@ -138,16 +137,16 @@
     "sleeper",
     "espn"
    ],
-   "players": 690,
-   "projected": 487
+   "players": 689,
+   "projected": 486
   },
   "nm_scale": {
-   "QB": 1.016,
-   "RB": 0.95,
-   "WR": 1.049,
+   "QB": 1.015,
+   "RB": 0.953,
+   "WR": 1.05,
    "TE": 1.088,
    "K": 1.048,
-   "DST": 1.05
+   "DST": 1.047
   }
  },
  "scorecard": "week 15: 687 pre-kickoff projections saved",
@@ -172,7 +171,7 @@
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 690,
+ "players": 689,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
