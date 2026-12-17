@@ -2502,10 +2502,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.43.0';
+const APP_VERSION = '1.43.1';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.43.1', 'The Playoff Newsletter now waits until every team’s lineup for the week has loaded before it prints an edition, and it never compares against an edition that printed without them. (Tuesday’s Dec 15 edition showed “Waiver fill” for every team.)'],
   ['1.43.0', 'Game weather: on the Matchup screen, every player’s kickoff time now shows a weather icon for his game. Green means a dome or good weather, orange means some wind, rain or light snow, red means strong wind or steady snow, and pulsing red means severe wind or heavy snow. Before kickoff, tap the kickoff time to see the wind and gusts, the chance of rain or snow, the temperature and an hour-by-hour look from kickoff to the 4th quarter. It updates every 15 minutes (forecast from Open-Meteo). During the game the icon stays small; it’s gone once the game is final.'],
   ['1.42.0', 'Game Day gets its own look: on Sundays the newsletter card on the Scoreboard has two gold sparks running around its edge and a kickoff countdown (it turns into a LIVE pill once games start), and the edition opens with a Game Day masthead. The Playoff Newsletter’s headlines from Thursday through Game Day now always come from the games being played that week, and an injury to a team that’s resting no longer makes the news unless it lasts past their next game. Visual changes: sparks + countdown on the Sunday newsletter card, Game Day masthead.'],
   ['1.41.1', 'The Playoff Newsletter’s game odds and projections now use each team’s best healthy lineup again (players already playing count as set on CBS), so a lineup nobody has set yet doesn’t throw off the numbers. The Scoreboard still shows the lineups set on CBS.'],
@@ -5721,6 +5722,11 @@ function nlIdOk(id){ return /^\d{4}-\d{2}-\d{2}-\d{4}-(first|tue|thu|fri|sat|kic
 function nlK(pid){ return String(pid).replace(/[.#$\[\]\/]/g, '_'); }   // database-safe key for a player id
 // Firebase hands back {1:…,2:…} maps as arrays (holes = null) -> objects again
 function nlObj(x){ if(!x || typeof x !== 'object') return {}; if(!Array.isArray(x)) return x; const o = {}; x.forEach(function(v, i){ if(v != null) o[String(i)] = v; }); return o; }
+// v1.43.1 (Wes, Dec 17): the Tue Dec 15 edition printed EVERY team's Week 15 lineup as waiver fills (43.5 to 43.5, every game
+// ~50%) — this week's data wasn't ready right after the Tuesday rollover. An edition whose lineups are mostly fills is never
+// published (nlTick) and never used as the "since last edition" base (nlBuild). A real team always has 4+ real starters.
+function nlBadLu(rows){ return (rows || []).filter(function(x){ return x && x[0]; }).length < 4; }
+function nlBadEd(e){ const lu = e && e.lu; if(!lu) return false; return Object.keys(lu).some(function(id){ const L = lu[id]; return !!L && nlBadLu(L[1]); }); }
 function nlNorm(e){
   if(!e || typeof e !== 'object') return null;
   ['t', 'nx', 'lu', 'road', 'sp', 'dl', 'd7', 'inj', 'nm', 'ro'].forEach(function(k){ e[k] = nlObj(e[k]); });
@@ -5769,6 +5775,12 @@ function nlReady(sl){
   const R = ENG.res;
   if(!engineReady() || !R || R.snap || !R.pp || !R.pp.post || R.pp.w !== num(S.curWeek) || !R.pp.cw || !R.pp.path) return 'engine';
   if(ENG.busy || Date.now() - (ENG.at || 0) < 8000) return 'engine settling';
+  // v1.43.1: right after the Tuesday rollover CBS hasn't filled in the new week's games yet, so a player with no ESPN game looks
+  // like he's on a bye and every lineup comes out empty (likely cause of the Dec 15 edition). Wait for this week's ESPN
+  // schedule (go without it after an hour), and for real players in every live team's best lineup this week (no time limit).
+  const sbw = S.sb[S.curWeek]; if(!(sbw && sbw.parsed) && Date.now() < sl.t + 3600000) return 'nfl schedule';
+  const alv = [].concat.apply([], pathAlive().map(function(d){ return d.ids; }));
+  if(alv.some(function(id){ const c = R.pp.cw[id]; return !c || nlBadLu(c.lu); })) return 'lineups';
   if(!(S.proj && S.proj.at >= sl.run - 300000) && Date.now() < sl.t + 3600000) return 'projections';
   if(!NL.listOk) return 'list';
   if(!NL.histDone) return 'history';
@@ -5784,6 +5796,7 @@ function nlTick(){
   NL.pubBusy = true; NL.pubTry = now;
   let ed;
   try{ ed = nlBuild(sl); }catch(e){ NL.err = 'build: ' + (e && e.message || e); NL.back = now + 600000; NL.pubBusy = false; return; }
+  if(nlBadEd(ed)){ NL.why = 'lineups (built)'; NL.back = now + 300000; NL.pubBusy = false; return; }   // v1.43.1: try again in 5 min
   fetch(nlUrl(sl.id), { method: 'PUT', body: JSON.stringify(ed) }).then(function(r){
     if(r.ok){ ed.at = srvNow(); NL.eds[sl.id] = nlNorm(JSON.parse(JSON.stringify(ed))); NL.eds[sl.id].at = ed.at; if(NL.ids.indexOf(sl.id) < 0) NL.ids.push(sl.id); NL.ids.sort(); NL.err = ''; nlCache(); render(); nlPaintIfOpen(); return; }
     // refused: another phone published first (write-once) -> read that one; anything else -> try again in 10 min
@@ -5863,7 +5876,7 @@ function nlGather(sl){
 }
 function nlBuild(sl){
   const G = nlGather(sl), E = G.E;
-  const H = NL.ids.filter(function(id){ return id < sl.id; }).slice(-8).reverse().map(function(id){ return NL.eds[id]; }).filter(Boolean);   // newest first (v1.40: 8)
+  const H = NL.ids.filter(function(id){ return id < sl.id; }).slice(-8).reverse().map(function(id){ return NL.eds[id]; }).filter(function(e){ return e && !nlBadEd(e); });   // newest first (v1.40: 8; v1.43.1: never a broken edition)
   nlWrite(E, H, G.X);
   if(JSON.stringify(E).length > 60000){ Object.keys(E.pj).forEach(function(w){ if(num(w) > E.week + 1) delete E.pj[w]; }); }
   return E;
@@ -8915,7 +8928,7 @@ var chatHook = function(){ placePane(); paintBadge(); };
 ['gesturestart', 'gesturechange'].forEach(function(ev){ document.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false }); });
 document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
-window.__fgt = { NL: NL, nlBuild: nlBuild, nlNorm: nlNorm, nlLiveGames: nlLiveGames, nlLiveIfOpen: nlLiveIfOpen, nlSlot: nlSlot, nlNext: nlNext, nlNextTxt: nlNextTxt, nlDaySlots: nlDaySlots, nlTick: nlTick, nlOpen: nlOpen, nlEdHtml: nlEdHtml, nlNewest: nlNewest, nlET: nlET, nlAt: nlAt, nlLoad: nlLoad, nlSinceItems: nlSinceItems, pathRows: pathRows, actTick: actTick, actAgg: actAgg, actView: actView, actLoad: actLoad, ACTV: ACTV, actState: function(){ return ACT; }, pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, WX: WX, wxTick: wxTick, wxFor: wxFor, wxWant: wxWant, wxSheetHtml: wxSheetHtml, wxOpen: wxOpen, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
+window.__fgt = { NL: NL, nlBuild: nlBuild, nlReady: nlReady, nlBadEd: nlBadEd, nlNorm: nlNorm, nlLiveGames: nlLiveGames, nlLiveIfOpen: nlLiveIfOpen, nlSlot: nlSlot, nlNext: nlNext, nlNextTxt: nlNextTxt, nlDaySlots: nlDaySlots, nlTick: nlTick, nlOpen: nlOpen, nlEdHtml: nlEdHtml, nlNewest: nlNewest, nlET: nlET, nlAt: nlAt, nlLoad: nlLoad, nlSinceItems: nlSinceItems, pathRows: pathRows, actTick: actTick, actAgg: actAgg, actView: actView, actLoad: actLoad, ACTV: ACTV, actState: function(){ return ACT; }, pathForce: function(){ PATH.wrote = ''; PATH.wroteAt = 0; pathSync(); }, S: S, ENG: ENG, lvFrames: lvFrames, bkCol: bkCol, cbsInj: cbsInj, cbsGone: cbsGone, projFor: projFor, mBegun: mBegun, engState: engState, scoreStats: scoreStats, parseCbsStats: parseCbsStats, parseSummary: parseSummary, espnStats: espnStats, weekModel: weekModel, liveModel: liveModel, parseScoreboard: parseScoreboard, stAdjust: stAdjust, stCheck: function(){ return STCHECK; }, fmtPct: fmtPct, curW: function(){ return CURW; }, _setCurW: function(v){ CURW = v; stMemo.sig = ''; }, version: APP_VERSION, WX: WX, wxTick: wxTick, wxFor: wxFor, wxWant: wxWant, wxSheetHtml: wxSheetHtml, wxOpen: wxOpen, weekStartET: weekStartET, CH: CH, changed: changed, srvNow: srvNow, season: function(){ const m = weekModel(); return m ? seasonInputs(m) : null; }, PPE: PPE, isAdmin: function(){ return ADMIN; }, isGsm: function(){ return GSM; }, rankPairs: rankPairs, schWeeks: schWeeks, poBracket: poBracket, poDraft: poDraft, poPick: poPick, poStatus: poStatus, seedOf: seedOf, isPost: isPost };
 try{ history.replaceState({}, ''); }catch(e){}
 // reopen where you were (4 h); a week other than the current one only holds 10 minutes (Pick'em 4.5.5)
 (function restoreView(){
