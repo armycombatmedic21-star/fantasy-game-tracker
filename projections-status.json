@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T12:48:04+00:00",
+ "at": "2026-12-17T17:21:06+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 503,
-   "secs": 3.4,
+   "secs": 3.7,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -59,22 +59,22 @@
   },
   "espn": {
    "ok": true,
-   "records": 429,
-   "secs": 1.0,
+   "records": 430,
+   "secs": 0.6,
    "info": {
     "players": 1069,
-    "kept": 429,
+    "kept": 430,
     "dropped": {
      "pos": 0,
      "team": 319,
-     "no_week_proj": 321
+     "no_week_proj": 320
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 174,
-   "secs": 27.4,
+   "secs": 36.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -87,36 +87,36 @@
   }
  },
  "checks": {
-  "players": 686,
+  "players": 687,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "DJ Moore BUF",
-  "Breece Hall NYJ",
-  "Javonte Williams DAL",
-  "Justin Herbert LAC",
-  "Baker Mayfield TB",
-  "Jawhar Jordan HOU",
-  "Konata Mumpfield LA",
-  "Ashton Jeanty LV",
-  "DeVonta Smith PHI",
-  "Saquon Barkley PHI",
-  "Zach Charbonnet SEA",
-  "Trevor Lawrence JAX",
-  "Kyle Monangai CHI",
-  "Derrick Henry BAL",
-  "Shedeur Sanders CLE",
-  "Garrett Wilson NYJ",
-  "Spencer Rattler NO",
-  "Geno Smith NYJ",
-  "Mike Evans SF",
-  "George Pickens DAL",
-  "J.J. McCarthy NYG",
-  "Pat Bryant DEN",
+  "Emeka Egbuka TB",
+  "Omarion Hampton LAC",
+  "Quinshon Judkins CLE",
   "Jacory Croskey-Merritt WAS",
-  "Jeremiyah Love ARI",
-  "Rhamondre Stevenson NE"
+  "Zach Charbonnet SEA",
+  "Kedon Slovis ARI",
+  "Jonah Coleman DEN",
+  "Ashton Jeanty LV",
+  "Mason Rudolph PIT",
+  "Kyle Monangai CHI",
+  "Samaje Perine CIN",
+  "Bhayshul Tuten JAX",
+  "Sam Darnold SEA",
+  "Geno Smith NYJ",
+  "Shedeur Sanders CLE",
+  "Jaylen Warren PIT",
+  "Tyler Allgeier ARI",
+  "Trevor Lawrence JAX",
+  "Deebo Samuel Sr. SF",
+  "Jared Goff DET",
+  "Sean Tucker TB",
+  "Andy Dalton ATL",
+  "Rhamondre Stevenson NE",
+  "Saquon Barkley PHI",
+  "Jacoby Brissett BAL"
  ],
  "fp_unmatched_5plus_count": 86,
  "future": {
@@ -128,41 +128,42 @@
     "sleeper",
     "espn"
    ],
-   "players": 687,
-   "projected": 485
+   "players": 688,
+   "projected": 484
   },
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 687,
-   "projected": 485
+   "players": 688,
+   "projected": 484
   },
   "nm_scale": {
-   "QB": 1.017,
-   "RB": 0.955,
-   "WR": 1.048,
-   "TE": 1.097,
-   "K": 1.046,
-   "DST": 1.05
+   "QB": 1.016,
+   "RB": 0.962,
+   "WR": 1.054,
+   "TE": 1.103,
+   "K": 1.045,
+   "DST": 1.049
   }
  },
- "scorecard": "week 15: 686 pre-kickoff projections saved",
+ "scorecard": "week 15: 687 pre-kickoff projections saved",
  "consensus": {
-  "used": 425,
-  "fallback": 69,
-  "single_source_blend": 52,
+  "used": 426,
+  "fallback": 67,
+  "single_source_blend": 50,
   "out_by_injury": 75,
-  "no_source_zero": 116,
-  "added_from_sites": 1,
+  "no_source_zero": 117,
+  "added_from_sites": 2,
   "added_4plus": [
+   "Ben Sauls NYG K 9.5",
    "Chigoziem Okonkwo WAS TE 4.5"
   ],
   "sources_per_player": {
-   "0": 188,
-   "1": 71,
-   "2": 258,
+   "0": 190,
+   "1": 68,
+   "2": 259,
    "3": 128,
    "4": 40
   },
@@ -170,7 +171,7 @@
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 687,
+ "players": 688,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
