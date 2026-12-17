@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:48:06+00:00",
+ "at": "2026-12-17T12:48:04+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 429,
-   "secs": 0.5,
+   "secs": 1.0,
    "info": {
     "players": 1069,
     "kept": 429,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 174,
-   "secs": 27.8,
+   "secs": 27.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jalen Coker CAR",
-  "Derrick Henry BAL",
-  "KC Concepcion CLE",
-  "Kedon Slovis ARI",
-  "Jameson Williams DET",
-  "RJ Harvey DEN",
-  "Jeremiyah Love ARI",
+  "DJ Moore BUF",
+  "Breece Hall NYJ",
+  "Javonte Williams DAL",
+  "Justin Herbert LAC",
+  "Baker Mayfield TB",
+  "Jawhar Jordan HOU",
+  "Konata Mumpfield LA",
+  "Ashton Jeanty LV",
+  "DeVonta Smith PHI",
+  "Saquon Barkley PHI",
   "Zach Charbonnet SEA",
+  "Trevor Lawrence JAX",
   "Kyle Monangai CHI",
-  "Mike Evans SF",
-  "Pat Bryant DEN",
-  "Kyren Williams LA",
-  "Stefon Diggs WAS",
-  "Bucky Irving TB",
-  "Drake London ATL",
-  "Jonah Coleman DEN",
-  "Bhayshul Tuten JAX",
-  "Rashee Rice KC",
-  "DK Metcalf PIT",
-  "Ladd McConkey LAC",
-  "J.J. McCarthy NYG",
-  "Kirk Cousins MIN",
+  "Derrick Henry BAL",
+  "Shedeur Sanders CLE",
   "Garrett Wilson NYJ",
-  "Bo Nix DEN",
-  "Luther Burden III CHI"
+  "Spencer Rattler NO",
+  "Geno Smith NYJ",
+  "Mike Evans SF",
+  "George Pickens DAL",
+  "J.J. McCarthy NYG",
+  "Pat Bryant DEN",
+  "Jacory Croskey-Merritt WAS",
+  "Jeremiyah Love ARI",
+  "Rhamondre Stevenson NE"
  ],
- "fp_unmatched_5plus_count": 87,
+ "fp_unmatched_5plus_count": 86,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -140,12 +140,12 @@
    "projected": 485
   },
   "nm_scale": {
-   "QB": 1.014,
-   "RB": 0.954,
-   "WR": 1.055,
-   "TE": 1.1,
+   "QB": 1.017,
+   "RB": 0.955,
+   "WR": 1.048,
+   "TE": 1.097,
    "K": 1.046,
-   "DST": 1.048
+   "DST": 1.05
   }
  },
  "scorecard": "week 15: 686 pre-kickoff projections saved",
