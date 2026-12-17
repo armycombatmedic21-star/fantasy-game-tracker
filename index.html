@@ -2502,10 +2502,11 @@ html.ios .sheet.nlsheet{max-height:none}
           ESPN scoreboard (10 s while live) + per-game box scores (refetched when a new play happens)
    Score: our league's exact rules (Drop 1 §2), computed from ESPN; CBS fpts is the cross-check.
    ===================================================================== */
-const APP_VERSION = '1.43.1';
+const APP_VERSION = '1.43.2';
 const OWNERS = { '1': 'Darrell Hill', '2': 'Derek Sandstrom', '3': 'Mike Amarose', '4': 'Michael Hester', '5': 'Perry Holmes', '6': 'Donald Burse', '7': 'Mike Burse', '8': 'Dale LaPointe', '9': 'Mark Lamb', '10': 'Jason Bendickson', '11': 'Rick L. & Wes S.', '12': 'Brett LaLonde' };   // read once from CBS (Nov 8, 2026); edit here if an owner changes
 function ownerOf(t){ return t ? (OWNERS[String(t.id)] || '') : ''; }
 const CHANGELOG = [
+  ['1.43.2', 'Fixes this morning’s missing Thursday newsletter: yesterday’s change made the edition wait for something it didn’t need, so it never printed.'],
   ['1.43.1', 'The Playoff Newsletter now waits until every team’s lineup for the week has loaded before it prints an edition, and it never compares against an edition that printed without them. (Tuesday’s Dec 15 edition showed “Waiver fill” for every team.)'],
   ['1.43.0', 'Game weather: on the Matchup screen, every player’s kickoff time now shows a weather icon for his game. Green means a dome or good weather, orange means some wind, rain or light snow, red means strong wind or steady snow, and pulsing red means severe wind or heavy snow. Before kickoff, tap the kickoff time to see the wind and gusts, the chance of rain or snow, the temperature and an hour-by-hour look from kickoff to the 4th quarter. It updates every 15 minutes (forecast from Open-Meteo). During the game the icon stays small; it’s gone once the game is final.'],
   ['1.42.0', 'Game Day gets its own look: on Sundays the newsletter card on the Scoreboard has two gold sparks running around its edge and a kickoff countdown (it turns into a LIVE pill once games start), and the edition opens with a Game Day masthead. The Playoff Newsletter’s headlines from Thursday through Game Day now always come from the games being played that week, and an injury to a team that’s resting no longer makes the news unless it lasts past their next game. Visual changes: sparks + countdown on the Sunday newsletter card, Game Day masthead.'],
@@ -5776,11 +5777,16 @@ function nlReady(sl){
   if(!engineReady() || !R || R.snap || !R.pp || !R.pp.post || R.pp.w !== num(S.curWeek) || !R.pp.cw || !R.pp.path) return 'engine';
   if(ENG.busy || Date.now() - (ENG.at || 0) < 8000) return 'engine settling';
   // v1.43.1: right after the Tuesday rollover CBS hasn't filled in the new week's games yet, so a player with no ESPN game looks
-  // like he's on a bye and every lineup comes out empty (likely cause of the Dec 15 edition). Wait for this week's ESPN
-  // schedule (go without it after an hour), and for real players in every live team's best lineup this week (no time limit).
-  const sbw = S.sb[S.curWeek]; if(!(sbw && sbw.parsed) && Date.now() < sl.t + 3600000) return 'nfl schedule';
+  // like he's on a bye and every lineup comes out empty (likely cause of the Dec 15 edition). Wait for real players in every
+  // live team's best lineup this week (no time limit).
+  // v1.43.2 (Dec 17): don't wait for the ESPN schedule itself — the 8:31 bot (no team picked) never had it, so v1.43.1 held the
+  // Thursday edition. Only when the lineups are empty AND this week's ESPN schedule is missing, ask ESPN for it (every 30 s).
   const alv = [].concat.apply([], pathAlive().map(function(d){ return d.ids; }));
-  if(alv.some(function(id){ const c = R.pp.cw[id]; return !c || nlBadLu(c.lu); })) return 'lineups';
+  if(alv.some(function(id){ const c = R.pp.cw[id]; return !c || nlBadLu(c.lu); })){
+    const sbw = S.sb[S.curWeek];
+    if(!(sbw && sbw.parsed) && Date.now() - (NL.sbTry || 0) > 30000){ NL.sbTry = Date.now(); loadSb(S.curWeek); }
+    return 'lineups';
+  }
   if(!(S.proj && S.proj.at >= sl.run - 300000) && Date.now() < sl.t + 3600000) return 'projections';
   if(!NL.listOk) return 'list';
   if(!NL.histDone) return 'history';
