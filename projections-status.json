@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T18:05:19+00:00",
+ "at": "2026-12-17T21:48:12+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -10,9 +10,9 @@
    "requests": 4,
    "total_available": {
     "QB": "84",
-    "RB": "153",
-    "WR": "236",
-    "TE": "141"
+    "RB": "151",
+    "WR": "235",
+    "TE": "139"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 505,
-   "secs": 3.6,
+   "records": 503,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 262
+    "injury_flags": 264
    }
   },
   "espn": {
    "ok": true,
    "records": 430,
-   "secs": 0.8,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 430,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 174,
-   "secs": 33.8,
+   "secs": 34.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Andy Dalton ATL",
-  "Zay Flowers BAL",
-  "Bo Nix DEN",
-  "Stefon Diggs WAS",
-  "Rashee Rice KC",
-  "Quinshon Judkins CLE",
-  "Bhayshul Tuten JAX",
-  "Baker Mayfield TB",
-  "KC Concepcion CLE",
-  "George Pickens DAL",
-  "Caleb Douglas MIA",
-  "Zach Charbonnet SEA",
-  "Jacoby Brissett BAL",
-  "Luther Burden III CHI",
-  "Konata Mumpfield LA",
-  "Joe Milton III PHI",
-  "Parker Washington JAX",
-  "Jordan Mason MIN",
-  "Breece Hall NYJ",
-  "Trevor Lawrence JAX",
-  "Dak Prescott DAL",
+  "Kyle Monangai CHI",
+  "Cam Skattebo NYG",
   "Tyler Allgeier ARI",
-  "Drake London ATL",
-  "Jaylen Waddle DEN",
-  "DJ Moore BUF"
+  "Garrett Wilson NYJ",
+  "Josh Downs KC",
+  "Jordan Mason MIN",
+  "RJ Harvey DEN",
+  "Braelon Allen NYJ",
+  "Bhayshul Tuten JAX",
+  "Luther Burden III CHI",
+  "Ollie Gordon II MIA",
+  "Samaje Perine CIN",
+  "Fernando Mendoza LV",
+  "Mason Rudolph PIT",
+  "Omar Cooper Jr. NYJ",
+  "DJ Moore BUF",
+  "Breece Hall NYJ",
+  "DeVonta Smith PHI",
+  "Ted Hurst III TB",
+  "Jeremiyah Love ARI",
+  "Baker Mayfield TB",
+  "Geno Smith NYJ",
+  "Deebo Samuel Sr. SF",
+  "Justin Herbert LAC",
+  "Jared Goff DET"
  ],
  "fp_unmatched_5plus_count": 86,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 688,
-   "projected": 484
+   "projected": 483
   },
   "17": {
    "sites": [
@@ -140,31 +140,31 @@
    "projected": 484
   },
   "nm_scale": {
-   "QB": 1.017,
-   "RB": 0.961,
-   "WR": 1.052,
-   "TE": 1.099,
-   "K": 1.044,
-   "DST": 1.047
+   "QB": 1.016,
+   "RB": 0.96,
+   "WR": 1.057,
+   "TE": 1.097,
+   "K": 1.046,
+   "DST": 1.046
   }
  },
  "scorecard": "week 15: 687 pre-kickoff projections saved",
  "consensus": {
-  "used": 426,
-  "fallback": 68,
-  "single_source_blend": 50,
-  "out_by_injury": 75,
-  "no_source_zero": 116,
+  "used": 423,
+  "fallback": 67,
+  "single_source_blend": 49,
+  "out_by_injury": 78,
+  "no_source_zero": 117,
   "added_from_sites": 2,
   "added_4plus": [
    "Ben Sauls NYG K 9.5",
    "Chigoziem Okonkwo WAS TE 4.5"
   ],
   "sources_per_player": {
-   "0": 189,
-   "1": 69,
-   "2": 259,
-   "3": 128,
+   "0": 190,
+   "1": 71,
+   "2": 257,
+   "3": 127,
    "4": 40
   },
   "min_sources": 2
