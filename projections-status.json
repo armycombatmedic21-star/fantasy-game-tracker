@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T12:48:16+00:00",
+ "at": "2026-12-18T16:56:51+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "83",
-    "RB": "150",
+    "QB": "82",
+    "RB": "149",
     "WR": "233",
-    "TE": "139"
+    "TE": "138"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 500,
+   "records": 499,
    "secs": 3.3,
    "info": {
     "QB": 354,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 173,
-   "secs": 30.5,
+   "secs": 34.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Mason Rudolph PIT",
-  "Jacoby Brissett BAL",
-  "Sam Darnold SEA",
-  "Stefon Diggs WAS",
-  "Drake London ATL",
-  "Samaje Perine CIN",
-  "Braelon Allen NYJ",
-  "Spencer Rattler NO",
-  "Ted Hurst III TB",
-  "Malik Nabers NYG",
-  "Tommy DeVito NE",
-  "George Pickens DAL",
-  "Garrett Wilson NYJ",
-  "Kyle Monangai CHI",
-  "Chris Olave NO",
-  "Rome Odunze CHI",
-  "Jordan Mason MIN",
-  "Rhamondre Stevenson NE",
-  "Rashee Rice KC",
-  "Jaylen Waddle DEN",
-  "Jalen Coker CAR",
-  "Jonah Coleman DEN",
-  "Cam Skattebo NYG",
+  "Harrison Wallace III ARI",
   "Bo Nix DEN",
-  "Quinshon Judkins CLE"
+  "Luther Burden III CHI",
+  "DJ Moore BUF",
+  "J.J. McCarthy NYG",
+  "Ashton Jeanty LV",
+  "Tyler Allgeier ARI",
+  "Ladd McConkey LAC",
+  "Garrett Wilson NYJ",
+  "Breece Hall NYJ",
+  "Konata Mumpfield LA",
+  "Jeremiyah Love ARI",
+  "Jalen Coker CAR",
+  "Zach Charbonnet SEA",
+  "D'Andre Swift CHI",
+  "DeVonta Smith PHI",
+  "Woody Marks HOU",
+  "Kyle Monangai CHI",
+  "Stefon Diggs WAS",
+  "Malik Willis MIA",
+  "Caleb Douglas MIA",
+  "Justin Herbert LAC",
+  "Deebo Samuel Sr. SF",
+  "Baker Mayfield TB",
+  "Kirk Cousins MIN"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 87,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -140,21 +140,21 @@
    "projected": 483
   },
   "nm_scale": {
-   "QB": 1.014,
+   "QB": 1.027,
    "RB": 0.955,
-   "WR": 1.055,
-   "TE": 1.103,
+   "WR": 1.053,
+   "TE": 1.102,
    "K": 1.047,
-   "DST": 1.048
+   "DST": 1.051
   }
  },
  "scorecard": "week 15: 645 pre-kickoff projections saved",
  "consensus": {
-  "used": 423,
+  "used": 422,
   "fallback": 63,
   "single_source_blend": 45,
-  "out_by_injury": 81,
-  "no_source_zero": 118,
+  "out_by_injury": 83,
+  "no_source_zero": 117,
   "added_from_sites": 2,
   "added_4plus": [
    "Ben Sauls NYG K 9.5",
@@ -163,8 +163,8 @@
   "sources_per_player": {
    "0": 197,
    "1": 64,
-   "2": 259,
-   "3": 125,
+   "2": 260,
+   "3": 124,
    "4": 40
   },
   "min_sources": 2
