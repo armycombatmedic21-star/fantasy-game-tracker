@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T11:48:09+00:00",
+ "at": "2026-12-18T12:48:16+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -59,22 +59,22 @@
   },
   "espn": {
    "ok": true,
-   "records": 427,
+   "records": 425,
    "secs": 0.5,
    "info": {
     "players": 1069,
-    "kept": 427,
+    "kept": 425,
     "dropped": {
      "pos": 0,
      "team": 319,
-     "no_week_proj": 323
+     "no_week_proj": 325
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 173,
-   "secs": 30.8,
+   "secs": 30.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jonah Coleman DEN",
   "Mason Rudolph PIT",
-  "Denzel Boston CLE",
-  "Jacory Croskey-Merritt WAS",
-  "Aaron Jones MIN",
-  "Saquon Barkley PHI",
-  "Dylan Sampson CLE",
-  "Jakobi Meyers JAX",
-  "Kyle Monangai CHI",
-  "Tommy Tremble CAR",
-  "Chase Brown CIN",
-  "Pat Bryant DEN",
-  "Caleb Douglas MIA",
-  "Jalen Coker CAR",
-  "Andy Dalton ATL",
-  "Bhayshul Tuten JAX",
+  "Jacoby Brissett BAL",
+  "Sam Darnold SEA",
+  "Stefon Diggs WAS",
+  "Drake London ATL",
+  "Samaje Perine CIN",
+  "Braelon Allen NYJ",
   "Spencer Rattler NO",
-  "Jordan Mason MIN",
-  "Geno Smith NYJ",
-  "Ollie Gordon II MIA",
-  "J.J. McCarthy NYG",
-  "Javonte Williams DAL",
-  "Dak Prescott DAL",
+  "Ted Hurst III TB",
+  "Malik Nabers NYG",
+  "Tommy DeVito NE",
+  "George Pickens DAL",
+  "Garrett Wilson NYJ",
+  "Kyle Monangai CHI",
   "Chris Olave NO",
-  "Ashton Jeanty LV"
+  "Rome Odunze CHI",
+  "Jordan Mason MIN",
+  "Rhamondre Stevenson NE",
+  "Rashee Rice KC",
+  "Jaylen Waddle DEN",
+  "Jalen Coker CAR",
+  "Jonah Coleman DEN",
+  "Cam Skattebo NYG",
+  "Bo Nix DEN",
+  "Quinshon Judkins CLE"
  ],
- "fp_unmatched_5plus_count": 87,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -141,11 +141,11 @@
   },
   "nm_scale": {
    "QB": 1.014,
-   "RB": 0.954,
-   "WR": 1.054,
-   "TE": 1.109,
-   "K": 1.046,
-   "DST": 1.049
+   "RB": 0.955,
+   "WR": 1.055,
+   "TE": 1.103,
+   "K": 1.047,
+   "DST": 1.048
   }
  },
  "scorecard": "week 15: 645 pre-kickoff projections saved",
@@ -161,8 +161,8 @@
    "Chigoziem Okonkwo WAS TE 4.5"
   ],
   "sources_per_player": {
-   "0": 195,
-   "1": 66,
+   "0": 197,
+   "1": 64,
    "2": 259,
    "3": 125,
    "4": 40
