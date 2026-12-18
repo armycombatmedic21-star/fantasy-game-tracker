@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T16:56:51+00:00",
+ "at": "2026-12-18T17:54:42+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 499,
-   "secs": 3.3,
+   "records": 497,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 267
+    "injury_flags": 266
    }
   },
   "espn": {
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 173,
-   "secs": 34.2,
+   "secs": 33.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Harrison Wallace III ARI",
-  "Bo Nix DEN",
-  "Luther Burden III CHI",
-  "DJ Moore BUF",
-  "J.J. McCarthy NYG",
-  "Ashton Jeanty LV",
-  "Tyler Allgeier ARI",
-  "Ladd McConkey LAC",
-  "Garrett Wilson NYJ",
-  "Breece Hall NYJ",
-  "Konata Mumpfield LA",
-  "Jeremiyah Love ARI",
-  "Jalen Coker CAR",
   "Zach Charbonnet SEA",
-  "D'Andre Swift CHI",
-  "DeVonta Smith PHI",
-  "Woody Marks HOU",
-  "Kyle Monangai CHI",
-  "Stefon Diggs WAS",
-  "Malik Willis MIA",
-  "Caleb Douglas MIA",
-  "Justin Herbert LAC",
+  "Breece Hall NYJ",
+  "Rhamondre Stevenson NE",
   "Deebo Samuel Sr. SF",
-  "Baker Mayfield TB",
-  "Kirk Cousins MIN"
+  "Fernando Mendoza LV",
+  "Denzel Boston CLE",
+  "J.J. McCarthy NYG",
+  "Woody Marks HOU",
+  "Harrison Wallace III ARI",
+  "Bhayshul Tuten JAX",
+  "Geno Smith NYJ",
+  "KC Concepcion CLE",
+  "Justin Herbert LAC",
+  "Jawhar Jordan HOU",
+  "Travis Etienne NO",
+  "Jalen Coker CAR",
+  "Quinn Ewers JAX",
+  "Caleb Douglas MIA",
+  "Jaylen Warren PIT",
+  "Jeremiyah Love ARI",
+  "Chase Brown CIN",
+  "Samaje Perine CIN",
+  "Patrick Mahomes KC",
+  "Tommy DeVito NE",
+  "Jaylen Waddle DEN"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -140,20 +140,20 @@
    "projected": 483
   },
   "nm_scale": {
-   "QB": 1.027,
-   "RB": 0.955,
+   "QB": 1.028,
+   "RB": 0.964,
    "WR": 1.053,
-   "TE": 1.102,
+   "TE": 1.103,
    "K": 1.047,
-   "DST": 1.051
+   "DST": 1.048
   }
  },
  "scorecard": "week 15: 645 pre-kickoff projections saved",
  "consensus": {
-  "used": 422,
-  "fallback": 63,
+  "used": 420,
+  "fallback": 62,
   "single_source_blend": 45,
-  "out_by_injury": 83,
+  "out_by_injury": 86,
   "no_source_zero": 117,
   "added_from_sites": 2,
   "added_4plus": [
@@ -161,9 +161,9 @@
    "Chigoziem Okonkwo WAS TE 4.5"
   ],
   "sources_per_player": {
-   "0": 197,
+   "0": 198,
    "1": 64,
-   "2": 260,
+   "2": 259,
    "3": 124,
    "4": 40
   },
