@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T01:01:45+00:00",
+ "at": "2026-12-18T05:02:07+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -12,7 +12,7 @@
     "QB": "83",
     "RB": "150",
     "WR": "233",
-    "TE": "139"
+    "TE": "138"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 500,
-   "secs": 3.3,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 265
+    "injury_flags": 266
    }
   },
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.6,
+   "secs": 0.7,
    "info": {
     "players": 1069,
     "kept": 427,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 172,
-   "secs": 37.3,
+   "records": 173,
+   "secs": 32.3,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 19
+    "no_projection": 18
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Joe Milton III PHI",
-  "Jawhar Jordan HOU",
-  "Braelon Allen NYJ",
-  "Kyle Monangai CHI",
-  "Samaje Perine CIN",
-  "Dak Prescott DAL",
-  "Bhayshul Tuten JAX",
-  "Josh Downs KC",
-  "Andy Dalton ATL",
-  "Luther Burden III CHI",
-  "Konata Mumpfield LA",
-  "Zay Flowers BAL",
-  "Mason Rudolph PIT",
-  "J.J. McCarthy NYG",
-  "Kyren Williams LA",
-  "Chase Brown CIN",
-  "Jameson Williams DET",
-  "Derrick Henry BAL",
   "Sam Darnold SEA",
-  "Ashton Jeanty LV",
-  "DeVonta Smith PHI",
+  "Aaron Jones MIN",
+  "Parker Washington JAX",
+  "Harrison Wallace III ARI",
+  "Fernando Mendoza LV",
+  "Jaylen Waddle DEN",
+  "DJ Moore BUF",
+  "Woody Marks HOU",
   "Omar Cooper Jr. NYJ",
-  "KC Concepcion CLE",
-  "Dylan Sampson CLE",
-  "DK Metcalf PIT"
+  "Denzel Boston CLE",
+  "C.J. Stroud HOU",
+  "Trevor Lawrence JAX",
+  "Baker Mayfield TB",
+  "Zach Charbonnet SEA",
+  "Shedeur Sanders CLE",
+  "Jaylen Warren PIT",
+  "DK Metcalf PIT",
+  "Spencer Rattler NO",
+  "Breece Hall NYJ",
+  "Mike Evans SF",
+  "Khalil Shakir BUF",
+  "Chase Brown CIN",
+  "Sean Tucker TB",
+  "Nico Collins HOU",
+  "Kyren Williams LA"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 688,
-   "projected": 483
+   "projected": 482
   },
   "17": {
    "sites": [
@@ -140,15 +140,15 @@
    "projected": 483
   },
   "nm_scale": {
-   "QB": 1.016,
-   "RB": 0.955,
-   "WR": 1.054,
-   "TE": 1.101,
-   "K": 1.047,
-   "DST": 1.046
+   "QB": 1.014,
+   "RB": 0.954,
+   "WR": 1.052,
+   "TE": 1.104,
+   "K": 1.046,
+   "DST": 1.048
   }
  },
- "scorecard": "week 15: 687 pre-kickoff projections saved",
+ "scorecard": "week 15: 645 pre-kickoff projections saved",
  "consensus": {
   "used": 423,
   "fallback": 63,
@@ -164,8 +164,8 @@
    "0": 195,
    "1": 66,
    "2": 259,
-   "3": 126,
-   "4": 39
+   "3": 125,
+   "4": 40
   },
   "min_sources": 2
  },
