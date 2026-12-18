@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T00:08:13+00:00",
+ "at": "2026-12-18T01:01:45+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -12,7 +12,7 @@
     "QB": "83",
     "RB": "150",
     "WR": "233",
-    "TE": "138"
+    "TE": "139"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 500,
-   "secs": 3.4,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.8,
+   "secs": 0.6,
    "info": {
     "players": 1069,
     "kept": 427,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 173,
-   "secs": 30.0,
+   "records": 172,
+   "secs": 37.3,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 18
+    "no_projection": 19
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jaylen Warren PIT",
   "Joe Milton III PHI",
-  "Jalen Coker CAR",
-  "Malik Willis MIA",
-  "Chase Brown CIN",
-  "Emeka Egbuka TB",
-  "Drake London ATL",
-  "DJ Moore BUF",
-  "Jeremiyah Love ARI",
-  "Pat Bryant DEN",
-  "Sean Tucker TB",
-  "Rome Odunze CHI",
-  "Dak Prescott DAL",
-  "C.J. Stroud HOU",
-  "Jameson Williams DET",
-  "Kyle Monangai CHI",
-  "D'Andre Swift CHI",
+  "Jawhar Jordan HOU",
   "Braelon Allen NYJ",
-  "Sam Darnold SEA",
-  "Ollie Gordon II MIA",
-  "RJ Harvey DEN",
-  "Malik Nabers NYG",
-  "Stefon Diggs WAS",
+  "Kyle Monangai CHI",
+  "Samaje Perine CIN",
+  "Dak Prescott DAL",
+  "Bhayshul Tuten JAX",
+  "Josh Downs KC",
+  "Andy Dalton ATL",
+  "Luther Burden III CHI",
+  "Konata Mumpfield LA",
+  "Zay Flowers BAL",
   "Mason Rudolph PIT",
-  "Samaje Perine CIN"
+  "J.J. McCarthy NYG",
+  "Kyren Williams LA",
+  "Chase Brown CIN",
+  "Jameson Williams DET",
+  "Derrick Henry BAL",
+  "Sam Darnold SEA",
+  "Ashton Jeanty LV",
+  "DeVonta Smith PHI",
+  "Omar Cooper Jr. NYJ",
+  "KC Concepcion CLE",
+  "Dylan Sampson CLE",
+  "DK Metcalf PIT"
  ],
- "fp_unmatched_5plus_count": 87,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -142,9 +142,9 @@
   "nm_scale": {
    "QB": 1.016,
    "RB": 0.955,
-   "WR": 1.055,
-   "TE": 1.106,
-   "K": 1.046,
+   "WR": 1.054,
+   "TE": 1.101,
+   "K": 1.047,
    "DST": 1.046
   }
  },
@@ -164,8 +164,8 @@
    "0": 195,
    "1": 66,
    "2": 259,
-   "3": 125,
-   "4": 40
+   "3": 126,
+   "4": 39
   },
   "min_sources": 2
  },
