@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T05:02:07+00:00",
+ "at": "2026-12-18T11:48:09+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -12,7 +12,7 @@
     "QB": "83",
     "RB": "150",
     "WR": "233",
-    "TE": "138"
+    "TE": "139"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 500,
-   "secs": 3.4,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 266
+    "injury_flags": 267
    }
   },
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.7,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 427,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 173,
-   "secs": 32.3,
+   "secs": 30.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Sam Darnold SEA",
-  "Aaron Jones MIN",
-  "Parker Washington JAX",
-  "Harrison Wallace III ARI",
-  "Fernando Mendoza LV",
-  "Jaylen Waddle DEN",
-  "DJ Moore BUF",
-  "Woody Marks HOU",
-  "Omar Cooper Jr. NYJ",
+  "Jonah Coleman DEN",
+  "Mason Rudolph PIT",
   "Denzel Boston CLE",
-  "C.J. Stroud HOU",
-  "Trevor Lawrence JAX",
-  "Baker Mayfield TB",
-  "Zach Charbonnet SEA",
-  "Shedeur Sanders CLE",
-  "Jaylen Warren PIT",
-  "DK Metcalf PIT",
-  "Spencer Rattler NO",
-  "Breece Hall NYJ",
-  "Mike Evans SF",
-  "Khalil Shakir BUF",
+  "Jacory Croskey-Merritt WAS",
+  "Aaron Jones MIN",
+  "Saquon Barkley PHI",
+  "Dylan Sampson CLE",
+  "Jakobi Meyers JAX",
+  "Kyle Monangai CHI",
+  "Tommy Tremble CAR",
   "Chase Brown CIN",
-  "Sean Tucker TB",
-  "Nico Collins HOU",
-  "Kyren Williams LA"
+  "Pat Bryant DEN",
+  "Caleb Douglas MIA",
+  "Jalen Coker CAR",
+  "Andy Dalton ATL",
+  "Bhayshul Tuten JAX",
+  "Spencer Rattler NO",
+  "Jordan Mason MIN",
+  "Geno Smith NYJ",
+  "Ollie Gordon II MIA",
+  "J.J. McCarthy NYG",
+  "Javonte Williams DAL",
+  "Dak Prescott DAL",
+  "Chris Olave NO",
+  "Ashton Jeanty LV"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 87,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -142,10 +142,10 @@
   "nm_scale": {
    "QB": 1.014,
    "RB": 0.954,
-   "WR": 1.052,
-   "TE": 1.104,
+   "WR": 1.054,
+   "TE": 1.109,
    "K": 1.046,
-   "DST": 1.048
+   "DST": 1.049
   }
  },
  "scorecard": "week 15: 645 pre-kickoff projections saved",
