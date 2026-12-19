@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T15:18:13+00:00",
+ "at": "2026-12-19T16:04:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 488,
-   "secs": 3.5,
+   "secs": 3.8,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 1.0,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 427,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 170,
-   "secs": 32.6,
+   "secs": 33.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Saquon Barkley PHI",
-  "DK Metcalf PIT",
-  "Joe Milton III PHI",
-  "Jaylen Waddle DEN",
-  "J.J. McCarthy NYG",
   "Rhamondre Stevenson NE",
-  "Stefon Diggs WAS",
-  "Dak Prescott DAL",
-  "Jared Goff DET",
-  "Justin Herbert LAC",
-  "Zach Charbonnet SEA",
-  "Dylan Sampson CLE",
-  "Mason Rudolph PIT",
-  "Mike Evans SF",
-  "Jameson Williams DET",
-  "Konata Mumpfield LA",
-  "Malik Nabers NYG",
-  "Caleb Douglas MIA",
-  "Adonai Mitchell NYJ",
-  "Denzel Boston CLE",
-  "Drake London ATL",
-  "Nico Collins HOU",
-  "Malik Willis MIA",
+  "RJ Harvey DEN",
+  "Tyler Allgeier ARI",
+  "D'Andre Swift CHI",
+  "Rashee Rice KC",
+  "Quentin Johnston LAC",
+  "Jawhar Jordan HOU",
   "Parker Washington JAX",
-  "DeVonta Smith PHI"
+  "Shedeur Sanders CLE",
+  "Kyle Monangai CHI",
+  "Josh Downs KC",
+  "Cam Skattebo NYG",
+  "Baker Mayfield TB",
+  "Ladd McConkey LAC",
+  "Omar Cooper Jr. NYJ",
+  "Deebo Samuel Sr. SF",
+  "C.J. Stroud HOU",
+  "J.J. McCarthy NYG",
+  "Jaylen Warren PIT",
+  "Fernando Mendoza LV",
+  "DJ Moore BUF",
+  "Caleb Douglas MIA",
+  "Sean Tucker TB",
+  "Joe Milton III PHI",
+  "Spencer Rattler NO"
  ],
- "fp_unmatched_5plus_count": 87,
+ "fp_unmatched_5plus_count": 86,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -141,9 +141,9 @@
   },
   "nm_scale": {
    "QB": 1.026,
-   "RB": 0.969,
-   "WR": 1.052,
-   "TE": 1.096,
+   "RB": 0.968,
+   "WR": 1.051,
+   "TE": 1.099,
    "K": 1.044,
    "DST": 1.052
   }
