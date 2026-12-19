@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T19:18:22+00:00",
+ "at": "2026-12-19T22:13:15+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "82",
+    "QB": "81",
     "RB": "146",
-    "WR": "230",
-    "TE": "134"
+    "WR": "229",
+    "TE": "133"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 488,
-   "secs": 3.7,
+   "records": 485,
+   "secs": 3.9,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 244
+    "injury_flags": 240
    }
   },
   "espn": {
    "ok": true,
-   "records": 427,
-   "secs": 0.5,
+   "records": 428,
+   "secs": 0.7,
    "info": {
     "players": 1069,
-    "kept": 427,
+    "kept": 428,
     "dropped": {
      "pos": 0,
-     "team": 319,
-     "no_week_proj": 323
+     "team": 316,
+     "no_week_proj": 325
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 170,
-   "secs": 34.7,
+   "records": 169,
+   "secs": 34.2,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 21
+    "no_projection": 22
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Shedeur Sanders CLE",
-  "Jaylen Waddle DEN",
-  "Dak Prescott DAL",
-  "Sam Darnold SEA",
-  "Quentin Johnston LAC",
-  "Rome Odunze CHI",
-  "Jacoby Brissett BAL",
-  "Saquon Barkley PHI",
-  "Kyren Williams LA",
-  "Chase Brown CIN",
-  "RJ Harvey DEN",
-  "Jalen Coker CAR",
-  "DK Metcalf PIT",
+  "Jared Goff DET",
+  "Derrick Henry BAL",
+  "Deebo Samuel Sr. SF",
+  "Adonai Mitchell NYJ",
+  "Nico Collins HOU",
+  "DJ Moore BUF",
+  "Fernando Mendoza LV",
   "Raheim Sanders CLE",
-  "Jacory Croskey-Merritt WAS",
-  "Kyle Monangai CHI",
-  "Aaron Jones MIN",
+  "Harrison Wallace III ARI",
+  "Bo Nix DEN",
+  "Mason Rudolph PIT",
+  "Caleb Douglas MIA",
+  "Jameson Williams DET",
+  "Sam Darnold SEA",
   "George Pickens DAL",
-  "Malik Willis MIA",
-  "Woody Marks HOU",
-  "Jeremiyah Love ARI",
-  "Jordan Mason MIN",
-  "Cam Skattebo NYG",
+  "Aaron Jones MIN",
+  "C.J. Stroud HOU",
+  "Konata Mumpfield LA",
+  "Ollie Gordon II MIA",
   "Ashton Jeanty LV",
-  "Zach Charbonnet SEA"
+  "Ladd McConkey LAC",
+  "Malik Nabers NYG",
+  "Jawhar Jordan HOU",
+  "Zach Charbonnet SEA",
+  "Justin Herbert LAC"
  ],
  "fp_unmatched_5plus_count": 86,
  "future": {
@@ -140,19 +140,19 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.026,
-   "RB": 0.97,
-   "WR": 1.05,
-   "TE": 1.098,
-   "K": 1.044,
-   "DST": 1.052
+   "QB": 1.028,
+   "RB": 0.968,
+   "WR": 1.048,
+   "TE": 1.093,
+   "K": 1.045,
+   "DST": 1.049
   }
  },
- "scorecard": "week 15: 645 pre-kickoff projections saved",
+ "scorecard": "week 15: 598 pre-kickoff projections saved",
  "consensus": {
-  "used": 423,
-  "fallback": 52,
-  "single_source_blend": 36,
+  "used": 420,
+  "fallback": 55,
+  "single_source_blend": 38,
   "out_by_injury": 91,
   "no_source_zero": 119,
   "added_from_sites": 2,
@@ -161,10 +161,10 @@
    "Chigoziem Okonkwo WAS TE 4.5"
   ],
   "sources_per_player": {
-   "0": 208,
-   "1": 53,
-   "2": 259,
-   "3": 126,
+   "0": 209,
+   "1": 55,
+   "2": 255,
+   "3": 127,
    "4": 39
   },
   "min_sources": 2
