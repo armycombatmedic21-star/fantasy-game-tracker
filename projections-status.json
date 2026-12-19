@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T21:48:13+00:00",
+ "at": "2026-12-19T00:54:54+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -10,9 +10,9 @@
    "requests": 4,
    "total_available": {
     "QB": "82",
-    "RB": "148",
-    "WR": "232",
-    "TE": "136"
+    "RB": "146",
+    "WR": "230",
+    "TE": "134"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 490,
-   "secs": 3.6,
+   "records": 488,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 251
+    "injury_flags": 245
    }
   },
   "espn": {
    "ok": true,
    "records": 426,
-   "secs": 0.9,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 426,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 172,
-   "secs": 31.4,
+   "records": 170,
+   "secs": 29.3,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 19
+    "no_projection": 21
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Zay Flowers BAL",
-  "Luther Burden III CHI",
-  "DJ Moore BUF",
-  "Deebo Samuel Sr. SF",
-  "Stefon Diggs WAS",
-  "Malik Willis MIA",
-  "Josh Downs KC",
-  "Jeremiyah Love ARI",
-  "Ladd McConkey LAC",
-  "Adonai Mitchell NYJ",
-  "Jalen Coker CAR",
-  "Omar Cooper Jr. NYJ",
-  "Baker Mayfield TB",
-  "DK Metcalf PIT",
-  "Jameson Williams DET",
-  "Geno Smith NYJ",
-  "D'Andre Swift CHI",
-  "Woody Marks HOU",
-  "Ollie Gordon II MIA",
-  "Jacoby Brissett BAL",
-  "Joe Milton III PHI",
+  "Kyren Williams LA",
+  "Konata Mumpfield LA",
+  "Caleb Douglas MIA",
+  "Chris Olave NO",
+  "Shedeur Sanders CLE",
+  "Derrick Henry BAL",
   "Sean Tucker TB",
-  "Harrison Wallace III ARI",
-  "C.J. Stroud HOU",
-  "Spencer Rattler NO"
+  "Chase Brown CIN",
+  "Spencer Rattler NO",
+  "Rashee Rice KC",
+  "Rome Odunze CHI",
+  "Quinn Ewers JAX",
+  "Matthew Stafford LA",
+  "Kedon Slovis ARI",
+  "Cam Skattebo NYG",
+  "Rhamondre Stevenson NE",
+  "Ladd McConkey LAC",
+  "Dak Prescott DAL",
+  "Fernando Mendoza LV",
+  "Mason Rudolph PIT",
+  "Jared Goff DET",
+  "Aaron Jones MIN",
+  "Omar Cooper Jr. NYJ",
+  "Jalen Coker CAR",
+  "Tommy DeVito NE"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 86,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -140,30 +140,30 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.952,
-   "WR": 1.049,
-   "TE": 1.099,
-   "K": 1.045,
-   "DST": 1.053
+   "QB": 1.026,
+   "RB": 0.968,
+   "WR": 1.041,
+   "TE": 1.096,
+   "K": 1.047,
+   "DST": 1.05
   }
  },
  "scorecard": "week 15: 645 pre-kickoff projections saved",
  "consensus": {
-  "used": 418,
-  "fallback": 59,
-  "single_source_blend": 42,
-  "out_by_injury": 91,
-  "no_source_zero": 117,
+  "used": 417,
+  "fallback": 58,
+  "single_source_blend": 41,
+  "out_by_injury": 92,
+  "no_source_zero": 118,
   "added_from_sites": 2,
   "added_4plus": [
    "Ben Sauls NYG K 9.5",
    "Chigoziem Okonkwo WAS TE 4.5"
   ],
   "sources_per_player": {
-   "0": 201,
-   "1": 65,
-   "2": 255,
+   "0": 203,
+   "1": 64,
+   "2": 254,
    "3": 124,
    "4": 40
   },
