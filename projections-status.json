@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T16:04:17+00:00",
+ "at": "2026-12-19T17:20:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 488,
-   "secs": 3.8,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 170,
-   "secs": 33.5,
+   "records": 169,
+   "secs": 31.6,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 21
+    "no_projection": 22
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rhamondre Stevenson NE",
+  "Luther Burden III CHI",
+  "George Pickens DAL",
+  "Jaylen Waddle DEN",
+  "Andy Dalton ATL",
+  "Jalen Coker CAR",
+  "Jared Goff DET",
   "RJ Harvey DEN",
-  "Tyler Allgeier ARI",
-  "D'Andre Swift CHI",
-  "Rashee Rice KC",
-  "Quentin Johnston LAC",
   "Jawhar Jordan HOU",
-  "Parker Washington JAX",
-  "Shedeur Sanders CLE",
-  "Kyle Monangai CHI",
-  "Josh Downs KC",
-  "Cam Skattebo NYG",
-  "Baker Mayfield TB",
-  "Ladd McConkey LAC",
-  "Omar Cooper Jr. NYJ",
-  "Deebo Samuel Sr. SF",
-  "C.J. Stroud HOU",
-  "J.J. McCarthy NYG",
-  "Jaylen Warren PIT",
-  "Fernando Mendoza LV",
-  "DJ Moore BUF",
-  "Caleb Douglas MIA",
   "Sean Tucker TB",
-  "Joe Milton III PHI",
-  "Spencer Rattler NO"
+  "Mason Rudolph PIT",
+  "Geno Smith NYJ",
+  "Zay Flowers BAL",
+  "Konata Mumpfield LA",
+  "Adonai Mitchell NYJ",
+  "Jeremiyah Love ARI",
+  "Dak Prescott DAL",
+  "Jacoby Brissett BAL",
+  "Javonte Williams DAL",
+  "Omarion Hampton LAC",
+  "Drake London ATL",
+  "Jaylen Warren PIT",
+  "Mike Evans SF",
+  "Fernando Mendoza LV",
+  "Kirk Cousins MIN",
+  "Breece Hall NYJ"
  ],
  "fp_unmatched_5plus_count": 86,
  "future": {
@@ -140,12 +140,12 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.026,
-   "RB": 0.968,
-   "WR": 1.051,
-   "TE": 1.099,
-   "K": 1.044,
-   "DST": 1.052
+   "QB": 1.024,
+   "RB": 0.969,
+   "WR": 1.049,
+   "TE": 1.096,
+   "K": 1.046,
+   "DST": 1.053
   }
  },
  "scorecard": "week 15: 645 pre-kickoff projections saved",
@@ -163,8 +163,8 @@
   "sources_per_player": {
    "0": 208,
    "1": 53,
-   "2": 259,
-   "3": 126,
+   "2": 260,
+   "3": 125,
    "4": 39
   },
   "min_sources": 2
