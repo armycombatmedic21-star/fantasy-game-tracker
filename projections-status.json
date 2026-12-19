@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T00:54:54+00:00",
+ "at": "2026-12-19T11:48:33+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 488,
-   "secs": 3.3,
+   "secs": 3.9,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 170,
-   "secs": 29.3,
+   "secs": 32.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Kyren Williams LA",
-  "Konata Mumpfield LA",
-  "Caleb Douglas MIA",
-  "Chris Olave NO",
-  "Shedeur Sanders CLE",
-  "Derrick Henry BAL",
-  "Sean Tucker TB",
-  "Chase Brown CIN",
-  "Spencer Rattler NO",
-  "Rashee Rice KC",
-  "Rome Odunze CHI",
-  "Quinn Ewers JAX",
-  "Matthew Stafford LA",
-  "Kedon Slovis ARI",
-  "Cam Skattebo NYG",
-  "Rhamondre Stevenson NE",
-  "Ladd McConkey LAC",
-  "Dak Prescott DAL",
-  "Fernando Mendoza LV",
-  "Mason Rudolph PIT",
-  "Jared Goff DET",
-  "Aaron Jones MIN",
-  "Omar Cooper Jr. NYJ",
   "Jalen Coker CAR",
-  "Tommy DeVito NE"
+  "Ted Hurst III TB",
+  "Kyle Monangai CHI",
+  "RJ Harvey DEN",
+  "Fernando Mendoza LV",
+  "Saquon Barkley PHI",
+  "D'Andre Swift CHI",
+  "Rhamondre Stevenson NE",
+  "Nico Collins HOU",
+  "Raheim Sanders CLE",
+  "Jawhar Jordan HOU",
+  "Omar Cooper Jr. NYJ",
+  "Zay Flowers BAL",
+  "Andy Dalton ATL",
+  "Kedon Slovis ARI",
+  "Mike Evans SF",
+  "Khalil Shakir BUF",
+  "Dylan Sampson CLE",
+  "Woody Marks HOU",
+  "Sam Darnold SEA",
+  "Kyren Williams LA",
+  "Jordan Mason MIN",
+  "Adonai Mitchell NYJ",
+  "Quinn Ewers JAX",
+  "Derrick Henry BAL"
  ],
  "fp_unmatched_5plus_count": 86,
  "future": {
@@ -140,8 +140,8 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.026,
-   "RB": 0.968,
+   "QB": 1.027,
+   "RB": 0.969,
    "WR": 1.041,
    "TE": 1.096,
    "K": 1.047,
@@ -163,9 +163,9 @@
   "sources_per_player": {
    "0": 203,
    "1": 64,
-   "2": 254,
-   "3": 124,
-   "4": 40
+   "2": 253,
+   "3": 126,
+   "4": 39
   },
   "min_sources": 2
  },
