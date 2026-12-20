@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T20:38:10+00:00",
+ "at": "2026-12-20T23:27:29+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -76,34 +76,8 @@
    },
    "api_problem": {
     "source": "api",
-    "requests": 3,
-    "total_available": {
-     "QB": "74",
-     "RB": "141"
-    },
-    "endpoint": "https://api.fantasypros.com/public/v2",
-    "stat_keys": [
-     "2pt_tds",
-     "fumbles",
-     "points",
-     "points_half",
-     "points_ppr",
-     "rec_rec",
-     "rec_tds",
-     "rec_yds",
-     "rec_yds_100",
-     "rec_yds_200",
-     "ret_tds",
-     "rush_att",
-     "rush_tds",
-     "rush_yds",
-     "rush_yds_100",
-     "rush_yds_200",
-     "scrimage_yards_100",
-     "scrimage_yards_200"
-    ],
-    "api_week": 15,
-    "error": "HTTP 429 at https://api.fantasypros.com/public/v2"
+    "requests": 2,
+    "error": "HTTP 403 at https://api.fantasypros.com/v2"
    }
   }
  },
@@ -113,7 +87,7 @@
   "sleeper": {
    "ok": true,
    "records": 473,
-   "secs": 3.7,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -121,13 +95,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 283
+    "injury_flags": 291
    }
   },
   "espn": {
    "ok": true,
    "records": 423,
-   "secs": 0.7,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 423,
@@ -141,7 +115,7 @@
   "cbs": {
    "ok": true,
    "records": 165,
-   "secs": 33.1,
+   "secs": 34.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -159,33 +133,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Denzel Boston CLE",
-  "Adonai Mitchell NYJ",
-  "Parker Washington JAX",
-  "DJ Moore BUF",
-  "Jaylen Waddle DEN",
-  "Ladd McConkey LAC",
-  "Kyle Monangai CHI",
-  "Matthew Stafford LA",
-  "Mason Rudolph PIT",
-  "Geno Smith NYJ",
-  "Braelon Allen NYJ",
-  "Josh Downs KC",
-  "Dylan Sampson CLE",
-  "Bo Nix DEN",
-  "Josh Williams TB",
-  "Tyler Allgeier ARI",
   "DeVonta Smith PHI",
+  "Adonai Mitchell NYJ",
+  "Tommy DeVito NE",
+  "Drake London ATL",
+  "Caleb Douglas MIA",
+  "KC Concepcion CLE",
   "Chris Olave NO",
-  "Fernando Mendoza LV",
+  "DJ Moore BUF",
+  "Derrick Henry BAL",
+  "Konata Mumpfield LA",
   "Aaron Jones MIN",
+  "Fernando Mendoza LV",
+  "Breece Hall NYJ",
   "Justin Herbert LAC",
-  "Mike Evans SF",
-  "Nico Collins HOU",
-  "Travis Etienne NO",
-  "DK Metcalf PIT"
+  "Raheim Sanders CLE",
+  "Chase Brown CIN",
+  "Samaje Perine CIN",
+  "Josh Downs KC",
+  "Luther Burden III CHI",
+  "Emeka Egbuka TB",
+  "Dak Prescott DAL",
+  "Ted Hurst III TB",
+  "Zay Flowers BAL",
+  "Jawhar Jordan HOU",
+  "Rome Odunze CHI"
  ],
- "fp_unmatched_5plus_count": 87,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -196,7 +170,7 @@
     "espn"
    ],
    "players": 690,
-   "projected": 484
+   "projected": 483
   },
   "17": {
    "sites": [
@@ -207,21 +181,21 @@
    "projected": 486
   },
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.993,
+   "QB": 1.028,
+   "RB": 0.987,
    "WR": 1.052,
    "TE": 1.093,
-   "K": 1.02,
-   "DST": 1.049
+   "K": 1.021,
+   "DST": 1.05
   }
  },
- "scorecard": "week 15: 217 pre-kickoff projections saved",
+ "scorecard": "week 15: 85 pre-kickoff projections saved",
  "consensus": {
   "used": 419,
   "fallback": 39,
   "single_source_blend": 25,
-  "out_by_injury": 122,
-  "no_source_zero": 107,
+  "out_by_injury": 123,
+  "no_source_zero": 106,
   "added_from_sites": 2,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.5",
