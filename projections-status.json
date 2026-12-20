@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T12:48:10+00:00",
+ "at": "2026-12-20T16:01:10+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -10,7 +10,7 @@
    "requests": 4,
    "total_available": {
     "QB": "80",
-    "RB": "146",
+    "RB": "147",
     "WR": "230",
     "TE": "133"
    },
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 485,
-   "secs": 3.2,
+   "records": 492,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 428,
-   "secs": 1.1,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 428,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 169,
-   "secs": 27.8,
+   "records": 167,
+   "secs": 43.2,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 22
+    "no_projection": 24
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Bhayshul Tuten JAX",
-  "Omar Cooper Jr. NYJ",
-  "J.J. McCarthy NYG",
-  "Adonai Mitchell NYJ",
-  "Mike Evans SF",
-  "Saquon Barkley PHI",
-  "Tyler Allgeier ARI",
-  "Spencer Rattler NO",
-  "Joe Milton III PHI",
-  "Aaron Jones MIN",
-  "Parker Washington JAX",
-  "Jared Goff DET",
+  "Tommy DeVito NE",
+  "Jacory Croskey-Merritt WAS",
+  "Jordan Mason MIN",
+  "Khalil Shakir BUF",
+  "RJ Harvey DEN",
   "Woody Marks HOU",
-  "Jaylen Warren PIT",
-  "Zay Flowers BAL",
-  "KC Concepcion CLE",
-  "Travis Etienne NO",
-  "Harrison Wallace III ARI",
-  "Rashee Rice KC",
-  "Konata Mumpfield LA",
-  "Emeka Egbuka TB",
-  "Geno Smith NYJ",
-  "Nico Collins HOU",
-  "Luther Burden III CHI",
-  "Kyle Monangai CHI"
+  "J.J. McCarthy NYG",
+  "Ashton Jeanty LV",
+  "Jacoby Brissett BAL",
+  "Jonah Coleman DEN",
+  "Chase Brown CIN",
+  "Dylan Sampson CLE",
+  "Cam Skattebo NYG",
+  "Tyler Allgeier ARI",
+  "Omarion Hampton LAC",
+  "Kyle Monangai CHI",
+  "Josh Downs KC",
+  "Braelon Allen NYJ",
+  "Rhamondre Stevenson NE",
+  "Denzel Boston CLE",
+  "Bo Nix DEN",
+  "Josh Williams TB",
+  "Ted Hurst III TB",
+  "Mike Evans SF",
+  "Chris Olave NO"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 690,
-   "projected": 481
+   "projected": 482
   },
   "17": {
    "sites": [
@@ -137,36 +137,36 @@
     "espn"
    ],
    "players": 690,
-   "projected": 481
+   "projected": 482
   },
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.983,
-   "WR": 1.054,
-   "TE": 1.095,
+   "QB": 1.03,
+   "RB": 0.984,
+   "WR": 1.045,
+   "TE": 1.099,
    "K": 1.046,
    "DST": 1.051
   }
  },
  "scorecard": "week 15: 559 pre-kickoff projections saved",
  "consensus": {
-  "used": 419,
+  "used": 421,
   "fallback": 55,
   "single_source_blend": 37,
   "out_by_injury": 95,
-  "no_source_zero": 116,
+  "no_source_zero": 114,
   "added_from_sites": 4,
   "added_4plus": [
    "Ben Sauls NYG K 9.5",
    "Chigoziem Okonkwo WAS TE 4.5",
    "Michael Badgley PIT K 10.0",
-   "Zonovan Knight ARI RB 4.2"
+   "Zonovan Knight ARI RB 4.8"
   ],
   "sources_per_player": {
-   "0": 210,
+   "0": 208,
    "1": 55,
-   "2": 255,
-   "3": 126,
+   "2": 258,
+   "3": 125,
    "4": 39
   },
   "min_sources": 2
