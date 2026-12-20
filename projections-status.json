@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T20:08:32+00:00",
+ "at": "2026-12-20T20:19:06+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "76",
+    "QB": "74",
     "RB": "141",
-    "WR": "225",
-    "TE": "133"
+    "WR": "218",
+    "TE": "129"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 474,
-   "secs": 3.4,
+   "secs": 3.7,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 428,
-   "secs": 0.5,
+   "secs": 0.9,
    "info": {
     "players": 1069,
     "kept": 428,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 165,
-   "secs": 35.6,
+   "secs": 32.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Bam Knight ARI",
-  "Rashee Rice KC",
-  "KC Concepcion CLE",
-  "Breece Hall NYJ",
-  "Raheim Sanders CLE",
-  "Dak Prescott DAL",
-  "Derrick Henry BAL",
-  "DeVonta Smith PHI",
-  "Cam Skattebo NYG",
-  "D'Andre Swift CHI",
-  "J.J. McCarthy NYG",
-  "Spencer Rattler NO",
-  "Ted Hurst III TB",
-  "Jaylen Warren PIT",
-  "Braelon Allen NYJ",
-  "Nico Collins HOU",
-  "C.J. Stroud HOU",
-  "Chris Olave NO",
+  "DK Metcalf PIT",
+  "Bo Nix DEN",
+  "Omar Cooper Jr. NYJ",
   "Kyren Williams LA",
-  "Fernando Mendoza LV",
-  "Caleb Douglas MIA",
-  "Sam Darnold SEA",
-  "Konata Mumpfield LA",
-  "Zach Charbonnet SEA",
-  "Denzel Boston CLE"
+  "Breece Hall NYJ",
+  "Quinn Ewers JAX",
+  "Josh Downs KC",
+  "Tommy DeVito NE",
+  "George Pickens DAL",
+  "Kedon Slovis ARI",
+  "Javonte Williams DAL",
+  "Kaytron Allen MIA",
+  "Jawhar Jordan HOU",
+  "Nico Collins HOU",
+  "Emeka Egbuka TB",
+  "Ted Hurst III TB",
+  "Rhamondre Stevenson NE",
+  "Harrison Wallace III ARI",
+  "Saquon Barkley PHI",
+  "KC Concepcion CLE",
+  "Justin Herbert LAC",
+  "Jordan Mason MIN",
+  "Quentin Johnston LAC",
+  "Dylan Sampson CLE",
+  "Derrick Henry BAL"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -141,11 +141,11 @@
   },
   "nm_scale": {
    "QB": 1.029,
-   "RB": 0.992,
-   "WR": 1.049,
-   "TE": 1.089,
+   "RB": 0.985,
+   "WR": 1.048,
+   "TE": 1.09,
    "K": 1.022,
-   "DST": 1.048
+   "DST": 1.049
   }
  },
  "scorecard": "week 15: 217 pre-kickoff projections saved",
