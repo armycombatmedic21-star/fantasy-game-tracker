@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T16:01:10+00:00",
+ "at": "2026-12-20T16:21:52+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 492,
+   "records": 497,
    "secs": 3.6,
    "info": {
     "QB": 354,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 167,
-   "secs": 43.2,
+   "secs": 35.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Tommy DeVito NE",
-  "Jacory Croskey-Merritt WAS",
-  "Jordan Mason MIN",
-  "Khalil Shakir BUF",
-  "RJ Harvey DEN",
-  "Woody Marks HOU",
-  "J.J. McCarthy NYG",
-  "Ashton Jeanty LV",
-  "Jacoby Brissett BAL",
-  "Jonah Coleman DEN",
-  "Chase Brown CIN",
-  "Dylan Sampson CLE",
   "Cam Skattebo NYG",
-  "Tyler Allgeier ARI",
-  "Omarion Hampton LAC",
-  "Kyle Monangai CHI",
-  "Josh Downs KC",
-  "Braelon Allen NYJ",
-  "Rhamondre Stevenson NE",
-  "Denzel Boston CLE",
-  "Bo Nix DEN",
   "Josh Williams TB",
-  "Ted Hurst III TB",
-  "Mike Evans SF",
-  "Chris Olave NO"
+  "Justin Herbert LAC",
+  "RJ Harvey DEN",
+  "Quentin Johnston LAC",
+  "Stefon Diggs WAS",
+  "Harrison Wallace III ARI",
+  "Jaylen Waddle DEN",
+  "DK Metcalf PIT",
+  "KC Concepcion CLE",
+  "Malik Willis MIA",
+  "Malik Nabers NYG",
+  "Sam Darnold SEA",
+  "Jordan Mason MIN",
+  "Javonte Williams DAL",
+  "Jacoby Brissett BAL",
+  "Saquon Barkley PHI",
+  "D'Andre Swift CHI",
+  "Luther Burden III CHI",
+  "Bo Nix DEN",
+  "Jacory Croskey-Merritt WAS",
+  "Kirk Cousins MIN",
+  "C.J. Stroud HOU",
+  "Emeka Egbuka TB",
+  "Mason Rudolph PIT"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -140,21 +140,21 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.03,
+   "QB": 1.029,
    "RB": 0.984,
-   "WR": 1.045,
-   "TE": 1.099,
-   "K": 1.046,
-   "DST": 1.051
+   "WR": 1.05,
+   "TE": 1.094,
+   "K": 1.044,
+   "DST": 1.05
   }
  },
  "scorecard": "week 15: 559 pre-kickoff projections saved",
  "consensus": {
-  "used": 421,
-  "fallback": 55,
-  "single_source_blend": 37,
-  "out_by_injury": 95,
-  "no_source_zero": 114,
+  "used": 420,
+  "fallback": 56,
+  "single_source_blend": 38,
+  "out_by_injury": 96,
+  "no_source_zero": 113,
   "added_from_sites": 4,
   "added_4plus": [
    "Ben Sauls NYG K 9.5",
@@ -163,9 +163,9 @@
    "Zonovan Knight ARI RB 4.8"
   ],
   "sources_per_player": {
-   "0": 208,
-   "1": 55,
-   "2": 258,
+   "0": 207,
+   "1": 57,
+   "2": 257,
    "3": 125,
    "4": 39
   },
