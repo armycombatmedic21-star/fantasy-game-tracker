@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T04:55:00+00:00",
+ "at": "2026-12-20T11:48:11+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 485,
-   "secs": 3.9,
+   "secs": 3.8,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 428,
-   "secs": 0.5,
+   "secs": 0.7,
    "info": {
     "players": 1069,
     "kept": 428,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 169,
-   "secs": 34.3,
+   "secs": 35.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Malik Willis MIA",
-  "Aaron Jones MIN",
-  "Zay Flowers BAL",
-  "Tommy DeVito NE",
-  "Kedon Slovis ARI",
-  "George Pickens DAL",
-  "Denzel Boston CLE",
-  "Kirk Cousins MIN",
-  "Zach Charbonnet SEA",
-  "Derrick Henry BAL",
-  "Javonte Williams DAL",
-  "Breece Hall NYJ",
-  "Drake London ATL",
-  "Raheim Sanders CLE",
-  "Braelon Allen NYJ",
-  "Stefon Diggs WAS",
-  "Kyren Williams LA",
-  "Sam Darnold SEA",
-  "Quentin Johnston LAC",
-  "Omarion Hampton LAC",
-  "Cam Skattebo NYG",
   "KC Concepcion CLE",
-  "Jacory Croskey-Merritt WAS",
+  "Ted Hurst III TB",
+  "Khalil Shakir BUF",
+  "Bhayshul Tuten JAX",
+  "Raheim Sanders CLE",
+  "Woody Marks HOU",
+  "Matthew Stafford LA",
+  "Bam Knight ARI",
+  "Spencer Rattler NO",
+  "Jonah Coleman DEN",
+  "Dak Prescott DAL",
+  "Emeka Egbuka TB",
+  "Dylan Sampson CLE",
+  "Tyler Allgeier ARI",
+  "Travis Etienne NO",
   "Omar Cooper Jr. NYJ",
-  "Fernando Mendoza LV"
+  "Mike Evans SF",
+  "Malik Willis MIA",
+  "Quentin Johnston LAC",
+  "C.J. Stroud HOU",
+  "Denzel Boston CLE",
+  "Jordan Mason MIN",
+  "Jared Goff DET",
+  "Sean Tucker TB",
+  "Breece Hall NYJ"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -140,12 +140,12 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.028,
+   "QB": 1.026,
    "RB": 0.983,
    "WR": 1.048,
-   "TE": 1.094,
+   "TE": 1.095,
    "K": 1.045,
-   "DST": 1.053
+   "DST": 1.051
   }
  },
  "scorecard": "week 15: 559 pre-kickoff projections saved",
