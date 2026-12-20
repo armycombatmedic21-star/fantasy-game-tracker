@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T17:30:52+00:00",
+ "at": "2026-12-20T19:43:39+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 486,
-   "secs": 3.2,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 264
+    "injury_flags": 269
    }
   },
   "espn": {
    "ok": true,
    "records": 428,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 428,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 166,
-   "secs": 31.3,
+   "secs": 31.0,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jordan Addison MIN",
-  "Zach Charbonnet SEA",
-  "Luther Burden III CHI",
-  "Quentin Johnston LAC",
-  "Jared Goff DET",
-  "Dylan Sampson CLE",
-  "Bhayshul Tuten JAX",
+  "Joe Milton III PHI",
+  "Parker Washington JAX",
   "Omar Cooper Jr. NYJ",
-  "Kaytron Allen MIA",
-  "Tommy DeVito NE",
-  "Breece Hall NYJ",
-  "Sean Tucker TB",
-  "Justin Herbert LAC",
-  "Tyler Allgeier ARI",
+  "Jared Goff DET",
+  "Pat Bryant DEN",
+  "Harrison Wallace III ARI",
+  "Ashton Jeanty LV",
+  "Jonah Coleman DEN",
+  "Adonai Mitchell NYJ",
+  "Dak Prescott DAL",
   "Drake London ATL",
-  "Denzel Boston CLE",
-  "RJ Harvey DEN",
-  "Zay Flowers BAL",
-  "KC Concepcion CLE",
-  "Jalen Coker CAR",
-  "Jaylen Waddle DEN",
-  "Mason Rudolph PIT",
-  "Matthew Stafford LA",
+  "Jaylen Warren PIT",
+  "Konata Mumpfield LA",
+  "C.J. Stroud HOU",
+  "Kirk Cousins MIN",
   "Chase Brown CIN",
-  "Omarion Hampton LAC"
+  "Rome Odunze CHI",
+  "Mason Rudolph PIT",
+  "Nico Collins HOU",
+  "Javonte Williams DAL",
+  "Braelon Allen NYJ",
+  "Samaje Perine CIN",
+  "Matthew Stafford LA",
+  "Caleb Douglas MIA",
+  "Kedon Slovis ARI"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 87,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -137,24 +137,24 @@
     "espn"
    ],
    "players": 690,
-   "projected": 485
+   "projected": 486
   },
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.987,
-   "WR": 1.05,
-   "TE": 1.099,
+   "QB": 1.028,
+   "RB": 0.992,
+   "WR": 1.051,
+   "TE": 1.104,
    "K": 1.022,
    "DST": 1.05
   }
  },
- "scorecard": "week 15: 559 pre-kickoff projections saved",
+ "scorecard": "week 15: 217 pre-kickoff projections saved",
  "consensus": {
   "used": 419,
-  "fallback": 48,
-  "single_source_blend": 33,
-  "out_by_injury": 112,
-  "no_source_zero": 108,
+  "fallback": 45,
+  "single_source_blend": 30,
+  "out_by_injury": 116,
+  "no_source_zero": 107,
   "added_from_sites": 2,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.5",
