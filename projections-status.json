@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T11:48:11+00:00",
+ "at": "2026-12-20T12:48:10+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 485,
-   "secs": 3.8,
+   "secs": 3.2,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 428,
-   "secs": 0.7,
+   "secs": 1.1,
    "info": {
     "players": 1069,
     "kept": 428,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 169,
-   "secs": 35.4,
+   "secs": 27.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "KC Concepcion CLE",
-  "Ted Hurst III TB",
-  "Khalil Shakir BUF",
   "Bhayshul Tuten JAX",
-  "Raheim Sanders CLE",
-  "Woody Marks HOU",
-  "Matthew Stafford LA",
-  "Bam Knight ARI",
-  "Spencer Rattler NO",
-  "Jonah Coleman DEN",
-  "Dak Prescott DAL",
-  "Emeka Egbuka TB",
-  "Dylan Sampson CLE",
-  "Tyler Allgeier ARI",
-  "Travis Etienne NO",
   "Omar Cooper Jr. NYJ",
+  "J.J. McCarthy NYG",
+  "Adonai Mitchell NYJ",
   "Mike Evans SF",
-  "Malik Willis MIA",
-  "Quentin Johnston LAC",
-  "C.J. Stroud HOU",
-  "Denzel Boston CLE",
-  "Jordan Mason MIN",
+  "Saquon Barkley PHI",
+  "Tyler Allgeier ARI",
+  "Spencer Rattler NO",
+  "Joe Milton III PHI",
+  "Aaron Jones MIN",
+  "Parker Washington JAX",
   "Jared Goff DET",
-  "Sean Tucker TB",
-  "Breece Hall NYJ"
+  "Woody Marks HOU",
+  "Jaylen Warren PIT",
+  "Zay Flowers BAL",
+  "KC Concepcion CLE",
+  "Travis Etienne NO",
+  "Harrison Wallace III ARI",
+  "Rashee Rice KC",
+  "Konata Mumpfield LA",
+  "Emeka Egbuka TB",
+  "Geno Smith NYJ",
+  "Nico Collins HOU",
+  "Luther Burden III CHI",
+  "Kyle Monangai CHI"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 690,
-   "projected": 480
+   "projected": 481
   },
   "17": {
    "sites": [
@@ -140,11 +140,11 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.026,
+   "QB": 1.029,
    "RB": 0.983,
-   "WR": 1.048,
+   "WR": 1.054,
    "TE": 1.095,
-   "K": 1.045,
+   "K": 1.046,
    "DST": 1.051
   }
  },
