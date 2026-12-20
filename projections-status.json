@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T00:18:27+00:00",
+ "at": "2026-12-20T04:55:00+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "80",
     "RB": "146",
-    "WR": "228",
+    "WR": "230",
     "TE": "133"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 484,
-   "secs": 3.2,
+   "records": 485,
+   "secs": 3.9,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 244
+    "injury_flags": 248
    }
   },
   "espn": {
    "ok": true,
    "records": 428,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 428,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 169,
-   "secs": 28.5,
+   "secs": 34.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jacory Croskey-Merritt WAS",
-  "Harrison Wallace III ARI",
-  "Malik Nabers NYG",
+  "Malik Willis MIA",
+  "Aaron Jones MIN",
+  "Zay Flowers BAL",
+  "Tommy DeVito NE",
   "Kedon Slovis ARI",
-  "Fernando Mendoza LV",
-  "J.J. McCarthy NYG",
-  "Quinn Ewers JAX",
-  "Javonte Williams DAL",
-  "Luther Burden III CHI",
-  "Derrick Henry BAL",
-  "Kirk Cousins MIN",
-  "Drake London ATL",
-  "Caleb Douglas MIA",
-  "Garrett Wilson NYJ",
-  "Joe Milton III PHI",
-  "DK Metcalf PIT",
   "George Pickens DAL",
+  "Denzel Boston CLE",
+  "Kirk Cousins MIN",
+  "Zach Charbonnet SEA",
+  "Derrick Henry BAL",
+  "Javonte Williams DAL",
+  "Breece Hall NYJ",
+  "Drake London ATL",
   "Raheim Sanders CLE",
-  "Baker Mayfield TB",
-  "Bhayshul Tuten JAX",
+  "Braelon Allen NYJ",
+  "Stefon Diggs WAS",
+  "Kyren Williams LA",
   "Sam Darnold SEA",
-  "Rome Odunze CHI",
-  "Jawhar Jordan HOU",
-  "Travis Etienne NO",
-  "Omar Cooper Jr. NYJ"
+  "Quentin Johnston LAC",
+  "Omarion Hampton LAC",
+  "Cam Skattebo NYG",
+  "KC Concepcion CLE",
+  "Jacory Croskey-Merritt WAS",
+  "Omar Cooper Jr. NYJ",
+  "Fernando Mendoza LV"
  ],
- "fp_unmatched_5plus_count": 86,
+ "fp_unmatched_5plus_count": 87,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 690,
-   "projected": 481
+   "projected": 480
   },
   "17": {
    "sites": [
@@ -137,24 +137,24 @@
     "espn"
    ],
    "players": 690,
-   "projected": 482
+   "projected": 481
   },
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.974,
+   "QB": 1.028,
+   "RB": 0.983,
    "WR": 1.048,
-   "TE": 1.092,
+   "TE": 1.094,
    "K": 1.045,
-   "DST": 1.052
+   "DST": 1.053
   }
  },
- "scorecard": "week 15: 600 pre-kickoff projections saved",
+ "scorecard": "week 15: 559 pre-kickoff projections saved",
  "consensus": {
   "used": 419,
-  "fallback": 54,
+  "fallback": 55,
   "single_source_blend": 37,
   "out_by_injury": 95,
-  "no_source_zero": 117,
+  "no_source_zero": 116,
   "added_from_sites": 4,
   "added_4plus": [
    "Ben Sauls NYG K 9.5",
@@ -163,8 +163,8 @@
    "Zonovan Knight ARI RB 4.2"
   ],
   "sources_per_player": {
-   "0": 211,
-   "1": 54,
+   "0": 210,
+   "1": 55,
    "2": 255,
    "3": 126,
    "4": 39
