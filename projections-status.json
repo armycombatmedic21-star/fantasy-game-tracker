@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T19:43:39+00:00",
+ "at": "2026-12-20T20:08:32+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 486,
-   "secs": 3.5,
+   "records": 474,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 269
+    "injury_flags": 280
    }
   },
   "espn": {
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 166,
-   "secs": 31.0,
+   "records": 165,
+   "secs": 35.6,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 25
+    "no_projection": 26
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Joe Milton III PHI",
-  "Parker Washington JAX",
-  "Omar Cooper Jr. NYJ",
-  "Jared Goff DET",
-  "Pat Bryant DEN",
-  "Harrison Wallace III ARI",
-  "Ashton Jeanty LV",
-  "Jonah Coleman DEN",
-  "Adonai Mitchell NYJ",
+  "Bam Knight ARI",
+  "Rashee Rice KC",
+  "KC Concepcion CLE",
+  "Breece Hall NYJ",
+  "Raheim Sanders CLE",
   "Dak Prescott DAL",
-  "Drake London ATL",
+  "Derrick Henry BAL",
+  "DeVonta Smith PHI",
+  "Cam Skattebo NYG",
+  "D'Andre Swift CHI",
+  "J.J. McCarthy NYG",
+  "Spencer Rattler NO",
+  "Ted Hurst III TB",
   "Jaylen Warren PIT",
-  "Konata Mumpfield LA",
-  "C.J. Stroud HOU",
-  "Kirk Cousins MIN",
-  "Chase Brown CIN",
-  "Rome Odunze CHI",
-  "Mason Rudolph PIT",
-  "Nico Collins HOU",
-  "Javonte Williams DAL",
   "Braelon Allen NYJ",
-  "Samaje Perine CIN",
-  "Matthew Stafford LA",
+  "Nico Collins HOU",
+  "C.J. Stroud HOU",
+  "Chris Olave NO",
+  "Kyren Williams LA",
+  "Fernando Mendoza LV",
   "Caleb Douglas MIA",
-  "Kedon Slovis ARI"
+  "Sam Darnold SEA",
+  "Konata Mumpfield LA",
+  "Zach Charbonnet SEA",
+  "Denzel Boston CLE"
  ],
- "fp_unmatched_5plus_count": 87,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -140,20 +140,20 @@
    "projected": 486
   },
   "nm_scale": {
-   "QB": 1.028,
+   "QB": 1.029,
    "RB": 0.992,
-   "WR": 1.051,
-   "TE": 1.104,
+   "WR": 1.049,
+   "TE": 1.089,
    "K": 1.022,
-   "DST": 1.05
+   "DST": 1.048
   }
  },
  "scorecard": "week 15: 217 pre-kickoff projections saved",
  "consensus": {
-  "used": 419,
-  "fallback": 45,
-  "single_source_blend": 30,
-  "out_by_injury": 116,
+  "used": 416,
+  "fallback": 42,
+  "single_source_blend": 28,
+  "out_by_injury": 122,
   "no_source_zero": 107,
   "added_from_sites": 2,
   "added_4plus": [
@@ -161,9 +161,9 @@
    "Zonovan Knight ARI RB 4.8"
   ],
   "sources_per_player": {
-   "0": 216,
-   "1": 51,
-   "2": 256,
+   "0": 222,
+   "1": 48,
+   "2": 253,
    "3": 125,
    "4": 39
   },
