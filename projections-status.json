@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T20:28:10+00:00",
+ "at": "2026-12-21T21:19:40+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 471,
-   "secs": 3.4,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 423,
-   "secs": 0.5,
+   "secs": 0.4,
    "info": {
     "players": 1069,
     "kept": 423,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 166,
-   "secs": 35.5,
+   "secs": 38.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,60 +92,61 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jaylen Waddle DEN",
-  "Malik Willis MIA",
-  "Travis Etienne NO",
-  "Konata Mumpfield LA",
   "Pat Bryant DEN",
-  "Braelon Allen NYJ",
-  "Aaron Jones MIN",
-  "Jonah Coleman DEN",
-  "Chase Brown CIN",
-  "Tyler Allgeier ARI",
-  "Stefon Diggs WAS",
-  "Kyren Williams LA",
-  "Luther Burden III CHI",
-  "Mike Evans SF",
-  "Jared Goff DET",
-  "Chris Olave NO",
-  "Kyle Monangai CHI",
-  "Drake London ATL",
-  "Bhayshul Tuten JAX",
-  "Kaytron Allen MIA",
-  "Mason Rudolph PIT",
-  "Adonai Mitchell NYJ",
-  "Andy Dalton ATL",
+  "Tommy DeVito NE",
+  "DK Metcalf PIT",
+  "Harrison Wallace III ARI",
+  "Jawhar Jordan HOU",
+  "Zay Flowers BAL",
+  "Garrett Wilson NYJ",
+  "Deebo Samuel Sr. SF",
+  "Woody Marks HOU",
+  "Ted Hurst III TB",
+  "Rashee Rice KC",
+  "Jalen Coker CAR",
+  "Jaylen Warren PIT",
+  "Malik Nabers NYG",
+  "Bo Nix DEN",
+  "Quentin Johnston LAC",
+  "Denzel Boston CLE",
   "DeVonta Smith PHI",
-  "Jawhar Jordan HOU"
+  "Jared Goff DET",
+  "Konata Mumpfield LA",
+  "Bhayshul Tuten JAX",
+  "Patrick Mahomes KC",
+  "Bam Knight ARI",
+  "Sean Tucker TB",
+  "Jameson Williams DET"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
-   "Travis Hunter JAX WR"
+   "Travis Hunter JAX WR",
+   "Will Howard PIT QB"
   ],
   "16": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 690,
-   "projected": 483
+   "players": 691,
+   "projected": 484
   },
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 690,
-   "projected": 488
+   "players": 691,
+   "projected": 489
   },
   "nm_scale": {
    "QB": 1.028,
-   "RB": 0.986,
-   "WR": 1.053,
-   "TE": 1.087,
-   "K": 1.022,
-   "DST": 1.052
+   "RB": 0.988,
+   "WR": 1.052,
+   "TE": 1.086,
+   "K": 1.021,
+   "DST": 1.048
   }
  },
  "scorecard": "week 15: 43 pre-kickoff projections saved",
@@ -171,7 +172,7 @@
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 690,
+ "players": 691,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 2
