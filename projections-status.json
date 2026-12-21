@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T00:08:12+00:00",
+ "at": "2026-12-21T05:16:00+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 471,
-   "secs": 3.4,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 292
+    "injury_flags": 294
    }
   },
   "espn": {
    "ok": true,
    "records": 423,
-   "secs": 0.7,
+   "secs": 0.4,
    "info": {
     "players": 1069,
     "kept": 423,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 165,
-   "secs": 36.8,
+   "records": 164,
+   "secs": 32.1,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 26
+    "no_projection": 27
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Raheim Sanders CLE",
-  "Stefon Diggs WAS",
-  "Breece Hall NYJ",
-  "Chase Brown CIN",
+  "Harrison Wallace III ARI",
+  "Javonte Williams DAL",
   "Jacoby Brissett BAL",
-  "Kyle Monangai CHI",
-  "Kyren Williams LA",
-  "Shedeur Sanders CLE",
-  "Aaron Jones MIN",
-  "Andy Dalton ATL",
-  "Saquon Barkley PHI",
-  "Jonah Coleman DEN",
-  "J.J. McCarthy NYG",
-  "Bhayshul Tuten JAX",
-  "Jacory Croskey-Merritt WAS",
-  "Adonai Mitchell NYJ",
-  "Rashee Rice KC",
-  "DJ Moore BUF",
   "Mike Evans SF",
-  "Zay Flowers BAL",
-  "Nico Collins HOU",
-  "Travis Etienne NO",
-  "KC Concepcion CLE",
+  "Breece Hall NYJ",
+  "Spencer Rattler NO",
+  "DK Metcalf PIT",
+  "Parker Washington JAX",
+  "Dak Prescott DAL",
+  "Geno Smith NYJ",
+  "George Pickens DAL",
   "Pat Bryant DEN",
-  "Rhamondre Stevenson NE"
+  "J.J. McCarthy NYG",
+  "DJ Moore BUF",
+  "Omarion Hampton LAC",
+  "Quentin Johnston LAC",
+  "Denzel Boston CLE",
+  "Rico Dowdle PIT",
+  "Jalen Coker CAR",
+  "Adonai Mitchell NYJ",
+  "Jonah Coleman DEN",
+  "Tommy DeVito NE",
+  "Baker Mayfield TB",
+  "Garrett Wilson NYJ",
+  "Nico Collins HOU"
  ],
- "fp_unmatched_5plus_count": 87,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 690,
-   "projected": 483
+   "projected": 484
   },
   "17": {
    "sites": [
@@ -137,18 +137,18 @@
     "espn"
    ],
    "players": 690,
-   "projected": 486
+   "projected": 489
   },
   "nm_scale": {
    "QB": 1.03,
-   "RB": 0.986,
+   "RB": 0.987,
    "WR": 1.052,
-   "TE": 1.091,
+   "TE": 1.086,
    "K": 1.022,
-   "DST": 1.048
+   "DST": 1.049
   }
  },
- "scorecard": "week 15: 85 pre-kickoff projections saved",
+ "scorecard": "week 15: 43 pre-kickoff projections saved",
  "consensus": {
   "used": 418,
   "fallback": 38,
@@ -163,8 +163,8 @@
   "sources_per_player": {
    "0": 229,
    "1": 40,
-   "2": 255,
-   "3": 124,
+   "2": 256,
+   "3": 123,
    "4": 39
   },
   "min_sources": 2
