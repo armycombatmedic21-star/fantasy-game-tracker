@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T11:48:13+00:00",
+ "at": "2026-12-21T12:48:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 423,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 423,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 165,
-   "secs": 31.2,
+   "secs": 29.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jalen Coker CAR",
-  "Sam Darnold SEA",
-  "Dak Prescott DAL",
-  "KC Concepcion CLE",
-  "Cam Skattebo NYG",
-  "Shedeur Sanders CLE",
-  "Jaylen Warren PIT",
-  "Quentin Johnston LAC",
+  "DJ Moore BUF",
   "Josh Downs KC",
-  "RJ Harvey DEN",
-  "Baker Mayfield TB",
-  "Geno Smith NYJ",
-  "Braelon Allen NYJ",
-  "Harrison Wallace III ARI",
-  "Garrett Wilson NYJ",
+  "Zay Flowers BAL",
+  "Jordan Mason MIN",
+  "Nico Collins HOU",
+  "Jacory Croskey-Merritt WAS",
+  "Saquon Barkley PHI",
   "Rhamondre Stevenson NE",
-  "Mike Evans SF",
-  "Zach Charbonnet SEA",
+  "Jonah Coleman DEN",
+  "Ladd McConkey LAC",
+  "Dak Prescott DAL",
+  "Breece Hall NYJ",
+  "Dylan Sampson CLE",
+  "Bo Nix DEN",
+  "Drake London ATL",
+  "George Pickens DAL",
+  "Jared Goff DET",
+  "Malik Willis MIA",
+  "Baker Mayfield TB",
   "D'Andre Swift CHI",
-  "Malik Nabers NYG",
-  "Spencer Rattler NO",
-  "Bam Knight ARI",
-  "Javonte Williams DAL",
-  "Chris Olave NO",
-  "Rome Odunze CHI"
+  "Kyle Monangai CHI",
+  "DeVonta Smith PHI",
+  "Andy Dalton ATL",
+  "Jaylen Warren PIT",
+  "Jordan Addison MIN"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 87,
  "future": {
   "added_for_future": [
    "Travis Hunter JAX WR"
@@ -140,11 +140,11 @@
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.988,
-   "WR": 1.053,
+   "QB": 1.029,
+   "RB": 0.986,
+   "WR": 1.052,
    "TE": 1.089,
-   "K": 1.021,
+   "K": 1.022,
    "DST": 1.051
   }
  },
