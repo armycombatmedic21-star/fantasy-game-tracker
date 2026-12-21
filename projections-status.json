@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T05:16:00+00:00",
+ "at": "2026-12-21T11:48:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 471,
-   "secs": 3.3,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 164,
-   "secs": 32.1,
+   "records": 165,
+   "secs": 31.2,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 27
+    "no_projection": 26
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Harrison Wallace III ARI",
-  "Javonte Williams DAL",
-  "Jacoby Brissett BAL",
-  "Mike Evans SF",
-  "Breece Hall NYJ",
-  "Spencer Rattler NO",
-  "DK Metcalf PIT",
-  "Parker Washington JAX",
-  "Dak Prescott DAL",
-  "Geno Smith NYJ",
-  "George Pickens DAL",
-  "Pat Bryant DEN",
-  "J.J. McCarthy NYG",
-  "DJ Moore BUF",
-  "Omarion Hampton LAC",
-  "Quentin Johnston LAC",
-  "Denzel Boston CLE",
-  "Rico Dowdle PIT",
   "Jalen Coker CAR",
-  "Adonai Mitchell NYJ",
-  "Jonah Coleman DEN",
-  "Tommy DeVito NE",
+  "Sam Darnold SEA",
+  "Dak Prescott DAL",
+  "KC Concepcion CLE",
+  "Cam Skattebo NYG",
+  "Shedeur Sanders CLE",
+  "Jaylen Warren PIT",
+  "Quentin Johnston LAC",
+  "Josh Downs KC",
+  "RJ Harvey DEN",
   "Baker Mayfield TB",
+  "Geno Smith NYJ",
+  "Braelon Allen NYJ",
+  "Harrison Wallace III ARI",
   "Garrett Wilson NYJ",
-  "Nico Collins HOU"
+  "Rhamondre Stevenson NE",
+  "Mike Evans SF",
+  "Zach Charbonnet SEA",
+  "D'Andre Swift CHI",
+  "Malik Nabers NYG",
+  "Spencer Rattler NO",
+  "Bam Knight ARI",
+  "Javonte Williams DAL",
+  "Chris Olave NO",
+  "Rome Odunze CHI"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -129,7 +129,7 @@
     "espn"
    ],
    "players": 690,
-   "projected": 484
+   "projected": 483
   },
   "17": {
    "sites": [
@@ -140,12 +140,12 @@
    "projected": 489
   },
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.987,
-   "WR": 1.052,
-   "TE": 1.086,
-   "K": 1.022,
-   "DST": 1.049
+   "QB": 1.031,
+   "RB": 0.988,
+   "WR": 1.053,
+   "TE": 1.089,
+   "K": 1.021,
+   "DST": 1.051
   }
  },
  "scorecard": "week 15: 43 pre-kickoff projections saved",
@@ -163,8 +163,8 @@
   "sources_per_player": {
    "0": 229,
    "1": 40,
-   "2": 256,
-   "3": 123,
+   "2": 255,
+   "3": 124,
    "4": 39
   },
   "min_sources": 2
