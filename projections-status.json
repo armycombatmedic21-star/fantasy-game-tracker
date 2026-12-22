@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T11:48:17+00:00",
+ "at": "2026-12-22T12:48:10+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 504,
-   "secs": 3.3,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 432,
-   "secs": 0.6,
+   "secs": 0.9,
    "info": {
     "players": 1069,
     "kept": 432,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 178,
-   "secs": 31.7,
+   "secs": 25.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Stefon Diggs WAS",
-  "Davante Adams LA",
-  "Denzel Boston CLE",
-  "Bo Nix DEN",
-  "Jaylen Waddle DEN",
-  "Jacoby Brissett BAL",
-  "Quinshon Judkins CLE",
-  "Josh Downs KC",
-  "Jordan Mason MIN",
-  "Jaylen Warren PIT",
-  "Khalil Shakir BUF",
-  "Ashton Jeanty LV",
-  "Woody Marks HOU",
+  "Jayden Daniels WAS",
+  "Saquon Barkley PHI",
+  "Omarion Hampton LAC",
+  "Travis Etienne NO",
+  "Spencer Rattler NO",
   "Tommy DeVito NE",
-  "Zach Charbonnet SEA",
-  "DeVonta Smith PHI",
-  "KC Concepcion CLE",
-  "C.J. Stroud HOU",
-  "Mike Washington Jr. LV",
-  "Josh Jacobs GB",
+  "Khalil Shakir BUF",
+  "Caleb Douglas MIA",
+  "Emeka Egbuka TB",
+  "Jaylen Waddle DEN",
+  "Ollie Gordon II MIA",
+  "Andy Dalton ATL",
   "Adonai Mitchell NYJ",
-  "Tyler Allgeier ARI",
-  "Aaron Jones MIN",
   "Jalen Coker CAR",
-  "Baker Mayfield TB"
+  "Rico Dowdle PIT",
+  "Cam Skattebo NYG",
+  "Reggie Virgil ARI",
+  "Colston Loveland CHI",
+  "Bo Nix DEN",
+  "Woody Marks HOU",
+  "DJ Moore BUF",
+  "Baker Mayfield TB",
+  "Romeo Doubs NE",
+  "Sean Tucker TB",
+  "Malik Nabers NYG"
  ],
- "fp_unmatched_5plus_count": 92,
+ "fp_unmatched_5plus_count": 93,
  "future": {
   "added_for_future": [],
   "17": {
@@ -131,19 +131,19 @@
   },
   "nm_scale": {
    "QB": 1.039,
-   "RB": 0.961,
-   "WR": 1.058,
-   "TE": 1.029,
+   "RB": 0.941,
+   "WR": 1.059,
+   "TE": 1.026,
    "K": 1.043,
    "DST": 1.023
   }
  },
  "scorecard": "week 16: 695 pre-kickoff projections saved",
  "consensus": {
-  "used": 420,
+  "used": 421,
   "fallback": 47,
   "single_source_blend": 32,
-  "out_by_injury": 117,
+  "out_by_injury": 116,
   "no_source_zero": 107,
   "added_from_sites": 4,
   "added_4plus": [
