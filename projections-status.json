@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T21:19:40+00:00",
+ "at": "2026-12-22T00:08:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 15,
@@ -9,7 +9,7 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "73",
+    "QB": "72",
     "RB": "140",
     "WR": "216",
     "TE": "128"
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 471,
-   "secs": 3.6,
+   "records": 470,
+   "secs": 3.8,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 423,
-   "secs": 0.4,
+   "secs": 0.6,
    "info": {
     "players": 1069,
     "kept": 423,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 166,
-   "secs": 38.1,
+   "records": 167,
+   "secs": 38.4,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 25
+    "no_projection": 24
    }
   },
   "fp": {
@@ -92,35 +92,36 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Pat Bryant DEN",
-  "Tommy DeVito NE",
-  "DK Metcalf PIT",
+  "Rome Odunze CHI",
   "Harrison Wallace III ARI",
-  "Jawhar Jordan HOU",
-  "Zay Flowers BAL",
-  "Garrett Wilson NYJ",
-  "Deebo Samuel Sr. SF",
-  "Woody Marks HOU",
-  "Ted Hurst III TB",
-  "Rashee Rice KC",
-  "Jalen Coker CAR",
+  "Spencer Rattler NO",
+  "Zach Charbonnet SEA",
+  "Jonah Coleman DEN",
+  "Justin Herbert LAC",
   "Jaylen Warren PIT",
-  "Malik Nabers NYG",
-  "Bo Nix DEN",
-  "Quentin Johnston LAC",
-  "Denzel Boston CLE",
-  "DeVonta Smith PHI",
-  "Jared Goff DET",
-  "Konata Mumpfield LA",
-  "Bhayshul Tuten JAX",
-  "Patrick Mahomes KC",
+  "Derrick Henry BAL",
+  "D'Andre Swift CHI",
+  "Pat Bryant DEN",
+  "Breece Hall NYJ",
+  "Josh Williams TB",
+  "Chase Brown CIN",
+  "KC Concepcion CLE",
+  "Khalil Shakir BUF",
+  "Shedeur Sanders CLE",
+  "Raheim Sanders CLE",
+  "Samaje Perine CIN",
+  "Mike Evans SF",
   "Bam Knight ARI",
-  "Sean Tucker TB",
-  "Jameson Williams DET"
+  "Aaron Jones MIN",
+  "J.J. McCarthy NYG",
+  "Dylan Sampson CLE",
+  "Caleb Douglas MIA",
+  "Drake London ATL"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
+   "Riley Patterson WAS K",
    "Travis Hunter JAX WR",
    "Will Howard PIT QB"
   ],
@@ -129,24 +130,24 @@
     "sleeper",
     "espn"
    ],
-   "players": 691,
-   "projected": 484
+   "players": 692,
+   "projected": 483
   },
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 691,
-   "projected": 489
+   "players": 692,
+   "projected": 490
   },
   "nm_scale": {
    "QB": 1.028,
-   "RB": 0.988,
-   "WR": 1.052,
-   "TE": 1.086,
-   "K": 1.021,
-   "DST": 1.048
+   "RB": 0.994,
+   "WR": 1.055,
+   "TE": 1.085,
+   "K": 1.023,
+   "DST": 1.049
   }
  },
  "scorecard": "week 15: 43 pre-kickoff projections saved",
@@ -154,16 +155,16 @@
   "used": 417,
   "fallback": 38,
   "single_source_blend": 24,
-  "out_by_injury": 126,
-  "no_source_zero": 106,
+  "out_by_injury": 127,
+  "no_source_zero": 105,
   "added_from_sites": 2,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.5",
    "Zonovan Knight ARI RB 4.8"
   ],
   "sources_per_player": {
-   "0": 229,
-   "1": 40,
+   "0": 228,
+   "1": 41,
    "2": 255,
    "3": 124,
    "4": 39
@@ -172,7 +173,7 @@
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 691,
+ "players": 692,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 2
