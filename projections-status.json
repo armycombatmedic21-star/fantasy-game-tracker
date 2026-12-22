@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T18:18:47+00:00",
+ "at": "2026-12-22T19:40:26+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -9,9 +9,9 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "84",
-    "RB": "155",
-    "WR": "240",
+    "QB": "83",
+    "RB": "154",
+    "WR": "238",
     "TE": "140"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 505,
-   "secs": 3.5,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 301
+    "injury_flags": 302
    }
   },
   "espn": {
    "ok": true,
-   "records": 434,
+   "records": 433,
    "secs": 0.6,
    "info": {
     "players": 1069,
-    "kept": 434,
+    "kept": 433,
     "dropped": {
      "pos": 0,
      "team": 314,
-     "no_week_proj": 321
+     "no_week_proj": 322
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 178,
-   "secs": 32.7,
+   "secs": 36.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Stefon Diggs WAS",
-  "Emeka Egbuka TB",
-  "Colston Loveland CHI",
-  "Luther Burden III CHI",
-  "Jalen Coker CAR",
-  "Adonai Mitchell NYJ",
-  "Saquon Barkley PHI",
-  "KC Concepcion CLE",
-  "D'Andre Swift CHI",
-  "Harrison Wallace III ARI",
-  "Pat Bryant DEN",
-  "Caleb Douglas MIA",
-  "Khalil Shakir BUF",
-  "J.J. McCarthy NYG",
-  "Jordan Love GB",
+  "Blake Corum LA",
   "Nico Collins HOU",
-  "Travis Etienne NO",
-  "Bryce Young CAR",
+  "Adonai Mitchell NYJ",
+  "RJ Harvey DEN",
   "Jordan Mason MIN",
-  "Jeremiyah Love ARI",
-  "Omarion Hampton LAC",
-  "Tre Tucker LV",
-  "Jaylen Warren PIT",
+  "Mike Evans SF",
+  "Harrison Wallace III ARI",
+  "Sam Darnold SEA",
+  "Tanner McKee PHI",
+  "Jalen Coker CAR",
+  "Pat Bryant DEN",
+  "Samaje Perine CIN",
+  "Braelon Allen NYJ",
+  "Khalil Shakir BUF",
+  "Ted Hurst III TB",
+  "Reggie Virgil ARI",
+  "Bryce Young CAR",
+  "C.J. Stroud HOU",
+  "Rome Odunze CHI",
+  "Tommy DeVito NE",
+  "Ladd McConkey LAC",
+  "Baker Mayfield TB",
+  "Garrett Wilson NYJ",
   "Zach Charbonnet SEA",
-  "Patrick Mahomes KC"
+  "Davante Adams LA"
  ],
- "fp_unmatched_5plus_count": 92,
+ "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "17": {
@@ -127,33 +127,33 @@
     "espn"
    ],
    "players": 694,
-   "projected": 488
+   "projected": 486
   },
   "nm_scale": {
-   "QB": 1.043,
-   "RB": 0.948,
-   "WR": 1.053,
-   "TE": 1.025,
-   "K": 1.042,
-   "DST": 1.02
+   "QB": 1.047,
+   "RB": 0.952,
+   "WR": 1.054,
+   "TE": 1.026,
+   "K": 1.043,
+   "DST": 1.024
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 422,
-  "fallback": 45,
-  "single_source_blend": 31,
+  "used": 425,
+  "fallback": 41,
+  "single_source_blend": 27,
   "out_by_injury": 118,
-  "no_source_zero": 106,
+  "no_source_zero": 107,
   "added_from_sites": 3,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 193,
-   "1": 69,
-   "2": 258,
-   "3": 132,
+   "0": 196,
+   "1": 63,
+   "2": 262,
+   "3": 131,
    "4": 39
   },
   "min_sources": 2
