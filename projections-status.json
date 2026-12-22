@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T12:48:10+00:00",
+ "at": "2026-12-22T18:18:47+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -10,9 +10,9 @@
    "requests": 4,
    "total_available": {
     "QB": "84",
-    "RB": "156",
+    "RB": "155",
     "WR": "240",
-    "TE": "141"
+    "TE": "140"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 504,
-   "secs": 3.6,
+   "records": 505,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 300
+    "injury_flags": 301
    }
   },
   "espn": {
    "ok": true,
-   "records": 432,
-   "secs": 0.9,
+   "records": 434,
+   "secs": 0.6,
    "info": {
     "players": 1069,
-    "kept": 432,
+    "kept": 434,
     "dropped": {
      "pos": 0,
-     "team": 315,
-     "no_week_proj": 322
+     "team": 314,
+     "no_week_proj": 321
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 178,
-   "secs": 25.2,
+   "secs": 32.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -87,38 +87,38 @@
   }
  },
  "checks": {
-  "players": 695,
+  "players": 694,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jayden Daniels WAS",
-  "Saquon Barkley PHI",
-  "Omarion Hampton LAC",
-  "Travis Etienne NO",
-  "Spencer Rattler NO",
-  "Tommy DeVito NE",
-  "Khalil Shakir BUF",
-  "Caleb Douglas MIA",
+  "Stefon Diggs WAS",
   "Emeka Egbuka TB",
-  "Jaylen Waddle DEN",
-  "Ollie Gordon II MIA",
-  "Andy Dalton ATL",
-  "Adonai Mitchell NYJ",
-  "Jalen Coker CAR",
-  "Rico Dowdle PIT",
-  "Cam Skattebo NYG",
-  "Reggie Virgil ARI",
   "Colston Loveland CHI",
-  "Bo Nix DEN",
-  "Woody Marks HOU",
-  "DJ Moore BUF",
-  "Baker Mayfield TB",
-  "Romeo Doubs NE",
-  "Sean Tucker TB",
-  "Malik Nabers NYG"
+  "Luther Burden III CHI",
+  "Jalen Coker CAR",
+  "Adonai Mitchell NYJ",
+  "Saquon Barkley PHI",
+  "KC Concepcion CLE",
+  "D'Andre Swift CHI",
+  "Harrison Wallace III ARI",
+  "Pat Bryant DEN",
+  "Caleb Douglas MIA",
+  "Khalil Shakir BUF",
+  "J.J. McCarthy NYG",
+  "Jordan Love GB",
+  "Nico Collins HOU",
+  "Travis Etienne NO",
+  "Bryce Young CAR",
+  "Jordan Mason MIN",
+  "Jeremiyah Love ARI",
+  "Omarion Hampton LAC",
+  "Tre Tucker LV",
+  "Jaylen Warren PIT",
+  "Zach Charbonnet SEA",
+  "Patrick Mahomes KC"
  ],
- "fp_unmatched_5plus_count": 93,
+ "fp_unmatched_5plus_count": 92,
  "future": {
   "added_for_future": [],
   "17": {
@@ -126,42 +126,41 @@
     "sleeper",
     "espn"
    ],
-   "players": 695,
-   "projected": 487
+   "players": 694,
+   "projected": 488
   },
   "nm_scale": {
-   "QB": 1.039,
-   "RB": 0.941,
-   "WR": 1.059,
-   "TE": 1.026,
-   "K": 1.043,
-   "DST": 1.023
+   "QB": 1.043,
+   "RB": 0.948,
+   "WR": 1.053,
+   "TE": 1.025,
+   "K": 1.042,
+   "DST": 1.02
   }
  },
- "scorecard": "week 16: 695 pre-kickoff projections saved",
+ "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 421,
-  "fallback": 47,
-  "single_source_blend": 32,
-  "out_by_injury": 116,
-  "no_source_zero": 107,
-  "added_from_sites": 4,
+  "used": 422,
+  "fallback": 45,
+  "single_source_blend": 31,
+  "out_by_injury": 118,
+  "no_source_zero": 106,
+  "added_from_sites": 3,
   "added_4plus": [
-   "Riley Patterson WAS K 7.2",
-   "Will Howard PIT QB 14.4"
+   "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 194,
-   "1": 71,
-   "2": 256,
-   "3": 130,
-   "4": 40
+   "0": 193,
+   "1": 69,
+   "2": 258,
+   "3": 132,
+   "4": 39
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 695,
+ "players": 694,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
