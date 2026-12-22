@@ -1,18 +1,18 @@
 {
- "at": "2026-12-22T00:08:17+00:00",
+ "at": "2026-12-22T06:32:03+00:00",
  "ok": true,
  "runner": "github-actions",
- "week": 15,
+ "week": 16,
  "fp_fetch": {
   "code": 0,
   "info": {
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "72",
-    "RB": "140",
-    "WR": "216",
-    "TE": "128"
+    "QB": "84",
+    "RB": "156",
+    "WR": "240",
+    "TE": "142"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -30,7 +30,7 @@
     "scrimage_yards_100",
     "scrimage_yards_200"
    ],
-   "api_week": 15,
+   "api_week": 16,
    "by_pos": {
     "QB": 10,
     "RB": 10,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 470,
-   "secs": 3.8,
+   "records": 520,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 296
+    "injury_flags": 300
    }
   },
   "espn": {
    "ok": true,
-   "records": 423,
+   "records": 432,
    "secs": 0.6,
    "info": {
     "players": 1069,
-    "kept": 423,
+    "kept": 432,
     "dropped": {
      "pos": 0,
      "team": 315,
-     "no_week_proj": 331
+     "no_week_proj": 322
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 167,
-   "secs": 38.4,
+   "records": 178,
+   "secs": 29.6,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 24
+    "no_projection": 13
    }
   },
   "fp": {
@@ -87,94 +87,82 @@
   }
  },
  "checks": {
-  "players": 689,
+  "players": 695,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rome Odunze CHI",
-  "Harrison Wallace III ARI",
-  "Spencer Rattler NO",
-  "Zach Charbonnet SEA",
-  "Jonah Coleman DEN",
-  "Justin Herbert LAC",
-  "Jaylen Warren PIT",
-  "Derrick Henry BAL",
-  "D'Andre Swift CHI",
-  "Pat Bryant DEN",
-  "Breece Hall NYJ",
-  "Josh Williams TB",
+  "Bo Nix DEN",
+  "Davante Adams LA",
+  "Stefon Diggs WAS",
+  "Rico Dowdle PIT",
+  "Reggie Virgil ARI",
+  "Zay Flowers BAL",
+  "RJ Harvey DEN",
+  "Adonai Mitchell NYJ",
+  "Javonte Williams DAL",
   "Chase Brown CIN",
-  "KC Concepcion CLE",
-  "Khalil Shakir BUF",
-  "Shedeur Sanders CLE",
-  "Raheim Sanders CLE",
-  "Samaje Perine CIN",
-  "Mike Evans SF",
-  "Bam Knight ARI",
-  "Aaron Jones MIN",
-  "J.J. McCarthy NYG",
-  "Dylan Sampson CLE",
+  "Kyle Monangai CHI",
+  "Blake Corum LA",
+  "Sam Darnold SEA",
+  "Omarion Hampton LAC",
+  "Jaylen Warren PIT",
+  "Spencer Rattler NO",
+  "Ollie Gordon II MIA",
   "Caleb Douglas MIA",
-  "Drake London ATL"
+  "Anthony Richardson IND",
+  "KC Concepcion CLE",
+  "Josh Downs KC",
+  "Mike Washington Jr. LV",
+  "Jaylen Waddle DEN",
+  "Shedeur Sanders CLE",
+  "Jordan Mason MIN"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 92,
  "future": {
-  "added_for_future": [
-   "Riley Patterson WAS K",
-   "Travis Hunter JAX WR",
-   "Will Howard PIT QB"
-  ],
-  "16": {
-   "sites": [
-    "sleeper",
-    "espn"
-   ],
-   "players": 692,
-   "projected": 483
-  },
+  "added_for_future": [],
   "17": {
    "sites": [
     "sleeper",
     "espn"
    ],
-   "players": 692,
-   "projected": 490
+   "players": 695,
+   "projected": 487
   },
   "nm_scale": {
-   "QB": 1.028,
-   "RB": 0.994,
-   "WR": 1.055,
-   "TE": 1.085,
-   "K": 1.023,
-   "DST": 1.049
+   "QB": 1.04,
+   "RB": 0.961,
+   "WR": 1.058,
+   "TE": 1.029,
+   "K": 1.044,
+   "DST": 1.022
   }
  },
- "scorecard": "week 15: 43 pre-kickoff projections saved",
+ "scorecard": "week 16: 695 pre-kickoff projections saved",
  "consensus": {
-  "used": 417,
-  "fallback": 38,
-  "single_source_blend": 24,
-  "out_by_injury": 127,
-  "no_source_zero": 105,
-  "added_from_sites": 2,
+  "used": 420,
+  "fallback": 47,
+  "single_source_blend": 32,
+  "out_by_injury": 118,
+  "no_source_zero": 106,
+  "added_from_sites": 4,
   "added_4plus": [
-   "Chigoziem Okonkwo WAS TE 4.5",
-   "Zonovan Knight ARI RB 4.8"
+   "Riley Patterson WAS K 7.2",
+   "Will Howard PIT QB 14.4"
   ],
   "sources_per_player": {
-   "0": 228,
-   "1": 41,
-   "2": 255,
-   "3": 124,
-   "4": 39
+   "0": 178,
+   "1": 87,
+   "2": 256,
+   "3": 130,
+   "4": 40
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 692,
+ "players": 695,
  "spread_k": 1.05,
  "spread_rho": 0.06,
- "no_games_yet": 2
+ "no_games_yet": 0
 }
