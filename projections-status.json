@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T06:32:03+00:00",
+ "at": "2026-12-22T11:48:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -12,7 +12,7 @@
     "QB": "84",
     "RB": "156",
     "WR": "240",
-    "TE": "142"
+    "TE": "141"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 520,
-   "secs": 3.6,
+   "records": 504,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 178,
-   "secs": 29.6,
+   "secs": 31.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Bo Nix DEN",
-  "Davante Adams LA",
   "Stefon Diggs WAS",
-  "Rico Dowdle PIT",
-  "Reggie Virgil ARI",
-  "Zay Flowers BAL",
-  "RJ Harvey DEN",
-  "Adonai Mitchell NYJ",
-  "Javonte Williams DAL",
-  "Chase Brown CIN",
-  "Kyle Monangai CHI",
-  "Blake Corum LA",
-  "Sam Darnold SEA",
-  "Omarion Hampton LAC",
-  "Jaylen Warren PIT",
-  "Spencer Rattler NO",
-  "Ollie Gordon II MIA",
-  "Caleb Douglas MIA",
-  "Anthony Richardson IND",
-  "KC Concepcion CLE",
-  "Josh Downs KC",
-  "Mike Washington Jr. LV",
+  "Davante Adams LA",
+  "Denzel Boston CLE",
+  "Bo Nix DEN",
   "Jaylen Waddle DEN",
-  "Shedeur Sanders CLE",
-  "Jordan Mason MIN"
+  "Jacoby Brissett BAL",
+  "Quinshon Judkins CLE",
+  "Josh Downs KC",
+  "Jordan Mason MIN",
+  "Jaylen Warren PIT",
+  "Khalil Shakir BUF",
+  "Ashton Jeanty LV",
+  "Woody Marks HOU",
+  "Tommy DeVito NE",
+  "Zach Charbonnet SEA",
+  "DeVonta Smith PHI",
+  "KC Concepcion CLE",
+  "C.J. Stroud HOU",
+  "Mike Washington Jr. LV",
+  "Josh Jacobs GB",
+  "Adonai Mitchell NYJ",
+  "Tyler Allgeier ARI",
+  "Aaron Jones MIN",
+  "Jalen Coker CAR",
+  "Baker Mayfield TB"
  ],
  "fp_unmatched_5plus_count": 92,
  "future": {
@@ -130,12 +130,12 @@
    "projected": 487
   },
   "nm_scale": {
-   "QB": 1.04,
+   "QB": 1.039,
    "RB": 0.961,
    "WR": 1.058,
    "TE": 1.029,
-   "K": 1.044,
-   "DST": 1.022
+   "K": 1.043,
+   "DST": 1.023
   }
  },
  "scorecard": "week 16: 695 pre-kickoff projections saved",
@@ -143,16 +143,16 @@
   "used": 420,
   "fallback": 47,
   "single_source_blend": 32,
-  "out_by_injury": 118,
-  "no_source_zero": 106,
+  "out_by_injury": 117,
+  "no_source_zero": 107,
   "added_from_sites": 4,
   "added_4plus": [
    "Riley Patterson WAS K 7.2",
    "Will Howard PIT QB 14.4"
   ],
   "sources_per_player": {
-   "0": 178,
-   "1": 87,
+   "0": 194,
+   "1": 71,
    "2": 256,
    "3": 130,
    "4": 40
