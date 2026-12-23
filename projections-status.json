@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T18:15:09+00:00",
+ "at": "2026-12-23T19:20:44+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 503,
-   "secs": 3.3,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 431,
-   "secs": 0.5,
+   "secs": 0.8,
    "info": {
     "players": 1069,
     "kept": 431,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 177,
-   "secs": 29.4,
+   "secs": 36.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Matthew Stafford LA",
-  "Romeo Doubs NE",
-  "Tetairoa McMillan CAR",
-  "Geno Smith NYJ",
-  "Bryce Young CAR",
-  "Daniel Jones IND",
-  "DK Metcalf PIT",
-  "Reggie Virgil ARI",
-  "D'Andre Swift CHI",
-  "Josh Jacobs GB",
-  "Denzel Boston CLE",
-  "Justin Herbert LAC",
+  "Jawhar Jordan HOU",
+  "Ladd McConkey LAC",
   "Tanner McKee PHI",
-  "Ted Hurst III TB",
-  "Chase Brown CIN",
-  "Jaylen Warren PIT",
-  "Patrick Mahomes KC",
-  "Jameson Williams DET",
-  "Woody Marks HOU",
-  "Carnell Tate TEN",
-  "Tyler Allgeier ARI",
-  "Omarion Hampton LAC",
-  "Jonah Coleman DEN",
+  "Rico Dowdle PIT",
+  "Baker Mayfield TB",
+  "Justice Hill BAL",
+  "Sean Tucker TB",
   "Ollie Gordon II MIA",
-  "Aaron Jones MIN"
+  "Bo Nix DEN",
+  "Patrick Mahomes KC",
+  "Woody Marks HOU",
+  "Davante Adams LA",
+  "Jaylen Waddle DEN",
+  "Mike Evans SF",
+  "Jacoby Brissett BAL",
+  "Justin Herbert LAC",
+  "Travis Etienne NO",
+  "Josh Jacobs GB",
+  "Aaron Jones MIN",
+  "Kyle Monangai CHI",
+  "Garrett Wilson NYJ",
+  "Shedeur Sanders CLE",
+  "Breece Hall NYJ",
+  "Khalil Shakir BUF",
+  "Jameson Williams DET"
  ],
- "fp_unmatched_5plus_count": 91,
+ "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,11 +130,11 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.049,
+   "QB": 1.048,
    "RB": 0.962,
-   "WR": 1.046,
-   "TE": 1.014,
-   "K": 1.04,
+   "WR": 1.045,
+   "TE": 1.009,
+   "K": 1.041,
    "DST": 1.022
   }
  },
