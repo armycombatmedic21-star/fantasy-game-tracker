@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T19:40:26+00:00",
+ "at": "2026-12-23T11:48:30+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -12,7 +12,7 @@
     "QB": "83",
     "RB": "154",
     "WR": "238",
-    "TE": "140"
+    "TE": "139"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 505,
-   "secs": 3.6,
+   "records": 504,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 302
+    "injury_flags": 252
    }
   },
   "espn": {
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 178,
-   "secs": 36.3,
+   "records": 177,
+   "secs": 30.1,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 13
+    "no_projection": 14
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Blake Corum LA",
-  "Nico Collins HOU",
-  "Adonai Mitchell NYJ",
-  "RJ Harvey DEN",
-  "Jordan Mason MIN",
-  "Mike Evans SF",
-  "Harrison Wallace III ARI",
-  "Sam Darnold SEA",
-  "Tanner McKee PHI",
-  "Jalen Coker CAR",
+  "Jaylen Warren PIT",
+  "Jameson Williams DET",
   "Pat Bryant DEN",
-  "Samaje Perine CIN",
-  "Braelon Allen NYJ",
-  "Khalil Shakir BUF",
-  "Ted Hurst III TB",
-  "Reggie Virgil ARI",
+  "Matthew Stafford LA",
   "Bryce Young CAR",
-  "C.J. Stroud HOU",
-  "Rome Odunze CHI",
-  "Tommy DeVito NE",
-  "Ladd McConkey LAC",
-  "Baker Mayfield TB",
+  "Jacoby Brissett BAL",
+  "Jalen Coker CAR",
+  "Adonai Mitchell NYJ",
+  "Travis Etienne NO",
+  "Chase Brown CIN",
+  "Sean Tucker TB",
+  "Malik Nabers NYG",
+  "Saquon Barkley PHI",
+  "Jonah Coleman DEN",
+  "Kyle Monangai CHI",
   "Garrett Wilson NYJ",
-  "Zach Charbonnet SEA",
-  "Davante Adams LA"
+  "Khalil Shakir BUF",
+  "Jordan Mason MIN",
+  "Blake Corum LA",
+  "RJ Harvey DEN",
+  "Denzel Boston CLE",
+  "Bucky Irving TB",
+  "Deebo Samuel Sr. SF",
+  "Rome Odunze CHI",
+  "Justin Herbert LAC"
  ],
- "fp_unmatched_5plus_count": 91,
+ "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "17": {
@@ -127,34 +127,34 @@
     "espn"
    ],
    "players": 694,
-   "projected": 486
+   "projected": 482
   },
   "nm_scale": {
-   "QB": 1.047,
-   "RB": 0.952,
-   "WR": 1.054,
-   "TE": 1.026,
-   "K": 1.043,
-   "DST": 1.024
+   "QB": 1.05,
+   "RB": 0.944,
+   "WR": 1.044,
+   "TE": 1.023,
+   "K": 1.04,
+   "DST": 1.022
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 425,
-  "fallback": 41,
-  "single_source_blend": 27,
-  "out_by_injury": 118,
-  "no_source_zero": 107,
+  "used": 431,
+  "fallback": 63,
+  "single_source_blend": 44,
+  "out_by_injury": 78,
+  "no_source_zero": 119,
   "added_from_sites": 3,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
    "0": 196,
-   "1": 63,
-   "2": 262,
-   "3": 131,
-   "4": 39
+   "1": 64,
+   "2": 260,
+   "3": 133,
+   "4": 38
   },
   "min_sources": 2
  },
