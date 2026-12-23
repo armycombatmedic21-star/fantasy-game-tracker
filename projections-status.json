@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T12:48:13+00:00",
+ "at": "2026-12-23T18:15:09+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "83",
+    "QB": "82",
     "RB": "154",
     "WR": "238",
-    "TE": "139"
+    "TE": "140"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 504,
-   "secs": 3.4,
+   "records": 503,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -59,22 +59,22 @@
   },
   "espn": {
    "ok": true,
-   "records": 433,
+   "records": 431,
    "secs": 0.5,
    "info": {
     "players": 1069,
-    "kept": 433,
+    "kept": 431,
     "dropped": {
      "pos": 0,
      "team": 314,
-     "no_week_proj": 322
+     "no_week_proj": 324
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 177,
-   "secs": 25.8,
+   "secs": 29.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -93,32 +93,32 @@
  },
  "fp_unmatched_5plus": [
   "Matthew Stafford LA",
-  "Bo Nix DEN",
-  "Blake Corum LA",
-  "Bryce Young CAR",
-  "KC Concepcion CLE",
-  "Jacory Croskey-Merritt WAS",
-  "Malik Willis MIA",
-  "Omarion Hampton LAC",
-  "Tommy DeVito NE",
-  "DK Metcalf PIT",
-  "Rome Odunze CHI",
-  "Jordan Love GB",
-  "DeVonta Smith PHI",
-  "Zach Charbonnet SEA",
-  "Garrett Wilson NYJ",
-  "Carson Beck ARI",
-  "Tre Tucker LV",
-  "Nico Collins HOU",
-  "Shedeur Sanders CLE",
-  "C.J. Stroud HOU",
-  "Braelon Allen NYJ",
-  "Chase Brown CIN",
+  "Romeo Doubs NE",
+  "Tetairoa McMillan CAR",
   "Geno Smith NYJ",
-  "Jaylen Waddle DEN",
-  "Jaylen Warren PIT"
+  "Bryce Young CAR",
+  "Daniel Jones IND",
+  "DK Metcalf PIT",
+  "Reggie Virgil ARI",
+  "D'Andre Swift CHI",
+  "Josh Jacobs GB",
+  "Denzel Boston CLE",
+  "Justin Herbert LAC",
+  "Tanner McKee PHI",
+  "Ted Hurst III TB",
+  "Chase Brown CIN",
+  "Jaylen Warren PIT",
+  "Patrick Mahomes KC",
+  "Jameson Williams DET",
+  "Woody Marks HOU",
+  "Carnell Tate TEN",
+  "Tyler Allgeier ARI",
+  "Omarion Hampton LAC",
+  "Jonah Coleman DEN",
+  "Ollie Gordon II MIA",
+  "Aaron Jones MIN"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,20 +130,20 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.048,
-   "RB": 0.935,
-   "WR": 1.043,
-   "TE": 1.027,
-   "K": 1.041,
+   "QB": 1.049,
+   "RB": 0.962,
+   "WR": 1.046,
+   "TE": 1.014,
+   "K": 1.04,
    "DST": 1.022
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 431,
-  "fallback": 63,
-  "single_source_blend": 44,
-  "out_by_injury": 78,
+  "used": 427,
+  "fallback": 66,
+  "single_source_blend": 47,
+  "out_by_injury": 79,
   "no_source_zero": 119,
   "added_from_sites": 3,
   "added_4plus": [
@@ -151,10 +151,10 @@
   ],
   "sources_per_player": {
    "0": 196,
-   "1": 64,
-   "2": 260,
-   "3": 133,
-   "4": 38
+   "1": 68,
+   "2": 257,
+   "3": 130,
+   "4": 40
   },
   "min_sources": 2
  },
