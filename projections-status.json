@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T11:48:30+00:00",
+ "at": "2026-12-23T12:48:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 504,
-   "secs": 3.5,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 433,
-   "secs": 0.6,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 433,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 177,
-   "secs": 30.1,
+   "secs": 25.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jaylen Warren PIT",
-  "Jameson Williams DET",
-  "Pat Bryant DEN",
   "Matthew Stafford LA",
-  "Bryce Young CAR",
-  "Jacoby Brissett BAL",
-  "Jalen Coker CAR",
-  "Adonai Mitchell NYJ",
-  "Travis Etienne NO",
-  "Chase Brown CIN",
-  "Sean Tucker TB",
-  "Malik Nabers NYG",
-  "Saquon Barkley PHI",
-  "Jonah Coleman DEN",
-  "Kyle Monangai CHI",
-  "Garrett Wilson NYJ",
-  "Khalil Shakir BUF",
-  "Jordan Mason MIN",
+  "Bo Nix DEN",
   "Blake Corum LA",
-  "RJ Harvey DEN",
-  "Denzel Boston CLE",
-  "Bucky Irving TB",
-  "Deebo Samuel Sr. SF",
+  "Bryce Young CAR",
+  "KC Concepcion CLE",
+  "Jacory Croskey-Merritt WAS",
+  "Malik Willis MIA",
+  "Omarion Hampton LAC",
+  "Tommy DeVito NE",
+  "DK Metcalf PIT",
   "Rome Odunze CHI",
-  "Justin Herbert LAC"
+  "Jordan Love GB",
+  "DeVonta Smith PHI",
+  "Zach Charbonnet SEA",
+  "Garrett Wilson NYJ",
+  "Carson Beck ARI",
+  "Tre Tucker LV",
+  "Nico Collins HOU",
+  "Shedeur Sanders CLE",
+  "C.J. Stroud HOU",
+  "Braelon Allen NYJ",
+  "Chase Brown CIN",
+  "Geno Smith NYJ",
+  "Jaylen Waddle DEN",
+  "Jaylen Warren PIT"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,11 +130,11 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.05,
-   "RB": 0.944,
-   "WR": 1.044,
-   "TE": 1.023,
-   "K": 1.04,
+   "QB": 1.048,
+   "RB": 0.935,
+   "WR": 1.043,
+   "TE": 1.027,
+   "K": 1.041,
    "DST": 1.022
   }
  },
