@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T19:20:44+00:00",
+ "at": "2026-12-23T21:48:15+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -10,7 +10,7 @@
    "requests": 4,
    "total_available": {
     "QB": "82",
-    "RB": "154",
+    "RB": "153",
     "WR": "238",
     "TE": "140"
    },
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 503,
-   "secs": 3.4,
+   "records": 502,
+   "secs": 3.7,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,19 +54,19 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 252
+    "injury_flags": 259
    }
   },
   "espn": {
    "ok": true,
-   "records": 431,
-   "secs": 0.8,
+   "records": 430,
+   "secs": 0.6,
    "info": {
     "players": 1069,
-    "kept": 431,
+    "kept": 430,
     "dropped": {
      "pos": 0,
-     "team": 314,
+     "team": 315,
      "no_week_proj": 324
     }
    }
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 177,
-   "secs": 36.2,
+   "secs": 27.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jawhar Jordan HOU",
-  "Ladd McConkey LAC",
-  "Tanner McKee PHI",
-  "Rico Dowdle PIT",
-  "Baker Mayfield TB",
-  "Justice Hill BAL",
-  "Sean Tucker TB",
-  "Ollie Gordon II MIA",
+  "Deebo Samuel Sr. SF",
+  "KC Concepcion CLE",
+  "Jameson Williams DET",
   "Bo Nix DEN",
-  "Patrick Mahomes KC",
-  "Woody Marks HOU",
-  "Davante Adams LA",
-  "Jaylen Waddle DEN",
-  "Mike Evans SF",
+  "Chase Brown CIN",
+  "Jacory Croskey-Merritt WAS",
+  "Denzel Boston CLE",
+  "Jordan Love GB",
+  "Tre Tucker LV",
+  "Ollie Gordon II MIA",
   "Jacoby Brissett BAL",
-  "Justin Herbert LAC",
-  "Travis Etienne NO",
-  "Josh Jacobs GB",
-  "Aaron Jones MIN",
-  "Kyle Monangai CHI",
-  "Garrett Wilson NYJ",
-  "Shedeur Sanders CLE",
-  "Breece Hall NYJ",
-  "Khalil Shakir BUF",
-  "Jameson Williams DET"
+  "Sam Darnold SEA",
+  "Malik Willis MIA",
+  "Carson Beck ARI",
+  "Chris Olave NO",
+  "C.J. Stroud HOU",
+  "DK Metcalf PIT",
+  "Pat Bryant DEN",
+  "Spencer Rattler NO",
+  "Stefon Diggs WAS",
+  "Jalen Coker CAR",
+  "Derrick Henry BAL",
+  "Patrick Mahomes KC",
+  "Rico Dowdle PIT",
+  "Quentin Johnston LAC"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,31 +130,31 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.048,
-   "RB": 0.962,
-   "WR": 1.045,
-   "TE": 1.009,
-   "K": 1.041,
+   "QB": 1.05,
+   "RB": 0.964,
+   "WR": 1.043,
+   "TE": 1.012,
+   "K": 1.04,
    "DST": 1.022
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 427,
-  "fallback": 66,
-  "single_source_blend": 47,
-  "out_by_injury": 79,
-  "no_source_zero": 119,
+  "used": 423,
+  "fallback": 69,
+  "single_source_blend": 50,
+  "out_by_injury": 83,
+  "no_source_zero": 116,
   "added_from_sites": 3,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 196,
-   "1": 68,
-   "2": 257,
-   "3": 130,
-   "4": 40
+   "0": 195,
+   "1": 72,
+   "2": 253,
+   "3": 132,
+   "4": 39
   },
   "min_sources": 2
  },
