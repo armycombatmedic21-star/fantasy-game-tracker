@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T21:48:15+00:00",
+ "at": "2026-12-24T01:58:26+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -11,8 +11,8 @@
    "total_available": {
     "QB": "82",
     "RB": "153",
-    "WR": "238",
-    "TE": "140"
+    "WR": "237",
+    "TE": "141"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 502,
-   "secs": 3.7,
+   "records": 501,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 259
+    "injury_flags": 267
    }
   },
   "espn": {
    "ok": true,
-   "records": 430,
-   "secs": 0.6,
+   "records": 426,
+   "secs": 2.1,
    "info": {
     "players": 1069,
-    "kept": 430,
+    "kept": 426,
     "dropped": {
      "pos": 0,
      "team": 315,
-     "no_week_proj": 324
+     "no_week_proj": 328
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 177,
-   "secs": 27.3,
+   "secs": 30.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Deebo Samuel Sr. SF",
-  "KC Concepcion CLE",
-  "Jameson Williams DET",
-  "Bo Nix DEN",
-  "Chase Brown CIN",
-  "Jacory Croskey-Merritt WAS",
-  "Denzel Boston CLE",
-  "Jordan Love GB",
-  "Tre Tucker LV",
-  "Ollie Gordon II MIA",
-  "Jacoby Brissett BAL",
-  "Sam Darnold SEA",
+  "J.J. McCarthy NYG",
   "Malik Willis MIA",
-  "Carson Beck ARI",
-  "Chris Olave NO",
-  "C.J. Stroud HOU",
-  "DK Metcalf PIT",
-  "Pat Bryant DEN",
-  "Spencer Rattler NO",
-  "Stefon Diggs WAS",
+  "Breece Hall NYJ",
+  "Jordan Addison MIN",
+  "Justin Herbert LAC",
+  "Sam Darnold SEA",
+  "Geno Smith NYJ",
+  "Tre Tucker LV",
+  "Jawhar Jordan HOU",
+  "Jaylen Warren PIT",
   "Jalen Coker CAR",
-  "Derrick Henry BAL",
-  "Patrick Mahomes KC",
-  "Rico Dowdle PIT",
-  "Quentin Johnston LAC"
+  "Deebo Samuel Sr. SF",
+  "C.J. Stroud HOU",
+  "Khalil Shakir BUF",
+  "Jakobi Meyers JAX",
+  "RJ Harvey DEN",
+  "Luther Burden III CHI",
+  "D'Andre Swift CHI",
+  "Elic Ayomanor TEN",
+  "DeVonta Smith PHI",
+  "Bo Nix DEN",
+  "Adonai Mitchell NYJ",
+  "Tyler Allgeier ARI",
+  "Pat Bryant DEN",
+  "Jacory Croskey-Merritt WAS"
  ],
  "fp_unmatched_5plus_count": 89,
  "future": {
@@ -127,33 +127,33 @@
     "espn"
    ],
    "players": 694,
-   "projected": 482
+   "projected": 481
   },
   "nm_scale": {
-   "QB": 1.05,
-   "RB": 0.964,
-   "WR": 1.043,
-   "TE": 1.012,
-   "K": 1.04,
-   "DST": 1.022
+   "QB": 1.048,
+   "RB": 0.983,
+   "WR": 1.049,
+   "TE": 1.014,
+   "K": 1.041,
+   "DST": 1.023
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 423,
-  "fallback": 69,
-  "single_source_blend": 50,
-  "out_by_injury": 83,
+  "used": 422,
+  "fallback": 68,
+  "single_source_blend": 49,
+  "out_by_injury": 85,
   "no_source_zero": 116,
   "added_from_sites": 3,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 195,
+   "0": 197,
    "1": 72,
    "2": 253,
-   "3": 132,
+   "3": 130,
    "4": 39
   },
   "min_sources": 2
