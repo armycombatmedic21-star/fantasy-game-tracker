@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T17:56:50+00:00",
+ "at": "2026-12-24T19:16:37+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 267
+    "injury_flags": 264
    }
   },
   "espn": {
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 173,
-   "secs": 31.5,
+   "secs": 30.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Baker Mayfield TB",
-  "Jordan Mason MIN",
-  "Woody Marks HOU",
-  "Denzel Boston CLE",
-  "Jordan Addison MIN",
-  "Reggie Virgil ARI",
-  "Tanner McKee PHI",
-  "Omarion Hampton LAC",
-  "Harrison Wallace III ARI",
-  "Daniel Jones IND",
-  "Jawhar Jordan HOU",
-  "Cam Skattebo NYG",
-  "Travis Etienne NO",
-  "Ollie Gordon II MIA",
-  "Ted Hurst III TB",
-  "Carnell Tate TEN",
-  "Patrick Mahomes KC",
-  "Braelon Allen NYJ",
+  "J.J. McCarthy NYG",
+  "Bryce Young CAR",
+  "Ashton Jeanty LV",
   "Tommy DeVito NE",
-  "Quinshon Judkins CLE",
-  "Sam Darnold SEA",
-  "Carson Beck ARI",
+  "Braelon Allen NYJ",
+  "Spencer Rattler NO",
+  "Kyle Monangai CHI",
+  "Malik Willis MIA",
+  "Breece Hall NYJ",
+  "Blake Corum LA",
+  "Tanner McKee PHI",
+  "Samaje Perine CIN",
+  "Ollie Gordon II MIA",
   "Luther Burden III CHI",
-  "Kirk Cousins MIN",
-  "Geno Smith NYJ"
+  "Zay Flowers BAL",
+  "Rome Odunze CHI",
+  "Cam Skattebo NYG",
+  "Mike Washington Jr. LV",
+  "Jalen Coker CAR",
+  "Javonte Williams DAL",
+  "Nico Collins HOU",
+  "Jawhar Jordan HOU",
+  "Chris Olave NO",
+  "Carnell Tate TEN",
+  "Reggie Virgil ARI"
  ],
  "fp_unmatched_5plus_count": 90,
  "future": {
@@ -130,12 +130,12 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.044,
-   "RB": 0.997,
-   "WR": 1.046,
-   "TE": 1.016,
+   "QB": 1.047,
+   "RB": 0.998,
+   "WR": 1.048,
+   "TE": 1.017,
    "K": 1.037,
-   "DST": 1.027
+   "DST": 1.026
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
