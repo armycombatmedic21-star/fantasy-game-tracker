@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T11:48:13+00:00",
+ "at": "2026-12-24T12:48:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 500,
-   "secs": 3.6,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 174,
-   "secs": 31.4,
+   "secs": 29.2,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Caleb Douglas MIA",
-  "Tyler Allgeier ARI",
-  "Baker Mayfield TB",
-  "Braelon Allen NYJ",
-  "Derrick Henry BAL",
-  "Malik Willis MIA",
-  "Jonah Coleman DEN",
-  "Tank Bigsby PHI",
+  "Cam Skattebo NYG",
+  "Samaje Perine CIN",
   "Ted Hurst III TB",
-  "D'Andre Swift CHI",
-  "Jaylen Waddle DEN",
-  "Travis Etienne NO",
-  "DK Metcalf PIT",
-  "Justice Hill BAL",
   "Carnell Tate TEN",
-  "Sam Darnold SEA",
+  "Matthew Stafford LA",
+  "Elic Ayomanor TEN",
   "Shedeur Sanders CLE",
-  "Luther Burden III CHI",
-  "Carson Beck ARI",
+  "Rico Dowdle PIT",
+  "Pat Bryant DEN",
+  "Tre Tucker LV",
+  "Baker Mayfield TB",
+  "C.J. Stroud HOU",
+  "Emeka Egbuka TB",
   "Jaylen Warren PIT",
-  "Adonai Mitchell NYJ",
-  "J.J. McCarthy NYG",
-  "Breece Hall NYJ",
-  "Josh Jacobs GB",
-  "Ladd McConkey LAC"
+  "Ladd McConkey LAC",
+  "Zay Flowers BAL",
+  "Woody Marks HOU",
+  "Tetairoa McMillan CAR",
+  "Spencer Rattler NO",
+  "Geno Smith NYJ",
+  "Justin Herbert LAC",
+  "Stefon Diggs WAS",
+  "Javonte Williams DAL",
+  "Bo Nix DEN",
+  "Quinshon Judkins CLE"
  ],
  "fp_unmatched_5plus_count": 89,
  "future": {
@@ -130,10 +130,10 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.047,
+   "QB": 1.048,
    "RB": 0.982,
-   "WR": 1.05,
-   "TE": 1.022,
+   "WR": 1.048,
+   "TE": 1.017,
    "K": 1.041,
    "DST": 1.022
   }
