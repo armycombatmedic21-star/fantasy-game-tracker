@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T12:48:13+00:00",
+ "at": "2026-12-24T17:56:50+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 500,
-   "secs": 3.4,
+   "records": 499,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 174,
-   "secs": 29.2,
+   "records": 173,
+   "secs": 31.5,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 17
+    "no_projection": 18
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
+  "Baker Mayfield TB",
+  "Jordan Mason MIN",
+  "Woody Marks HOU",
+  "Denzel Boston CLE",
+  "Jordan Addison MIN",
+  "Reggie Virgil ARI",
+  "Tanner McKee PHI",
+  "Omarion Hampton LAC",
+  "Harrison Wallace III ARI",
+  "Daniel Jones IND",
+  "Jawhar Jordan HOU",
   "Cam Skattebo NYG",
-  "Samaje Perine CIN",
+  "Travis Etienne NO",
+  "Ollie Gordon II MIA",
   "Ted Hurst III TB",
   "Carnell Tate TEN",
-  "Matthew Stafford LA",
-  "Elic Ayomanor TEN",
-  "Shedeur Sanders CLE",
-  "Rico Dowdle PIT",
-  "Pat Bryant DEN",
-  "Tre Tucker LV",
-  "Baker Mayfield TB",
-  "C.J. Stroud HOU",
-  "Emeka Egbuka TB",
-  "Jaylen Warren PIT",
-  "Ladd McConkey LAC",
-  "Zay Flowers BAL",
-  "Woody Marks HOU",
-  "Tetairoa McMillan CAR",
-  "Spencer Rattler NO",
-  "Geno Smith NYJ",
-  "Justin Herbert LAC",
-  "Stefon Diggs WAS",
-  "Javonte Williams DAL",
-  "Bo Nix DEN",
-  "Quinshon Judkins CLE"
+  "Patrick Mahomes KC",
+  "Braelon Allen NYJ",
+  "Tommy DeVito NE",
+  "Quinshon Judkins CLE",
+  "Sam Darnold SEA",
+  "Carson Beck ARI",
+  "Luther Burden III CHI",
+  "Kirk Cousins MIN",
+  "Geno Smith NYJ"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,29 +130,29 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.048,
-   "RB": 0.982,
-   "WR": 1.048,
-   "TE": 1.017,
-   "K": 1.041,
-   "DST": 1.022
+   "QB": 1.044,
+   "RB": 0.997,
+   "WR": 1.046,
+   "TE": 1.016,
+   "K": 1.037,
+   "DST": 1.027
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 422,
-  "fallback": 67,
-  "single_source_blend": 48,
-  "out_by_injury": 85,
-  "no_source_zero": 117,
+  "used": 420,
+  "fallback": 69,
+  "single_source_blend": 50,
+  "out_by_injury": 86,
+  "no_source_zero": 116,
   "added_from_sites": 3,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
    "0": 200,
-   "1": 69,
-   "2": 253,
+   "1": 71,
+   "2": 251,
    "3": 130,
    "4": 39
   },
