@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T11:48:17+00:00",
+ "at": "2026-12-25T12:48:08+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 425,
-   "secs": 0.7,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 425,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 172,
-   "secs": 34.6,
+   "secs": 26.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Ted Hurst III TB",
-  "Tommy DeVito NE",
+  "Cam Skattebo NYG",
+  "Mike Washington Jr. LV",
+  "Bucky Irving TB",
+  "Drake London ATL",
+  "Jordan Addison MIN",
+  "Baker Mayfield TB",
+  "Bryce Young CAR",
   "George Pickens DAL",
-  "Ollie Gordon II MIA",
-  "Reggie Virgil ARI",
-  "Kirk Cousins MIN",
-  "DK Metcalf PIT",
-  "Sam Darnold SEA",
-  "Kyle Monangai CHI",
-  "Ashton Jeanty LV",
-  "Emeka Egbuka TB",
-  "Tanner McKee PHI",
-  "Justice Hill BAL",
-  "Jalen Coker CAR",
-  "Jacory Croskey-Merritt WAS",
-  "Rome Odunze CHI",
-  "Denzel Boston CLE",
-  "Zay Flowers BAL",
-  "Quentin Johnston LAC",
-  "KC Concepcion CLE",
+  "Derrick Henry BAL",
   "Jayden Daniels WAS",
-  "Tre Tucker LV",
-  "Breece Hall NYJ",
-  "Jaylen Warren PIT",
-  "Jacoby Brissett BAL"
+  "Emeka Egbuka TB",
+  "Rico Dowdle PIT",
+  "Tyler Allgeier ARI",
+  "Jeremiyah Love ARI",
+  "Daniel Jones IND",
+  "DJ Moore BUF",
+  "Quinshon Judkins CLE",
+  "Kyle Monangai CHI",
+  "DeVonta Smith PHI",
+  "Jalen Coker CAR",
+  "KC Concepcion CLE",
+  "Travis Etienne NO",
+  "Quentin Johnston LAC",
+  "Jameson Williams DET",
+  "Tank Bigsby PHI"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,12 +130,12 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.049,
-   "RB": 0.998,
-   "WR": 1.054,
+   "QB": 1.047,
+   "RB": 0.999,
+   "WR": 1.052,
    "TE": 1.02,
    "K": 1.039,
-   "DST": 1.027
+   "DST": 1.028
   }
  },
  "scorecard": "week 16: 644 pre-kickoff projections saved",
