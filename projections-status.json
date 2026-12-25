@@ -1,119 +1,52 @@
 {
- "at": "2026-12-24T21:48:11+00:00",
+ "at": "2026-12-25T00:08:08+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
  "fp_fetch": {
   "code": 0,
   "info": {
-   "source": "pages",
-   "qb": {
-    "page_week": 16,
-    "rows": 10,
-    "keys": [
-     "_filterGame",
-     "fpts",
-     "fumbles",
-     "id",
-     "pass_att",
-     "pass_cmp",
-     "pass_ints",
-     "pass_tds",
-     "pass_yds",
-     "player",
-     "rush_att",
-     "rush_tds",
-     "rush_yds"
-    ]
+   "source": "api",
+   "requests": 4,
+   "total_available": {
+    "QB": "82",
+    "RB": "152",
+    "WR": "235",
+    "TE": "139"
    },
-   "rb": {
-    "page_week": 16,
-    "rows": 10,
-    "keys": [
-     "_filterGame",
-     "fpts",
-     "fumbles",
-     "id",
-     "player",
-     "rec_att",
-     "rec_tds",
-     "rec_yds",
-     "rush_att",
-     "rush_tds",
-     "rush_yds"
-    ]
+   "endpoint": "https://api.fantasypros.com/public/v2",
+   "stat_keys": [
+    "2pt_tds",
+    "fumbles",
+    "points",
+    "points_half",
+    "points_ppr",
+    "rec_rec",
+    "rec_tds",
+    "rec_yds",
+    "rec_yds_100",
+    "rec_yds_200",
+    "ret_tds",
+    "scrimage_yards_100",
+    "scrimage_yards_200"
+   ],
+   "api_week": 16,
+   "by_pos": {
+    "QB": 10,
+    "RB": 10,
+    "WR": 10,
+    "TE": 10
    },
-   "wr": {
-    "page_week": 16,
-    "rows": 10,
-    "keys": [
-     "_filterGame",
-     "fpts",
-     "fumbles",
-     "id",
-     "player",
-     "rec_att",
-     "rec_tds",
-     "rec_yds",
-     "rush_att",
-     "rush_tds",
-     "rush_yds"
-    ]
-   },
-   "te": {
-    "page_week": 16,
-    "rows": 10,
-    "keys": [
-     "_filterGame",
-     "fpts",
-     "fumbles",
-     "id",
-     "player",
-     "rec_att",
-     "rec_tds",
-     "rec_yds"
-    ]
-   },
-   "api_problem": {
-    "source": "api",
-    "requests": 3,
-    "total_available": {
-     "QB": "82",
-     "RB": "153"
-    },
-    "endpoint": "https://api.fantasypros.com/public/v2",
-    "stat_keys": [
-     "2pt_tds",
-     "fumbles",
-     "points",
-     "points_half",
-     "points_ppr",
-     "rec_rec",
-     "rec_tds",
-     "rec_yds",
-     "rec_yds_100",
-     "rec_yds_200",
-     "ret_tds",
-     "rush_att",
-     "rush_tds",
-     "rush_yds",
-     "rush_yds_100",
-     "rush_yds_200",
-     "scrimage_yards_100",
-     "scrimage_yards_200"
-    ],
-    "api_week": 16,
-    "error": "URLError at https://api.fantasypros.com/public/v2"
-   }
+   "truncated": true
   }
  },
- "fp_source": "pages",
+ "fp_source": "api",
  "fp": "fresh",
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 498,
-   "secs": 3.5,
+   "records": 497,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -121,31 +54,31 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 253
+    "injury_flags": 254
    }
   },
   "espn": {
    "ok": true,
    "records": 426,
-   "secs": 0.5,
+   "secs": 0.4,
    "info": {
     "players": 1069,
     "kept": 426,
     "dropped": {
      "pos": 0,
-     "team": 315,
-     "no_week_proj": 328
+     "team": 314,
+     "no_week_proj": 329
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 173,
-   "secs": 32.4,
+   "records": 172,
+   "secs": 34.4,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 18
+    "no_projection": 19
    }
   },
   "fp": {
@@ -159,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "DeVonta Smith PHI",
-  "Breece Hall NYJ",
-  "Quentin Johnston LAC",
-  "D'Andre Swift CHI",
-  "Ladd McConkey LAC",
-  "Braelon Allen NYJ",
-  "Bo Nix DEN",
-  "Derrick Henry BAL",
-  "Chris Olave NO",
-  "Jalen Coker CAR",
-  "Jakobi Meyers JAX",
-  "Baker Mayfield TB",
-  "Luther Burden III CHI",
-  "Bryce Young CAR",
+  "Josh Jacobs GB",
   "KC Concepcion CLE",
-  "Jayden Daniels WAS",
-  "Reggie Virgil ARI",
-  "Emanuel Wilson SEA",
-  "Denzel Boston CLE",
-  "Daniel Jones IND",
-  "Stefon Diggs WAS",
-  "Mike Evans SF",
-  "Ashton Jeanty LV",
-  "Chase Brown CIN",
-  "Nico Collins HOU"
+  "Tommy DeVito NE",
+  "Carson Beck ARI",
+  "Tetairoa McMillan CAR",
+  "Harrison Wallace III ARI",
+  "DJ Moore BUF",
+  "Aaron Jones MIN",
+  "Pat Bryant DEN",
+  "Quinshon Judkins CLE",
+  "Jacoby Brissett BAL",
+  "Sam Darnold SEA",
+  "Jonah Coleman DEN",
+  "Jakobi Meyers JAX",
+  "Justin Herbert LAC",
+  "Zay Flowers BAL",
+  "Nico Collins HOU",
+  "Jordan Love GB",
+  "Blake Corum LA",
+  "Caleb Douglas MIA",
+  "Spencer Rattler NO",
+  "Jameson Williams DET",
+  "Jaylen Warren PIT",
+  "Drake London ATL",
+  "DeVonta Smith PHI"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "17": {
@@ -194,33 +127,33 @@
     "espn"
    ],
    "players": 694,
-   "projected": 481
+   "projected": 482
   },
   "nm_scale": {
-   "QB": 1.046,
-   "RB": 0.996,
-   "WR": 1.047,
-   "TE": 1.02,
-   "K": 1.039,
+   "QB": 1.047,
+   "RB": 0.993,
+   "WR": 1.049,
+   "TE": 1.012,
+   "K": 1.036,
    "DST": 1.026
   }
  },
  "scorecard": "week 16: 694 pre-kickoff projections saved",
  "consensus": {
-  "used": 420,
-  "fallback": 67,
-  "single_source_blend": 48,
-  "out_by_injury": 88,
-  "no_source_zero": 116,
+  "used": 418,
+  "fallback": 68,
+  "single_source_blend": 49,
+  "out_by_injury": 90,
+  "no_source_zero": 115,
   "added_from_sites": 3,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 201,
+   "0": 203,
    "1": 70,
-   "2": 251,
-   "3": 130,
+   "2": 250,
+   "3": 129,
    "4": 39
   },
   "min_sources": 2
