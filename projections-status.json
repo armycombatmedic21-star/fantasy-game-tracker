@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T12:48:08+00:00",
+ "at": "2026-12-25T17:57:05+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -9,8 +9,8 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "82",
-    "RB": "154",
+    "QB": "81",
+    "RB": "152",
     "WR": "236",
     "TE": "140"
    },
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 497,
-   "secs": 3.3,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 254
+    "injury_flags": 257
    }
   },
   "espn": {
    "ok": true,
    "records": 425,
-   "secs": 0.5,
+   "secs": 0.8,
    "info": {
     "players": 1069,
     "kept": 425,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 172,
-   "secs": 26.4,
+   "records": 173,
+   "secs": 31.7,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 19
+    "no_projection": 18
    }
   },
   "fp": {
@@ -87,38 +87,38 @@
   }
  },
  "checks": {
-  "players": 694,
+  "players": 695,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Cam Skattebo NYG",
-  "Mike Washington Jr. LV",
-  "Bucky Irving TB",
   "Drake London ATL",
-  "Jordan Addison MIN",
-  "Baker Mayfield TB",
-  "Bryce Young CAR",
-  "George Pickens DAL",
-  "Derrick Henry BAL",
-  "Jayden Daniels WAS",
-  "Emeka Egbuka TB",
-  "Rico Dowdle PIT",
+  "Khalil Shakir BUF",
   "Tyler Allgeier ARI",
-  "Jeremiyah Love ARI",
-  "Daniel Jones IND",
-  "DJ Moore BUF",
-  "Quinshon Judkins CLE",
-  "Kyle Monangai CHI",
-  "DeVonta Smith PHI",
-  "Jalen Coker CAR",
-  "KC Concepcion CLE",
+  "Rico Dowdle PIT",
   "Travis Etienne NO",
-  "Quentin Johnston LAC",
+  "Malik Willis MIA",
+  "Josh Jacobs GB",
+  "Derrick Henry BAL",
+  "Ted Hurst III TB",
+  "Sam Darnold SEA",
+  "Aaron Jones MIN",
+  "Tetairoa McMillan CAR",
   "Jameson Williams DET",
-  "Tank Bigsby PHI"
+  "Woody Marks HOU",
+  "Juwan Johnson NO",
+  "Omarion Hampton LAC",
+  "Nico Collins HOU",
+  "Jakobi Meyers JAX",
+  "Tommy DeVito NE",
+  "Ladd McConkey LAC",
+  "Bo Nix DEN",
+  "Jaylen Waddle DEN",
+  "Spencer Rattler NO",
+  "J.J. McCarthy NYG",
+  "Harrison Wallace III ARI"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "17": {
@@ -126,26 +126,26 @@
     "sleeper",
     "espn"
    ],
-   "players": 694,
+   "players": 695,
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.047,
-   "RB": 0.999,
-   "WR": 1.052,
-   "TE": 1.02,
-   "K": 1.039,
-   "DST": 1.028
+   "QB": 1.048,
+   "RB": 0.997,
+   "WR": 1.053,
+   "TE": 1.019,
+   "K": 1.037,
+   "DST": 1.027
   }
  },
- "scorecard": "week 16: 644 pre-kickoff projections saved",
+ "scorecard": "week 16: 645 pre-kickoff projections saved",
  "consensus": {
-  "used": 419,
-  "fallback": 66,
-  "single_source_blend": 47,
-  "out_by_injury": 91,
-  "no_source_zero": 115,
-  "added_from_sites": 3,
+  "used": 418,
+  "fallback": 65,
+  "single_source_blend": 46,
+  "out_by_injury": 94,
+  "no_source_zero": 114,
+  "added_from_sites": 4,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
@@ -160,7 +160,7 @@
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 694,
+ "players": 695,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
