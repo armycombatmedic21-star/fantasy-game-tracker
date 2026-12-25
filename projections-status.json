@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T01:53:50+00:00",
+ "at": "2026-12-25T05:43:30+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 497,
-   "secs": 3.5,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 253
+    "injury_flags": 254
    }
   },
   "espn": {
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 172,
-   "secs": 35.5,
+   "secs": 29.7,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Chase Brown CIN",
-  "Justin Herbert LAC",
-  "Ted Hurst III TB",
-  "Carson Beck ARI",
-  "Zay Flowers BAL",
-  "Jaylen Warren PIT",
-  "Carnell Tate TEN",
-  "Matthew Stafford LA",
-  "Tyler Allgeier ARI",
-  "Tanner McKee PHI",
-  "Jayden Daniels WAS",
-  "Reggie Virgil ARI",
-  "Quentin Johnston LAC",
-  "RJ Harvey DEN",
-  "Jaylen Waddle DEN",
-  "Jakobi Meyers JAX",
-  "Garrett Wilson NYJ",
-  "Nico Collins HOU",
-  "Samaje Perine CIN",
-  "Emeka Egbuka TB",
-  "Jordan Love GB",
-  "Quinshon Judkins CLE",
-  "D'Andre Swift CHI",
+  "Khalil Shakir BUF",
   "DK Metcalf PIT",
-  "DJ Moore BUF"
+  "Carnell Tate TEN",
+  "C.J. Stroud HOU",
+  "Jacory Croskey-Merritt WAS",
+  "Rico Dowdle PIT",
+  "Rome Odunze CHI",
+  "Drake London ATL",
+  "Jaylen Waddle DEN",
+  "Mike Washington Jr. LV",
+  "Samaje Perine CIN",
+  "Tommy DeVito NE",
+  "Quentin Johnston LAC",
+  "Justice Hill BAL",
+  "Ashton Jeanty LV",
+  "KC Concepcion CLE",
+  "Jakobi Meyers JAX",
+  "Juwan Johnson NO",
+  "Emeka Egbuka TB",
+  "Garrett Wilson NYJ",
+  "Elic Ayomanor TEN",
+  "Nico Collins HOU",
+  "Matthew Stafford LA",
+  "Malik Nabers NYG",
+  "Reggie Virgil ARI"
  ],
  "fp_unmatched_5plus_count": 89,
  "future": {
@@ -131,10 +131,10 @@
   },
   "nm_scale": {
    "QB": 1.047,
-   "RB": 1.0,
-   "WR": 1.053,
-   "TE": 1.019,
-   "K": 1.04,
+   "RB": 0.997,
+   "WR": 1.054,
+   "TE": 1.021,
+   "K": 1.039,
    "DST": 1.025
   }
  },
