@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T00:08:08+00:00",
+ "at": "2026-12-25T01:53:50+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -10,9 +10,9 @@
    "requests": 4,
    "total_available": {
     "QB": "82",
-    "RB": "152",
-    "WR": "235",
-    "TE": "139"
+    "RB": "154",
+    "WR": "236",
+    "TE": "140"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 497,
-   "secs": 3.4,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 254
+    "injury_flags": 253
    }
   },
   "espn": {
    "ok": true,
-   "records": 426,
-   "secs": 0.4,
+   "records": 425,
+   "secs": 0.5,
    "info": {
     "players": 1069,
-    "kept": 426,
+    "kept": 425,
     "dropped": {
      "pos": 0,
      "team": 314,
-     "no_week_proj": 329
+     "no_week_proj": 330
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 172,
-   "secs": 34.4,
+   "secs": 35.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Josh Jacobs GB",
-  "KC Concepcion CLE",
-  "Tommy DeVito NE",
-  "Carson Beck ARI",
-  "Tetairoa McMillan CAR",
-  "Harrison Wallace III ARI",
-  "DJ Moore BUF",
-  "Aaron Jones MIN",
-  "Pat Bryant DEN",
-  "Quinshon Judkins CLE",
-  "Jacoby Brissett BAL",
-  "Sam Darnold SEA",
-  "Jonah Coleman DEN",
-  "Jakobi Meyers JAX",
+  "Chase Brown CIN",
   "Justin Herbert LAC",
+  "Ted Hurst III TB",
+  "Carson Beck ARI",
   "Zay Flowers BAL",
-  "Nico Collins HOU",
-  "Jordan Love GB",
-  "Blake Corum LA",
-  "Caleb Douglas MIA",
-  "Spencer Rattler NO",
-  "Jameson Williams DET",
   "Jaylen Warren PIT",
-  "Drake London ATL",
-  "DeVonta Smith PHI"
+  "Carnell Tate TEN",
+  "Matthew Stafford LA",
+  "Tyler Allgeier ARI",
+  "Tanner McKee PHI",
+  "Jayden Daniels WAS",
+  "Reggie Virgil ARI",
+  "Quentin Johnston LAC",
+  "RJ Harvey DEN",
+  "Jaylen Waddle DEN",
+  "Jakobi Meyers JAX",
+  "Garrett Wilson NYJ",
+  "Nico Collins HOU",
+  "Samaje Perine CIN",
+  "Emeka Egbuka TB",
+  "Jordan Love GB",
+  "Quinshon Judkins CLE",
+  "D'Andre Swift CHI",
+  "DK Metcalf PIT",
+  "DJ Moore BUF"
  ],
  "fp_unmatched_5plus_count": 89,
  "future": {
@@ -131,29 +131,29 @@
   },
   "nm_scale": {
    "QB": 1.047,
-   "RB": 0.993,
-   "WR": 1.049,
-   "TE": 1.012,
-   "K": 1.036,
-   "DST": 1.026
+   "RB": 1.0,
+   "WR": 1.053,
+   "TE": 1.019,
+   "K": 1.04,
+   "DST": 1.025
   }
  },
- "scorecard": "week 16: 694 pre-kickoff projections saved",
+ "scorecard": "week 16: 644 pre-kickoff projections saved",
  "consensus": {
-  "used": 418,
-  "fallback": 68,
-  "single_source_blend": 49,
-  "out_by_injury": 90,
+  "used": 419,
+  "fallback": 66,
+  "single_source_blend": 47,
+  "out_by_injury": 91,
   "no_source_zero": 115,
   "added_from_sites": 3,
   "added_4plus": [
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 203,
-   "1": 70,
-   "2": 250,
-   "3": 129,
+   "0": 204,
+   "1": 67,
+   "2": 254,
+   "3": 127,
    "4": 39
   },
   "min_sources": 2
