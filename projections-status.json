@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T05:43:30+00:00",
+ "at": "2026-12-25T11:48:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 497,
-   "secs": 3.4,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 425,
-   "secs": 0.5,
+   "secs": 0.7,
    "info": {
     "players": 1069,
     "kept": 425,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 172,
-   "secs": 29.7,
+   "secs": 34.6,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Khalil Shakir BUF",
-  "DK Metcalf PIT",
-  "Carnell Tate TEN",
-  "C.J. Stroud HOU",
-  "Jacory Croskey-Merritt WAS",
-  "Rico Dowdle PIT",
-  "Rome Odunze CHI",
-  "Drake London ATL",
-  "Jaylen Waddle DEN",
-  "Mike Washington Jr. LV",
-  "Samaje Perine CIN",
+  "Ted Hurst III TB",
   "Tommy DeVito NE",
-  "Quentin Johnston LAC",
-  "Justice Hill BAL",
+  "George Pickens DAL",
+  "Ollie Gordon II MIA",
+  "Reggie Virgil ARI",
+  "Kirk Cousins MIN",
+  "DK Metcalf PIT",
+  "Sam Darnold SEA",
+  "Kyle Monangai CHI",
   "Ashton Jeanty LV",
-  "KC Concepcion CLE",
-  "Jakobi Meyers JAX",
-  "Juwan Johnson NO",
   "Emeka Egbuka TB",
-  "Garrett Wilson NYJ",
-  "Elic Ayomanor TEN",
-  "Nico Collins HOU",
-  "Matthew Stafford LA",
-  "Malik Nabers NYG",
-  "Reggie Virgil ARI"
+  "Tanner McKee PHI",
+  "Justice Hill BAL",
+  "Jalen Coker CAR",
+  "Jacory Croskey-Merritt WAS",
+  "Rome Odunze CHI",
+  "Denzel Boston CLE",
+  "Zay Flowers BAL",
+  "Quentin Johnston LAC",
+  "KC Concepcion CLE",
+  "Jayden Daniels WAS",
+  "Tre Tucker LV",
+  "Breece Hall NYJ",
+  "Jaylen Warren PIT",
+  "Jacoby Brissett BAL"
  ],
  "fp_unmatched_5plus_count": 89,
  "future": {
@@ -130,12 +130,12 @@
    "projected": 482
   },
   "nm_scale": {
-   "QB": 1.047,
-   "RB": 0.997,
+   "QB": 1.049,
+   "RB": 0.998,
    "WR": 1.054,
-   "TE": 1.021,
+   "TE": 1.02,
    "K": 1.039,
-   "DST": 1.025
+   "DST": 1.027
   }
  },
  "scorecard": "week 16: 644 pre-kickoff projections saved",
