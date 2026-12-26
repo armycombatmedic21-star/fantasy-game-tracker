@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T15:18:14+00:00",
+ "at": "2026-12-26T16:59:18+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 420,
-   "secs": 0.5,
+   "secs": 0.8,
    "info": {
     "players": 1069,
     "kept": 420,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 39.9,
+   "secs": 32.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Breece Hall NYJ",
-  "Luther Burden III CHI",
-  "Justin Herbert LAC",
-  "Josh Jacobs GB",
-  "Caleb Douglas MIA",
-  "DeVonta Smith PHI",
-  "Samaje Perine CIN",
-  "Nico Collins HOU",
-  "Stefon Diggs WAS",
-  "Jakobi Meyers JAX",
-  "Jordan Mason MIN",
-  "Tre Tucker LV",
-  "Jahan Dotson ATL",
-  "Keenan Allen SF",
-  "Braelon Allen NYJ",
-  "Ted Hurst III TB",
-  "Patrick Mahomes KC",
-  "Quinshon Judkins CLE",
-  "Bryce Young CAR",
-  "Ladd McConkey LAC",
-  "Calvin Ridley TEN",
-  "RJ Harvey DEN",
-  "Jameson Williams DET",
+  "Garrett Wilson NYJ",
+  "Baker Mayfield TB",
+  "Jordan Love GB",
+  "Jordan Addison MIN",
+  "Jayden Daniels WAS",
+  "Juwan Johnson NO",
+  "Emanuel Wilson SEA",
+  "C.J. Stroud HOU",
+  "Justice Hill BAL",
   "Chris Olave NO",
-  "Garrett Wilson NYJ"
+  "Jameson Williams DET",
+  "Mike Washington Jr. LV",
+  "Kyle Monangai CHI",
+  "Tanner McKee PHI",
+  "Khalil Shakir BUF",
+  "Woody Marks HOU",
+  "Tre Tucker LV",
+  "Harrison Wallace III ARI",
+  "Patrick Mahomes KC",
+  "Carson Beck ARI",
+  "Chase Brown CIN",
+  "Quentin Johnston LAC",
+  "Caleb Douglas MIA",
+  "Kirk Cousins MIN",
+  "J.J. McCarthy NYG"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,12 +130,12 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.046,
+   "QB": 1.047,
    "RB": 1.024,
-   "WR": 1.104,
-   "TE": 1.041,
+   "WR": 1.106,
+   "TE": 1.048,
    "K": 1.039,
-   "DST": 1.029
+   "DST": 1.03
   }
  },
  "scorecard": "week 16: 516 pre-kickoff projections saved",
