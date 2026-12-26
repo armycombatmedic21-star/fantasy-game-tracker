@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T16:59:18+00:00",
+ "at": "2026-12-26T17:51:41+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 482,
-   "secs": 3.3,
+   "records": 481,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 258
+    "injury_flags": 257
    }
   },
   "espn": {
    "ok": true,
    "records": 420,
-   "secs": 0.8,
+   "secs": 0.6,
    "info": {
     "players": 1069,
     "kept": 420,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 32.1,
+   "secs": 32.6,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Garrett Wilson NYJ",
-  "Baker Mayfield TB",
-  "Jordan Love GB",
-  "Jordan Addison MIN",
-  "Jayden Daniels WAS",
+  "Omarion Hampton LAC",
   "Juwan Johnson NO",
-  "Emanuel Wilson SEA",
-  "C.J. Stroud HOU",
   "Justice Hill BAL",
-  "Chris Olave NO",
-  "Jameson Williams DET",
-  "Mike Washington Jr. LV",
-  "Kyle Monangai CHI",
-  "Tanner McKee PHI",
-  "Khalil Shakir BUF",
-  "Woody Marks HOU",
+  "Luther Burden III CHI",
+  "DK Metcalf PIT",
+  "Spencer Rattler NO",
   "Tre Tucker LV",
+  "Ollie Gordon II MIA",
+  "Zay Flowers BAL",
   "Harrison Wallace III ARI",
+  "Keenan Allen SF",
+  "Ashton Jeanty LV",
+  "Samaje Perine CIN",
+  "Blake Corum LA",
+  "Emanuel Wilson SEA",
+  "Jayden Daniels WAS",
+  "Tetairoa McMillan CAR",
+  "Jaylen Warren PIT",
+  "Denzel Boston CLE",
+  "Mike Washington Jr. LV",
+  "Quinshon Judkins CLE",
+  "Jakobi Meyers JAX",
+  "Xavier Restrepo TEN",
   "Patrick Mahomes KC",
-  "Carson Beck ARI",
-  "Chase Brown CIN",
-  "Quentin Johnston LAC",
-  "Caleb Douglas MIA",
-  "Kirk Cousins MIN",
-  "J.J. McCarthy NYG"
+  "Daniel Jones IND"
  ],
  "fp_unmatched_5plus_count": 89,
  "future": {
@@ -130,20 +130,20 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.047,
-   "RB": 1.024,
+   "QB": 1.046,
+   "RB": 1.022,
    "WR": 1.106,
-   "TE": 1.048,
+   "TE": 1.056,
    "K": 1.039,
-   "DST": 1.03
+   "DST": 1.029
   }
  },
  "scorecard": "week 16: 516 pre-kickoff projections saved",
  "consensus": {
-  "used": 415,
+  "used": 414,
   "fallback": 53,
   "single_source_blend": 36,
-  "out_by_injury": 110,
+  "out_by_injury": 111,
   "no_source_zero": 113,
   "added_from_sites": 4,
   "added_4plus": [
@@ -152,8 +152,8 @@
   ],
   "sources_per_player": {
    "0": 220,
-   "1": 55,
-   "2": 257,
+   "1": 56,
+   "2": 256,
    "3": 119,
    "4": 40
   },
