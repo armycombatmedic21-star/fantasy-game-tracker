@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T01:49:28+00:00",
+ "at": "2026-12-26T11:48:05+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 481,
+   "records": 482,
    "secs": 3.4,
    "info": {
     "QB": 354,
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 256
+    "injury_flags": 258
    }
   },
   "espn": {
    "ok": true,
    "records": 423,
-   "secs": 0.5,
+   "secs": 0.9,
    "info": {
     "players": 1069,
     "kept": 423,
     "dropped": {
      "pos": 0,
-     "team": 313,
-     "no_week_proj": 333
+     "team": 312,
+     "no_week_proj": 334
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 166,
-   "secs": 31.1,
+   "secs": 30.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Travis Etienne NO",
-  "Samaje Perine CIN",
-  "Pat Bryant DEN",
-  "Tre Tucker LV",
-  "Keenan Allen SF",
-  "Elic Ayomanor TEN",
-  "Jordan Addison MIN",
-  "Kirk Cousins MIN",
-  "Justin Herbert LAC",
-  "Baker Mayfield TB",
   "Jayden Daniels WAS",
+  "Tre Tucker LV",
+  "Omarion Hampton LAC",
   "Tyler Allgeier ARI",
-  "RJ Harvey DEN",
-  "Jordan Mason MIN",
-  "Braelon Allen NYJ",
-  "Blake Corum LA",
-  "Tetairoa McMillan CAR",
-  "Garrett Wilson NYJ",
-  "Kyle Pitts ATL",
-  "Bryce Young CAR",
-  "Harrison Wallace III ARI",
+  "Breece Hall NYJ",
   "Rome Odunze CHI",
-  "Quentin Johnston LAC",
+  "KC Concepcion CLE",
+  "Geno Smith NYJ",
+  "Elic Ayomanor TEN",
+  "Jakobi Meyers JAX",
+  "Justin Herbert LAC",
   "Daniel Jones IND",
-  "Sam Darnold SEA"
+  "Harrison Wallace III ARI",
+  "Jaylen Warren PIT",
+  "Jordan Addison MIN",
+  "Jonah Coleman DEN",
+  "Justice Hill BAL",
+  "Jacory Croskey-Merritt WAS",
+  "DeVonta Smith PHI",
+  "Josh Jacobs GB",
+  "C.J. Stroud HOU",
+  "Calvin Ridley TEN",
+  "Jordan Mason MIN",
+  "Tanner McKee PHI",
+  "Kyle Pitts ATL"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,19 +130,19 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.049,
-   "RB": 1.022,
-   "WR": 1.091,
-   "TE": 1.025,
-   "K": 1.038,
+   "QB": 1.046,
+   "RB": 1.021,
+   "WR": 1.1,
+   "TE": 1.04,
+   "K": 1.037,
    "DST": 1.028
   }
  },
  "scorecard": "week 16: 516 pre-kickoff projections saved",
  "consensus": {
-  "used": 415,
-  "fallback": 54,
-  "single_source_blend": 37,
+  "used": 416,
+  "fallback": 53,
+  "single_source_blend": 36,
   "out_by_injury": 109,
   "no_source_zero": 113,
   "added_from_sites": 4,
@@ -152,10 +152,10 @@
   ],
   "sources_per_player": {
    "0": 217,
-   "1": 57,
-   "2": 257,
-   "3": 121,
-   "4": 39
+   "1": 56,
+   "2": 259,
+   "3": 119,
+   "4": 40
   },
   "min_sources": 2
  },
