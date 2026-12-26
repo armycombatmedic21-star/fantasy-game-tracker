@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T11:48:05+00:00",
+ "at": "2026-12-26T12:48:15+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 482,
-   "secs": 3.4,
+   "secs": 3.9,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 423,
-   "secs": 0.9,
+   "secs": 0.7,
    "info": {
     "players": 1069,
     "kept": 423,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 166,
-   "secs": 30.4,
+   "secs": 35.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jayden Daniels WAS",
-  "Tre Tucker LV",
-  "Omarion Hampton LAC",
-  "Tyler Allgeier ARI",
-  "Breece Hall NYJ",
-  "Rome Odunze CHI",
-  "KC Concepcion CLE",
-  "Geno Smith NYJ",
-  "Elic Ayomanor TEN",
-  "Jakobi Meyers JAX",
-  "Justin Herbert LAC",
-  "Daniel Jones IND",
-  "Harrison Wallace III ARI",
-  "Jaylen Warren PIT",
-  "Jordan Addison MIN",
-  "Jonah Coleman DEN",
-  "Justice Hill BAL",
-  "Jacory Croskey-Merritt WAS",
+  "Rhamondre Stevenson NE",
   "DeVonta Smith PHI",
-  "Josh Jacobs GB",
-  "C.J. Stroud HOU",
-  "Calvin Ridley TEN",
-  "Jordan Mason MIN",
+  "Omarion Hampton LAC",
+  "Woody Marks HOU",
+  "Emanuel Wilson SEA",
+  "Luther Burden III CHI",
+  "Cam Skattebo NYG",
+  "Garrett Wilson NYJ",
+  "Matthew Stafford LA",
+  "Malik Willis MIA",
+  "Kirk Cousins MIN",
+  "Jonah Coleman DEN",
+  "Shedeur Sanders CLE",
   "Tanner McKee PHI",
-  "Kyle Pitts ATL"
+  "Tommy DeVito NE",
+  "Quentin Johnston LAC",
+  "Jakobi Meyers JAX",
+  "Ashton Jeanty LV",
+  "Samaje Perine CIN",
+  "Carson Beck ARI",
+  "Adonai Mitchell NYJ",
+  "Josh Jacobs GB",
+  "Jayden Daniels WAS",
+  "Baker Mayfield TB",
+  "J.J. McCarthy NYG"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,12 +130,12 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.046,
-   "RB": 1.021,
-   "WR": 1.1,
-   "TE": 1.04,
-   "K": 1.037,
-   "DST": 1.028
+   "QB": 1.047,
+   "RB": 1.02,
+   "WR": 1.102,
+   "TE": 1.041,
+   "K": 1.038,
+   "DST": 1.027
   }
  },
  "scorecard": "week 16: 516 pre-kickoff projections saved",
