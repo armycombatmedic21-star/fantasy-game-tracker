@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T19:18:09+00:00",
+ "at": "2026-12-26T19:27:40+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 481,
-   "secs": 3.5,
+   "secs": 3.2,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 35.6,
+   "secs": 38.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jalen Coker CAR",
-  "RJ Harvey DEN",
-  "Jonah Coleman DEN",
-  "Jacory Croskey-Merritt WAS",
-  "Daniel Jones IND",
-  "Javonte Williams DAL",
-  "Caleb Douglas MIA",
-  "Kyle Monangai CHI",
-  "Jordan Love GB",
-  "Baker Mayfield TB",
+  "Jameson Williams DET",
   "Kirk Cousins MIN",
   "Jordan Mason MIN",
-  "Ladd McConkey LAC",
-  "Malik Willis MIA",
-  "Spencer Rattler NO",
-  "Xavier Restrepo TEN",
-  "Jacoby Brissett BAL",
-  "Calvin Ridley TEN",
-  "Luther Burden III CHI",
+  "Jonah Coleman DEN",
+  "Tetairoa McMillan CAR",
+  "Brian Robinson ATL",
+  "Chase Brown CIN",
+  "Samaje Perine CIN",
+  "Carson Beck ARI",
+  "Geno Smith NYJ",
   "Braelon Allen NYJ",
-  "Pat Bryant DEN",
-  "Malik Nabers NYG",
-  "Jameson Williams DET",
-  "DeVonta Smith PHI",
-  "Chase Brown CIN"
+  "Luther Burden III CHI",
+  "Rico Dowdle PIT",
+  "Reggie Virgil ARI",
+  "Xavier Restrepo TEN",
+  "Jaylen Warren PIT",
+  "Garrett Wilson NYJ",
+  "Elic Ayomanor TEN",
+  "Aaron Jones MIN",
+  "Jaylen Waddle DEN",
+  "Rhamondre Stevenson NE",
+  "Sam Darnold SEA",
+  "Harrison Wallace III ARI",
+  "Ashton Jeanty LV",
+  "Khalil Shakir BUF"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,12 +130,12 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.047,
+   "QB": 1.046,
    "RB": 1.023,
-   "WR": 1.104,
-   "TE": 1.057,
-   "K": 1.039,
-   "DST": 1.032
+   "WR": 1.103,
+   "TE": 1.056,
+   "K": 1.038,
+   "DST": 1.03
   }
  },
  "scorecard": "week 16: 516 pre-kickoff projections saved",
