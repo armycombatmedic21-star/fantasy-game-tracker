@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T21:48:10+00:00",
+ "at": "2026-12-26T01:49:28+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -9,9 +9,9 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "81",
-    "RB": "151",
-    "WR": "233",
+    "QB": "79",
+    "RB": "148",
+    "WR": "230",
     "TE": "138"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 489,
-   "secs": 3.2,
+   "records": 481,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 254
+    "injury_flags": 256
    }
   },
   "espn": {
    "ok": true,
-   "records": 422,
+   "records": 423,
    "secs": 0.5,
    "info": {
     "players": 1069,
-    "kept": 422,
+    "kept": 423,
     "dropped": {
      "pos": 0,
-     "team": 314,
+     "team": 313,
      "no_week_proj": 333
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 173,
-   "secs": 28.6,
+   "records": 166,
+   "secs": 31.1,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 18
+    "no_projection": 25
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Bryce Young CAR",
-  "Garrett Wilson NYJ",
-  "Patrick Mahomes KC",
+  "Travis Etienne NO",
+  "Samaje Perine CIN",
+  "Pat Bryant DEN",
+  "Tre Tucker LV",
+  "Keenan Allen SF",
+  "Elic Ayomanor TEN",
+  "Jordan Addison MIN",
   "Kirk Cousins MIN",
   "Justin Herbert LAC",
-  "Breece Hall NYJ",
-  "Jacoby Brissett BAL",
-  "C.J. Stroud HOU",
-  "Quentin Johnston LAC",
-  "Justice Hill BAL",
-  "Tanner McKee PHI",
-  "Reggie Virgil ARI",
-  "Cam Skattebo NYG",
-  "Shedeur Sanders CLE",
-  "J.J. McCarthy NYG",
-  "Luther Burden III CHI",
+  "Baker Mayfield TB",
+  "Jayden Daniels WAS",
+  "Tyler Allgeier ARI",
+  "RJ Harvey DEN",
+  "Jordan Mason MIN",
+  "Braelon Allen NYJ",
+  "Blake Corum LA",
   "Tetairoa McMillan CAR",
-  "Jalen Coker CAR",
-  "Xavier Restrepo TEN",
+  "Garrett Wilson NYJ",
   "Kyle Pitts ATL",
-  "Ashton Jeanty LV",
-  "Travis Etienne NO",
-  "Josh Jacobs GB",
-  "Geno Smith NYJ",
-  "Stefon Diggs WAS"
+  "Bryce Young CAR",
+  "Harrison Wallace III ARI",
+  "Rome Odunze CHI",
+  "Quentin Johnston LAC",
+  "Daniel Jones IND",
+  "Sam Darnold SEA"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -131,29 +131,30 @@
   },
   "nm_scale": {
    "QB": 1.049,
-   "RB": 1.023,
-   "WR": 1.09,
-   "TE": 1.024,
+   "RB": 1.022,
+   "WR": 1.091,
+   "TE": 1.025,
    "K": 1.038,
-   "DST": 1.029
+   "DST": 1.028
   }
  },
- "scorecard": "week 16: 564 pre-kickoff projections saved",
+ "scorecard": "week 16: 516 pre-kickoff projections saved",
  "consensus": {
-  "used": 416,
-  "fallback": 58,
-  "single_source_blend": 39,
-  "out_by_injury": 105,
-  "no_source_zero": 112,
+  "used": 415,
+  "fallback": 54,
+  "single_source_blend": 37,
+  "out_by_injury": 109,
+  "no_source_zero": 113,
   "added_from_sites": 4,
   "added_4plus": [
+   "Joe Mixon SEA RB 4.5",
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 207,
-   "1": 66,
+   "0": 217,
+   "1": 57,
    "2": 257,
-   "3": 122,
+   "3": 121,
    "4": 39
   },
   "min_sources": 2
