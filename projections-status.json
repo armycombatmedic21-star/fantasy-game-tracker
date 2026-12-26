@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T12:48:15+00:00",
+ "at": "2026-12-26T15:18:14+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 482,
-   "secs": 3.9,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -59,26 +59,26 @@
   },
   "espn": {
    "ok": true,
-   "records": 423,
-   "secs": 0.7,
+   "records": 420,
+   "secs": 0.5,
    "info": {
     "players": 1069,
-    "kept": 423,
+    "kept": 420,
     "dropped": {
      "pos": 0,
      "team": 312,
-     "no_week_proj": 334
+     "no_week_proj": 337
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 166,
-   "secs": 35.3,
+   "records": 164,
+   "secs": 39.9,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 25
+    "no_projection": 27
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rhamondre Stevenson NE",
-  "DeVonta Smith PHI",
-  "Omarion Hampton LAC",
-  "Woody Marks HOU",
-  "Emanuel Wilson SEA",
+  "Breece Hall NYJ",
   "Luther Burden III CHI",
-  "Cam Skattebo NYG",
-  "Garrett Wilson NYJ",
-  "Matthew Stafford LA",
-  "Malik Willis MIA",
-  "Kirk Cousins MIN",
-  "Jonah Coleman DEN",
-  "Shedeur Sanders CLE",
-  "Tanner McKee PHI",
-  "Tommy DeVito NE",
-  "Quentin Johnston LAC",
-  "Jakobi Meyers JAX",
-  "Ashton Jeanty LV",
-  "Samaje Perine CIN",
-  "Carson Beck ARI",
-  "Adonai Mitchell NYJ",
+  "Justin Herbert LAC",
   "Josh Jacobs GB",
-  "Jayden Daniels WAS",
-  "Baker Mayfield TB",
-  "J.J. McCarthy NYG"
+  "Caleb Douglas MIA",
+  "DeVonta Smith PHI",
+  "Samaje Perine CIN",
+  "Nico Collins HOU",
+  "Stefon Diggs WAS",
+  "Jakobi Meyers JAX",
+  "Jordan Mason MIN",
+  "Tre Tucker LV",
+  "Jahan Dotson ATL",
+  "Keenan Allen SF",
+  "Braelon Allen NYJ",
+  "Ted Hurst III TB",
+  "Patrick Mahomes KC",
+  "Quinshon Judkins CLE",
+  "Bryce Young CAR",
+  "Ladd McConkey LAC",
+  "Calvin Ridley TEN",
+  "RJ Harvey DEN",
+  "Jameson Williams DET",
+  "Chris Olave NO",
+  "Garrett Wilson NYJ"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -130,20 +130,20 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.047,
-   "RB": 1.02,
-   "WR": 1.102,
+   "QB": 1.046,
+   "RB": 1.024,
+   "WR": 1.104,
    "TE": 1.041,
-   "K": 1.038,
-   "DST": 1.027
+   "K": 1.039,
+   "DST": 1.029
   }
  },
  "scorecard": "week 16: 516 pre-kickoff projections saved",
  "consensus": {
-  "used": 416,
+  "used": 415,
   "fallback": 53,
   "single_source_blend": 36,
-  "out_by_injury": 109,
+  "out_by_injury": 110,
   "no_source_zero": 113,
   "added_from_sites": 4,
   "added_4plus": [
@@ -151,9 +151,9 @@
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 217,
-   "1": 56,
-   "2": 259,
+   "0": 220,
+   "1": 55,
+   "2": 257,
    "3": 119,
    "4": 40
   },
