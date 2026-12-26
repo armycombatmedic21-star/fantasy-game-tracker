@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T19:27:40+00:00",
+ "at": "2026-12-26T22:49:18+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "79",
     "RB": "148",
-    "WR": "230",
+    "WR": "229",
     "TE": "137"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 481,
+   "records": 479,
    "secs": 3.2,
    "info": {
     "QB": 354,
@@ -59,22 +59,22 @@
   },
   "espn": {
    "ok": true,
-   "records": 420,
-   "secs": 0.5,
+   "records": 421,
+   "secs": 0.4,
    "info": {
     "players": 1069,
-    "kept": 420,
+    "kept": 421,
     "dropped": {
      "pos": 0,
-     "team": 312,
-     "no_week_proj": 337
+     "team": 309,
+     "no_week_proj": 339
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 38.1,
+   "secs": 28.6,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jameson Williams DET",
-  "Kirk Cousins MIN",
-  "Jordan Mason MIN",
-  "Jonah Coleman DEN",
-  "Tetairoa McMillan CAR",
-  "Brian Robinson ATL",
-  "Chase Brown CIN",
-  "Samaje Perine CIN",
-  "Carson Beck ARI",
-  "Geno Smith NYJ",
-  "Braelon Allen NYJ",
-  "Luther Burden III CHI",
-  "Rico Dowdle PIT",
-  "Reggie Virgil ARI",
-  "Xavier Restrepo TEN",
-  "Jaylen Warren PIT",
-  "Garrett Wilson NYJ",
-  "Elic Ayomanor TEN",
-  "Aaron Jones MIN",
-  "Jaylen Waddle DEN",
-  "Rhamondre Stevenson NE",
-  "Sam Darnold SEA",
   "Harrison Wallace III ARI",
-  "Ashton Jeanty LV",
-  "Khalil Shakir BUF"
+  "Jacory Croskey-Merritt WAS",
+  "Mike Washington Jr. LV",
+  "RJ Harvey DEN",
+  "Khalil Shakir BUF",
+  "Jordan Love GB",
+  "Denzel Boston CLE",
+  "Spencer Rattler NO",
+  "Carson Beck ARI",
+  "Shedeur Sanders CLE",
+  "Kyle Pitts ATL",
+  "Bo Nix DEN",
+  "Pat Bryant DEN",
+  "Luther Burden III CHI",
+  "Breece Hall NYJ",
+  "KC Concepcion CLE",
+  "Daniel Jones IND",
+  "Samaje Perine CIN",
+  "Juwan Johnson NO",
+  "Patrick Mahomes KC",
+  "Tanner McKee PHI",
+  "Jonah Coleman DEN",
+  "Jordan Mason MIN",
+  "Jaylen Warren PIT",
+  "Jacoby Brissett BAL"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -131,30 +131,30 @@
   },
   "nm_scale": {
    "QB": 1.046,
-   "RB": 1.023,
-   "WR": 1.103,
-   "TE": 1.056,
+   "RB": 1.042,
+   "WR": 1.101,
+   "TE": 1.071,
    "K": 1.038,
    "DST": 1.03
   }
  },
- "scorecard": "week 16: 516 pre-kickoff projections saved",
+ "scorecard": "week 16: 478 pre-kickoff projections saved",
  "consensus": {
-  "used": 414,
-  "fallback": 53,
-  "single_source_blend": 36,
-  "out_by_injury": 111,
-  "no_source_zero": 113,
+  "used": 413,
+  "fallback": 55,
+  "single_source_blend": 37,
+  "out_by_injury": 113,
+  "no_source_zero": 110,
   "added_from_sites": 4,
   "added_4plus": [
    "Joe Mixon SEA RB 4.5",
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 220,
-   "1": 56,
-   "2": 256,
-   "3": 119,
+   "0": 221,
+   "1": 57,
+   "2": 255,
+   "3": 118,
    "4": 40
   },
   "min_sources": 2
