@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T16:01:15+00:00",
+ "at": "2026-12-27T16:48:29+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "78",
-    "RB": "149",
-    "WR": "228",
-    "TE": "137"
+    "QB": "71",
+    "RB": "143",
+    "WR": "221",
+    "TE": "133"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 487,
-   "secs": 3.5,
+   "records": 475,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 263
+    "injury_flags": 267
    }
   },
   "espn": {
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 163,
-   "secs": 55.1,
+   "records": 164,
+   "secs": 37.4,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 28
+    "no_projection": 27
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rome Odunze CHI",
-  "Shedeur Sanders CLE",
-  "Brian Robinson ATL",
-  "Malik Nabers NYG",
-  "Jordan Mason MIN",
-  "KC Concepcion CLE",
+  "Pat Bryant DEN",
+  "Ted Hurst III TB",
+  "Adonai Mitchell NYJ",
+  "RJ Harvey DEN",
+  "Josh Jacobs GB",
+  "Quinshon Judkins CLE",
   "Breece Hall NYJ",
-  "Nico Collins HOU",
-  "Jonah Coleman DEN",
-  "J.J. McCarthy NYG",
-  "Jakobi Meyers JAX",
   "Derrick Henry BAL",
-  "Mike Washington Jr. LV",
-  "Cam Skattebo NYG",
   "Rhamondre Stevenson NE",
+  "Javonte Williams DAL",
+  "Keenan Allen SF",
+  "Tyler Allgeier ARI",
+  "Samaje Perine CIN",
+  "DJ Moore BUF",
+  "Emeka Egbuka TB",
+  "Baker Mayfield TB",
+  "Matthew Stafford LA",
+  "Braelon Allen NYJ",
   "Malik Willis MIA",
-  "Jahan Dotson ATL",
-  "Denzel Boston CLE",
-  "Kirk Cousins MIN",
-  "Jameson Williams DET",
-  "DK Metcalf PIT",
-  "Tanner McKee PHI",
-  "Elic Ayomanor TEN",
-  "DeVonta Smith PHI",
-  "Chris Olave NO"
+  "Carson Beck ARI",
+  "Travis Etienne NO",
+  "Jordan Mason MIN",
+  "Harrison Wallace III ARI",
+  "Aaron Jones MIN",
+  "DK Metcalf PIT"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -130,20 +130,20 @@
    "projected": 487
   },
   "nm_scale": {
-   "QB": 1.048,
+   "QB": 1.047,
    "RB": 1.042,
    "WR": 1.103,
-   "TE": 1.072,
-   "K": 1.038,
-   "DST": 1.027
+   "TE": 1.07,
+   "K": 1.039,
+   "DST": 1.029
   }
  },
  "scorecard": "week 16: 430 pre-kickoff projections saved",
  "consensus": {
-  "used": 413,
-  "fallback": 57,
-  "single_source_blend": 38,
-  "out_by_injury": 118,
+  "used": 412,
+  "fallback": 47,
+  "single_source_blend": 30,
+  "out_by_injury": 129,
   "no_source_zero": 103,
   "added_from_sites": 4,
   "added_4plus": [
@@ -151,10 +151,10 @@
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 218,
-   "1": 60,
-   "2": 256,
-   "3": 117,
+   "0": 228,
+   "1": 50,
+   "2": 255,
+   "3": 118,
    "4": 40
   },
   "min_sources": 2
