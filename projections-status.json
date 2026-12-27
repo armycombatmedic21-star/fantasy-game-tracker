@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T12:48:14+00:00",
+ "at": "2026-12-27T16:01:15+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -10,7 +10,7 @@
    "requests": 4,
    "total_available": {
     "QB": "78",
-    "RB": "147",
+    "RB": "149",
     "WR": "228",
     "TE": "137"
    },
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 477,
-   "secs": 3.3,
+   "records": 487,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 421,
-   "secs": 0.7,
+   "secs": 0.6,
    "info": {
     "players": 1069,
     "kept": 421,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 164,
-   "secs": 34.9,
+   "records": 163,
+   "secs": 55.1,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 27
+    "no_projection": 28
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Sam Darnold SEA",
-  "Tre Tucker LV",
-  "Carson Beck ARI",
-  "Patrick Mahomes KC",
-  "Blake Corum LA",
-  "Jalen Coker CAR",
-  "RJ Harvey DEN",
-  "Josh Jacobs GB",
-  "Ollie Gordon II MIA",
-  "Bo Nix DEN",
-  "Elic Ayomanor TEN",
-  "Jordan Love GB",
-  "Tommy DeVito NE",
-  "Denzel Boston CLE",
-  "Shedeur Sanders CLE",
-  "Chris Olave NO",
-  "Cam Skattebo NYG",
-  "Spencer Rattler NO",
-  "Samaje Perine CIN",
-  "Aaron Jones MIN",
-  "KC Concepcion CLE",
-  "Omarion Hampton LAC",
-  "Rico Dowdle PIT",
   "Rome Odunze CHI",
-  "C.J. Stroud HOU"
+  "Shedeur Sanders CLE",
+  "Brian Robinson ATL",
+  "Malik Nabers NYG",
+  "Jordan Mason MIN",
+  "KC Concepcion CLE",
+  "Breece Hall NYJ",
+  "Nico Collins HOU",
+  "Jonah Coleman DEN",
+  "J.J. McCarthy NYG",
+  "Jakobi Meyers JAX",
+  "Derrick Henry BAL",
+  "Mike Washington Jr. LV",
+  "Cam Skattebo NYG",
+  "Rhamondre Stevenson NE",
+  "Malik Willis MIA",
+  "Jahan Dotson ATL",
+  "Denzel Boston CLE",
+  "Kirk Cousins MIN",
+  "Jameson Williams DET",
+  "DK Metcalf PIT",
+  "Tanner McKee PHI",
+  "Elic Ayomanor TEN",
+  "DeVonta Smith PHI",
+  "Chris Olave NO"
  ],
  "fp_unmatched_5plus_count": 87,
  "future": {
@@ -127,34 +127,34 @@
     "espn"
    ],
    "players": 695,
-   "projected": 481
+   "projected": 487
   },
   "nm_scale": {
-   "QB": 1.043,
-   "RB": 1.04,
-   "WR": 1.104,
-   "TE": 1.075,
+   "QB": 1.048,
+   "RB": 1.042,
+   "WR": 1.103,
+   "TE": 1.072,
    "K": 1.038,
-   "DST": 1.03
+   "DST": 1.027
   }
  },
  "scorecard": "week 16: 430 pre-kickoff projections saved",
  "consensus": {
-  "used": 412,
-  "fallback": 54,
-  "single_source_blend": 36,
+  "used": 413,
+  "fallback": 57,
+  "single_source_blend": 38,
   "out_by_injury": 118,
-  "no_source_zero": 107,
+  "no_source_zero": 103,
   "added_from_sites": 4,
   "added_4plus": [
    "Joe Mixon SEA RB 4.5",
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 222,
-   "1": 57,
-   "2": 254,
-   "3": 118,
+   "0": 218,
+   "1": 60,
+   "2": 256,
+   "3": 117,
    "4": 40
   },
   "min_sources": 2
