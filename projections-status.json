@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T00:18:12+00:00",
+ "at": "2026-12-27T05:39:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 477,
-   "secs": 4.2,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 421,
-   "secs": 0.9,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 421,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 164,
-   "secs": 33.4,
+   "records": 165,
+   "secs": 31.9,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 27
+    "no_projection": 26
    }
   },
   "fp": {
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rome Odunze CHI",
-  "Kyle Monangai CHI",
-  "Blake Corum LA",
-  "Daniel Jones IND",
-  "Tanner McKee PHI",
-  "Bo Nix DEN",
-  "Jonah Coleman DEN",
-  "Emanuel Wilson SEA",
-  "Jacoby Brissett BAL",
-  "Keenan Allen SF",
-  "Samaje Perine CIN",
-  "Carson Beck ARI",
-  "Chris Olave NO",
-  "Tyler Allgeier ARI",
-  "Emeka Egbuka TB",
-  "Jacory Croskey-Merritt WAS",
-  "Baker Mayfield TB",
-  "Malik Willis MIA",
-  "Justin Herbert LAC",
-  "Braelon Allen NYJ",
-  "Khalil Shakir BUF",
-  "Jameson Williams DET",
-  "Rico Dowdle PIT",
+  "Jalen Coker CAR",
+  "Adonai Mitchell NYJ",
   "C.J. Stroud HOU",
-  "Adonai Mitchell NYJ"
+  "Braelon Allen NYJ",
+  "Nico Collins HOU",
+  "Daniel Jones IND",
+  "Chris Olave NO",
+  "DK Metcalf PIT",
+  "Breece Hall NYJ",
+  "Cam Skattebo NYG",
+  "Elic Ayomanor TEN",
+  "Ladd McConkey LAC",
+  "Kirk Cousins MIN",
+  "Tanner McKee PHI",
+  "Jameson Williams DET",
+  "KC Concepcion CLE",
+  "Rico Dowdle PIT",
+  "Rhamondre Stevenson NE",
+  "Josh Jacobs GB",
+  "Quinshon Judkins CLE",
+  "Spencer Rattler NO",
+  "Travis Etienne NO",
+  "Rome Odunze CHI",
+  "Sam Darnold SEA",
+  "J.J. McCarthy NYG"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 87,
  "future": {
   "added_for_future": [],
   "17": {
@@ -132,13 +132,13 @@
   "nm_scale": {
    "QB": 1.043,
    "RB": 1.043,
-   "WR": 1.103,
-   "TE": 1.068,
-   "K": 1.039,
-   "DST": 1.029
+   "WR": 1.101,
+   "TE": 1.072,
+   "K": 1.038,
+   "DST": 1.031
   }
  },
- "scorecard": "week 16: 478 pre-kickoff projections saved",
+ "scorecard": "week 16: 430 pre-kickoff projections saved",
  "consensus": {
   "used": 413,
   "fallback": 53,
@@ -151,8 +151,8 @@
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 223,
-   "1": 55,
+   "0": 222,
+   "1": 56,
    "2": 255,
    "3": 118,
    "4": 40
