@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T22:49:18+00:00",
+ "at": "2026-12-27T00:18:12+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -9,9 +9,9 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "79",
-    "RB": "148",
-    "WR": "229",
+    "QB": "78",
+    "RB": "147",
+    "WR": "228",
     "TE": "137"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 479,
-   "secs": 3.2,
+   "records": 477,
+   "secs": 4.2,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 257
+    "injury_flags": 263
    }
   },
   "espn": {
    "ok": true,
    "records": 421,
-   "secs": 0.4,
+   "secs": 0.9,
    "info": {
     "players": 1069,
     "kept": 421,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 28.6,
+   "secs": 33.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Harrison Wallace III ARI",
-  "Jacory Croskey-Merritt WAS",
-  "Mike Washington Jr. LV",
-  "RJ Harvey DEN",
-  "Khalil Shakir BUF",
-  "Jordan Love GB",
-  "Denzel Boston CLE",
-  "Spencer Rattler NO",
-  "Carson Beck ARI",
-  "Shedeur Sanders CLE",
-  "Kyle Pitts ATL",
-  "Bo Nix DEN",
-  "Pat Bryant DEN",
-  "Luther Burden III CHI",
-  "Breece Hall NYJ",
-  "KC Concepcion CLE",
+  "Rome Odunze CHI",
+  "Kyle Monangai CHI",
+  "Blake Corum LA",
   "Daniel Jones IND",
-  "Samaje Perine CIN",
-  "Juwan Johnson NO",
-  "Patrick Mahomes KC",
   "Tanner McKee PHI",
+  "Bo Nix DEN",
   "Jonah Coleman DEN",
-  "Jordan Mason MIN",
-  "Jaylen Warren PIT",
-  "Jacoby Brissett BAL"
+  "Emanuel Wilson SEA",
+  "Jacoby Brissett BAL",
+  "Keenan Allen SF",
+  "Samaje Perine CIN",
+  "Carson Beck ARI",
+  "Chris Olave NO",
+  "Tyler Allgeier ARI",
+  "Emeka Egbuka TB",
+  "Jacory Croskey-Merritt WAS",
+  "Baker Mayfield TB",
+  "Malik Willis MIA",
+  "Justin Herbert LAC",
+  "Braelon Allen NYJ",
+  "Khalil Shakir BUF",
+  "Jameson Williams DET",
+  "Rico Dowdle PIT",
+  "C.J. Stroud HOU",
+  "Adonai Mitchell NYJ"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -130,29 +130,29 @@
    "projected": 481
   },
   "nm_scale": {
-   "QB": 1.046,
-   "RB": 1.042,
-   "WR": 1.101,
-   "TE": 1.071,
-   "K": 1.038,
-   "DST": 1.03
+   "QB": 1.043,
+   "RB": 1.043,
+   "WR": 1.103,
+   "TE": 1.068,
+   "K": 1.039,
+   "DST": 1.029
   }
  },
  "scorecard": "week 16: 478 pre-kickoff projections saved",
  "consensus": {
   "used": 413,
-  "fallback": 55,
-  "single_source_blend": 37,
-  "out_by_injury": 113,
-  "no_source_zero": 110,
+  "fallback": 53,
+  "single_source_blend": 35,
+  "out_by_injury": 118,
+  "no_source_zero": 107,
   "added_from_sites": 4,
   "added_4plus": [
    "Joe Mixon SEA RB 4.5",
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 221,
-   "1": 57,
+   "0": 223,
+   "1": 55,
    "2": 255,
    "3": 118,
    "4": 40
