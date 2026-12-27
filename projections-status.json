@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T20:08:13+00:00",
+ "at": "2026-12-27T20:18:09+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 474,
-   "secs": 3.4,
+   "secs": 3.2,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 280
+    "injury_flags": 281
    }
   },
   "espn": {
    "ok": true,
    "records": 422,
-   "secs": 0.5,
+   "secs": 1.1,
    "info": {
     "players": 1069,
     "kept": 422,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 34.3,
+   "secs": 32.1,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Calvin Ridley TEN",
-  "Carson Beck ARI",
-  "Emanuel Wilson SEA",
-  "Matthew Stafford LA",
-  "Josh Jacobs GB",
-  "Malik Willis MIA",
-  "Woody Marks HOU",
-  "Tyler Allgeier ARI",
-  "Bo Nix DEN",
-  "Kirk Cousins MIN",
-  "RJ Harvey DEN",
-  "Xavier Restrepo TEN",
-  "KC Concepcion CLE",
-  "Zay Flowers BAL",
-  "Jaylen Waddle DEN",
-  "Justice Hill BAL",
-  "J.J. McCarthy NYG",
+  "Luther Burden III CHI",
   "DJ Moore BUF",
-  "D'Andre Swift CHI",
+  "Breece Hall NYJ",
+  "Bo Nix DEN",
+  "Denzel Boston CLE",
   "Caleb Douglas MIA",
-  "Patrick Mahomes KC",
-  "Brian Robinson ATL",
-  "Harrison Wallace III ARI",
-  "Jayden Daniels WAS",
-  "Blake Corum LA"
+  "Travis Etienne NO",
+  "Jacory Croskey-Merritt WAS",
+  "RJ Harvey DEN",
+  "Stefon Diggs WAS",
+  "Emeka Egbuka TB",
+  "Samaje Perine CIN",
+  "Rico Dowdle PIT",
+  "Kyle Monangai CHI",
+  "Rhamondre Stevenson NE",
+  "Blake Corum LA",
+  "Ted Hurst III TB",
+  "Javonte Williams DAL",
+  "Kirk Cousins MIN",
+  "Braelon Allen NYJ",
+  "Juwan Johnson NO",
+  "Adonai Mitchell NYJ",
+  "Reggie Virgil ARI",
+  "Elic Ayomanor TEN",
+  "Chris Olave NO"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -131,11 +131,11 @@
   },
   "nm_scale": {
    "QB": 1.046,
-   "RB": 1.043,
-   "WR": 1.106,
+   "RB": 1.026,
+   "WR": 1.104,
    "TE": 1.08,
    "K": 1.038,
-   "DST": 1.027
+   "DST": 1.028
   }
  },
  "scorecard": "week 16: 169 pre-kickoff projections saved",
@@ -143,8 +143,8 @@
   "used": 414,
   "fallback": 45,
   "single_source_blend": 28,
-  "out_by_injury": 129,
-  "no_source_zero": 103,
+  "out_by_injury": 130,
+  "no_source_zero": 102,
   "added_from_sites": 4,
   "added_4plus": [
    "Joe Mixon SEA RB 4.5",
