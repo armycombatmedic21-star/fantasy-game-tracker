@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T17:31:02+00:00",
+ "at": "2026-12-27T18:15:54+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 475,
-   "secs": 3.4,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,21 +60,21 @@
   "espn": {
    "ok": true,
    "records": 422,
-   "secs": 0.6,
+   "secs": 0.5,
    "info": {
     "players": 1069,
     "kept": 422,
     "dropped": {
      "pos": 0,
-     "team": 309,
-     "no_week_proj": 338
+     "team": 308,
+     "no_week_proj": 339
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 34.1,
+   "secs": 35.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Emeka Egbuka TB",
-  "RJ Harvey DEN",
-  "Calvin Ridley TEN",
-  "KC Concepcion CLE",
-  "Blake Corum LA",
-  "D'Andre Swift CHI",
-  "Jonah Coleman DEN",
-  "Rhamondre Stevenson NE",
-  "C.J. Stroud HOU",
-  "Adonai Mitchell NYJ",
-  "Kirk Cousins MIN",
+  "Jahan Dotson ATL",
+  "Jordan Addison MIN",
+  "Zay Flowers BAL",
   "Keenan Allen SF",
-  "Justin Herbert LAC",
-  "Ladd McConkey LAC",
-  "Kyle Monangai CHI",
-  "Javonte Williams DAL",
-  "Malik Willis MIA",
-  "Braelon Allen NYJ",
-  "Caleb Douglas MIA",
-  "Sam Darnold SEA",
-  "Tanner McKee PHI",
-  "Quinshon Judkins CLE",
-  "Elic Ayomanor TEN",
+  "Jaylen Warren PIT",
+  "Mike Washington Jr. LV",
+  "Patrick Mahomes KC",
+  "Jalen Coker CAR",
   "Jayden Daniels WAS",
-  "Jaylen Waddle DEN"
+  "Brian Robinson ATL",
+  "Quentin Johnston LAC",
+  "Jaylen Waddle DEN",
+  "Shedeur Sanders CLE",
+  "Stefon Diggs WAS",
+  "Nico Collins HOU",
+  "Justice Hill BAL",
+  "Reggie Virgil ARI",
+  "Sam Darnold SEA",
+  "Kyle Pitts ATL",
+  "Khalil Shakir BUF",
+  "Kirk Cousins MIN",
+  "Jacoby Brissett BAL",
+  "C.J. Stroud HOU",
+  "Tetairoa McMillan CAR",
+  "Woody Marks HOU"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -130,15 +130,15 @@
    "projected": 485
   },
   "nm_scale": {
-   "QB": 1.045,
+   "QB": 1.046,
    "RB": 1.043,
-   "WR": 1.102,
-   "TE": 1.074,
-   "K": 1.038,
-   "DST": 1.029
+   "WR": 1.106,
+   "TE": 1.075,
+   "K": 1.04,
+   "DST": 1.03
   }
  },
- "scorecard": "week 16: 430 pre-kickoff projections saved",
+ "scorecard": "week 16: 169 pre-kickoff projections saved",
  "consensus": {
   "used": 414,
   "fallback": 45,
