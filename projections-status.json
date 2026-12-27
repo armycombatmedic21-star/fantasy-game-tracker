@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T21:02:40+00:00",
+ "at": "2026-12-27T21:31:49+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 474,
-   "secs": 3.4,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 32.4,
+   "secs": 32.5,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Javonte Williams DAL",
-  "Aaron Jones MIN",
-  "Cam Skattebo NYG",
-  "Malik Willis MIA",
-  "Justin Herbert LAC",
-  "Bryce Young CAR",
-  "Travis Etienne NO",
-  "D'Andre Swift CHI",
-  "Jalen Coker CAR",
-  "C.J. Stroud HOU",
-  "Pat Bryant DEN",
-  "Jaylen Warren PIT",
-  "Kirk Cousins MIN",
-  "Bo Nix DEN",
-  "Kyle Monangai CHI",
-  "Sam Darnold SEA",
-  "Jordan Love GB",
-  "Braelon Allen NYJ",
+  "Carson Beck ARI",
+  "Malik Nabers NYG",
   "KC Concepcion CLE",
-  "Daniel Jones IND",
+  "Brian Robinson ATL",
+  "Emanuel Wilson SEA",
+  "Derrick Henry BAL",
+  "D'Andre Swift CHI",
+  "Ladd McConkey LAC",
+  "Zay Flowers BAL",
+  "Rhamondre Stevenson NE",
+  "Jaylen Waddle DEN",
+  "Reggie Virgil ARI",
   "Elic Ayomanor TEN",
   "Quentin Johnston LAC",
-  "Jaylen Waddle DEN",
-  "Emanuel Wilson SEA",
-  "Geno Smith NYJ"
+  "Pat Bryant DEN",
+  "Justice Hill BAL",
+  "Javonte Williams DAL",
+  "Kirk Cousins MIN",
+  "Keenan Allen SF",
+  "Justin Herbert LAC",
+  "Jakobi Meyers JAX",
+  "Matthew Stafford LA",
+  "Tank Bigsby PHI",
+  "Luther Burden III CHI",
+  "Emeka Egbuka TB"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [],
   "17": {
@@ -130,15 +130,15 @@
    "projected": 485
   },
   "nm_scale": {
-   "QB": 1.046,
-   "RB": 1.043,
+   "QB": 1.047,
+   "RB": 1.044,
    "WR": 1.107,
-   "TE": 1.082,
-   "K": 1.037,
-   "DST": 1.03
+   "TE": 1.077,
+   "K": 1.038,
+   "DST": 1.027
   }
  },
- "scorecard": "week 16: 169 pre-kickoff projections saved",
+ "scorecard": "week 16: 89 pre-kickoff projections saved",
  "consensus": {
   "used": 414,
   "fallback": 45,
