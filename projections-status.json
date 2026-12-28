@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T00:08:12+00:00",
+ "at": "2026-12-28T05:58:35+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 474,
+   "records": 473,
    "secs": 3.4,
    "info": {
     "QB": 354,
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 286
+    "injury_flags": 289
    }
   },
   "espn": {
    "ok": true,
    "records": 422,
-   "secs": 1.0,
+   "secs": 0.4,
    "info": {
-    "players": 1070,
+    "players": 1071,
     "kept": 422,
     "dropped": {
      "pos": 0,
      "team": 308,
-     "no_week_proj": 340
+     "no_week_proj": 341
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 32.8,
+   "secs": 30.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -87,41 +87,42 @@
   }
  },
  "checks": {
-  "players": 695,
+  "players": 694,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "KC Concepcion CLE",
-  "Bo Nix DEN",
-  "Elic Ayomanor TEN",
-  "Keenan Allen SF",
+  "Jaylen Waddle DEN",
+  "DK Metcalf PIT",
   "Tank Bigsby PHI",
-  "Jaylen Warren PIT",
-  "Matthew Stafford LA",
-  "Emeka Egbuka TB",
-  "D'Andre Swift CHI",
-  "Juwan Johnson NO",
-  "Brian Robinson ATL",
-  "Quinshon Judkins CLE",
+  "Tre Tucker LV",
   "Bryce Young CAR",
+  "Jayden Daniels WAS",
   "Jonah Coleman DEN",
-  "Tanner McKee PHI",
-  "Javonte Williams DAL",
+  "Travis Etienne NO",
   "Malik Nabers NYG",
-  "Rhamondre Stevenson NE",
-  "Justice Hill BAL",
-  "Derrick Henry BAL",
-  "Carson Beck ARI",
-  "Jordan Addison MIN",
-  "Garrett Wilson NYJ",
+  "Jameson Williams DET",
+  "Jacoby Brissett BAL",
+  "Omarion Hampton LAC",
   "Breece Hall NYJ",
-  "Shedeur Sanders CLE"
+  "Harrison Wallace III ARI",
+  "DeVonta Smith PHI",
+  "Mike Washington Jr. LV",
+  "Rome Odunze CHI",
+  "Stefon Diggs WAS",
+  "DJ Moore BUF",
+  "Jordan Mason MIN",
+  "Jacory Croskey-Merritt WAS",
+  "Shedeur Sanders CLE",
+  "Emanuel Wilson SEA",
+  "Keenan Allen SF",
+  "Patrick Mahomes KC"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
-   "Drew Allar PIT QB"
+   "Drew Allar PIT QB",
+   "Travis Hunter JAX WR"
   ],
   "17": {
    "sites": [
@@ -129,25 +130,25 @@
     "espn"
    ],
    "players": 696,
-   "projected": 487
+   "projected": 484
   },
   "nm_scale": {
    "QB": 1.047,
-   "RB": 1.043,
-   "WR": 1.106,
-   "TE": 1.079,
-   "K": 1.039,
-   "DST": 1.03
+   "RB": 1.042,
+   "WR": 1.107,
+   "TE": 1.076,
+   "K": 1.04,
+   "DST": 1.028
   }
  },
- "scorecard": "week 16: 89 pre-kickoff projections saved",
+ "scorecard": "week 16: 47 pre-kickoff projections saved",
  "consensus": {
-  "used": 414,
+  "used": 413,
   "fallback": 45,
   "single_source_blend": 28,
-  "out_by_injury": 130,
+  "out_by_injury": 131,
   "no_source_zero": 102,
-  "added_from_sites": 4,
+  "added_from_sites": 3,
   "added_4plus": [
    "Joe Mixon SEA RB 4.5",
    "Will Howard PIT QB 14.8"
