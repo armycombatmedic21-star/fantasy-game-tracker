@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T12:48:17+00:00",
+ "at": "2026-12-28T21:42:42+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 473,
-   "secs": 3.3,
+   "records": 472,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 289
+    "injury_flags": 290
    }
   },
   "espn": {
    "ok": true,
    "records": 422,
-   "secs": 0.6,
+   "secs": 0.4,
    "info": {
     "players": 1071,
     "kept": 422,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 36.8,
+   "secs": 29.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Adonai Mitchell NYJ",
+  "Bo Nix DEN",
   "Aaron Jones MIN",
-  "C.J. Stroud HOU",
-  "Omarion Hampton LAC",
-  "Rome Odunze CHI",
+  "Brian Robinson ATL",
+  "Breece Hall NYJ",
+  "RJ Harvey DEN",
+  "Spencer Rattler NO",
+  "Adonai Mitchell NYJ",
+  "Sam Darnold SEA",
   "Chris Olave NO",
-  "Juwan Johnson NO",
-  "Denzel Boston CLE",
-  "Samaje Perine CIN",
-  "Jonah Coleman DEN",
-  "Malik Nabers NYG",
-  "Stefon Diggs WAS",
-  "Mike Washington Jr. LV",
+  "Jaylen Warren PIT",
+  "DK Metcalf PIT",
+  "Tanner McKee PHI",
+  "Jordan Mason MIN",
+  "Tre Tucker LV",
+  "Tetairoa McMillan CAR",
   "Xavier Restrepo TEN",
+  "Jayden Daniels WAS",
   "Woody Marks HOU",
-  "Justin Herbert LAC",
-  "Pat Bryant DEN",
-  "D'Andre Swift CHI",
-  "J.J. McCarthy NYG",
-  "Kyle Monangai CHI",
+  "Cam Skattebo NYG",
+  "KC Concepcion CLE",
+  "Josh Jacobs GB",
+  "Tommy DeVito NE",
   "Geno Smith NYJ",
-  "Ladd McConkey LAC",
-  "Braelon Allen NYJ",
-  "Bryce Young CAR",
-  "Tommy DeVito NE"
+  "Garrett Wilson NYJ",
+  "Jameson Williams DET"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [
    "Drew Allar PIT QB",
@@ -130,15 +130,15 @@
     "espn"
    ],
    "players": 696,
-   "projected": 484
+   "projected": 480
   },
   "nm_scale": {
    "QB": 1.047,
    "RB": 1.043,
-   "WR": 1.104,
-   "TE": 1.079,
-   "K": 1.039,
-   "DST": 1.025
+   "WR": 1.107,
+   "TE": 1.078,
+   "K": 1.04,
+   "DST": 1.028
   }
  },
  "scorecard": "week 16: 47 pre-kickoff projections saved",
