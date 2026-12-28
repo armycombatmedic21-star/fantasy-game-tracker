@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T11:48:09+00:00",
+ "at": "2026-12-28T12:48:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 422,
-   "secs": 1.0,
+   "secs": 0.6,
    "info": {
     "players": 1071,
     "kept": 422,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 30.9,
+   "secs": 36.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,33 +92,33 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Malik Willis MIA",
+  "Adonai Mitchell NYJ",
   "Aaron Jones MIN",
-  "Keenan Allen SF",
-  "Braelon Allen NYJ",
-  "Baker Mayfield TB",
-  "RJ Harvey DEN",
-  "Luther Burden III CHI",
-  "Jordan Love GB",
-  "DJ Moore BUF",
-  "Jakobi Meyers JAX",
-  "Kirk Cousins MIN",
-  "Quinshon Judkins CLE",
+  "C.J. Stroud HOU",
+  "Omarion Hampton LAC",
+  "Rome Odunze CHI",
+  "Chris Olave NO",
+  "Juwan Johnson NO",
   "Denzel Boston CLE",
-  "Javonte Williams DAL",
-  "Spencer Rattler NO",
+  "Samaje Perine CIN",
+  "Jonah Coleman DEN",
+  "Malik Nabers NYG",
+  "Stefon Diggs WAS",
+  "Mike Washington Jr. LV",
+  "Xavier Restrepo TEN",
+  "Woody Marks HOU",
+  "Justin Herbert LAC",
   "Pat Bryant DEN",
-  "Calvin Ridley TEN",
-  "Emanuel Wilson SEA",
-  "Daniel Jones IND",
-  "Geno Smith NYJ",
-  "KC Concepcion CLE",
+  "D'Andre Swift CHI",
   "J.J. McCarthy NYG",
-  "Jacoby Brissett BAL",
-  "Jacory Croskey-Merritt WAS",
-  "Ted Hurst III TB"
+  "Kyle Monangai CHI",
+  "Geno Smith NYJ",
+  "Ladd McConkey LAC",
+  "Braelon Allen NYJ",
+  "Bryce Young CAR",
+  "Tommy DeVito NE"
  ],
- "fp_unmatched_5plus_count": 88,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [
    "Drew Allar PIT QB",
@@ -133,12 +133,12 @@
    "projected": 484
   },
   "nm_scale": {
-   "QB": 1.046,
-   "RB": 1.042,
-   "WR": 1.106,
-   "TE": 1.077,
+   "QB": 1.047,
+   "RB": 1.043,
+   "WR": 1.104,
+   "TE": 1.079,
    "K": 1.039,
-   "DST": 1.027
+   "DST": 1.025
   }
  },
  "scorecard": "week 16: 47 pre-kickoff projections saved",
