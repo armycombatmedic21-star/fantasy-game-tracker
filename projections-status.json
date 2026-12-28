@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T21:42:42+00:00",
+ "at": "2026-12-28T23:01:52+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 472,
+   "records": 473,
    "secs": 3.5,
    "info": {
     "QB": 354,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 290
+    "injury_flags": 291
    }
   },
   "espn": {
    "ok": true,
    "records": 422,
-   "secs": 0.4,
+   "secs": 0.5,
    "info": {
     "players": 1071,
     "kept": 422,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 164,
-   "secs": 29.4,
+   "secs": 39.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Bo Nix DEN",
-  "Aaron Jones MIN",
-  "Brian Robinson ATL",
-  "Breece Hall NYJ",
-  "RJ Harvey DEN",
-  "Spencer Rattler NO",
-  "Adonai Mitchell NYJ",
-  "Sam Darnold SEA",
-  "Chris Olave NO",
-  "Jaylen Warren PIT",
-  "DK Metcalf PIT",
-  "Tanner McKee PHI",
-  "Jordan Mason MIN",
-  "Tre Tucker LV",
-  "Tetairoa McMillan CAR",
-  "Xavier Restrepo TEN",
-  "Jayden Daniels WAS",
+  "Travis Etienne NO",
   "Woody Marks HOU",
-  "Cam Skattebo NYG",
+  "Shedeur Sanders CLE",
+  "J.J. McCarthy NYG",
+  "Jalen Coker CAR",
+  "Reggie Virgil ARI",
+  "Malik Nabers NYG",
   "KC Concepcion CLE",
+  "Rome Odunze CHI",
   "Josh Jacobs GB",
-  "Tommy DeVito NE",
-  "Geno Smith NYJ",
-  "Garrett Wilson NYJ",
-  "Jameson Williams DET"
+  "Khalil Shakir BUF",
+  "Juwan Johnson NO",
+  "RJ Harvey DEN",
+  "Jahan Dotson ATL",
+  "Jayden Daniels WAS",
+  "Patrick Mahomes KC",
+  "Tanner McKee PHI",
+  "Malik Willis MIA",
+  "Derrick Henry BAL",
+  "Quentin Johnston LAC",
+  "Luther Burden III CHI",
+  "Ladd McConkey LAC",
+  "Pat Bryant DEN",
+  "D'Andre Swift CHI",
+  "Tank Bigsby PHI"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -130,32 +130,32 @@
     "espn"
    ],
    "players": 696,
-   "projected": 480
+   "projected": 478
   },
   "nm_scale": {
-   "QB": 1.047,
+   "QB": 1.048,
    "RB": 1.043,
-   "WR": 1.107,
-   "TE": 1.078,
-   "K": 1.04,
-   "DST": 1.028
+   "WR": 1.106,
+   "TE": 1.083,
+   "K": 1.039,
+   "DST": 1.027
   }
  },
  "scorecard": "week 16: 47 pre-kickoff projections saved",
  "consensus": {
   "used": 413,
-  "fallback": 45,
+  "fallback": 46,
   "single_source_blend": 28,
   "out_by_injury": 131,
-  "no_source_zero": 102,
+  "no_source_zero": 101,
   "added_from_sites": 3,
   "added_4plus": [
    "Joe Mixon SEA RB 4.5",
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 229,
-   "1": 48,
+   "0": 228,
+   "1": 49,
    "2": 255,
    "3": 119,
    "4": 40
