@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T06:55:35+00:00",
+ "at": "2026-12-29T11:48:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 519,
-   "secs": 3.6,
+   "records": 498,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,25 +60,25 @@
   "espn": {
    "ok": true,
    "records": 432,
-   "secs": 0.9,
+   "secs": 0.7,
    "info": {
     "players": 1071,
     "kept": 432,
     "dropped": {
      "pos": 0,
-     "team": 307,
-     "no_week_proj": 332
+     "team": 310,
+     "no_week_proj": 329
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 175,
-   "secs": 25.0,
+   "records": 174,
+   "secs": 35.6,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 16
+    "no_projection": 17
    }
   },
   "fp": {
@@ -92,42 +92,42 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jalen Coker CAR",
-  "Jaylen Warren PIT",
-  "Ladd McConkey LAC",
-  "Aaron Jones MIN",
-  "Emanuel Wilson SEA",
+  "Drake London ATL",
   "Dalton Kincaid BUF",
-  "Anthony Richardson IND",
-  "Antonio Williams WAS",
+  "Samaje Perine CIN",
   "Ashton Jeanty LV",
-  "Stefon Diggs WAS",
-  "Jacory Croskey-Merritt WAS",
-  "Derrick Henry BAL",
-  "Breece Hall NYJ",
-  "Dylan Sampson CLE",
-  "Jameson Williams DET",
-  "Bo Nix DEN",
-  "Khalil Shakir BUF",
-  "Omarion Hampton LAC",
-  "Cam Skattebo NYG",
-  "Jonah Coleman DEN",
-  "DK Metcalf PIT",
   "Tyler Allgeier ARI",
-  "Zay Flowers BAL",
-  "Konata Mumpfield LA",
-  "Justin Herbert LAC"
+  "Jaylen Warren PIT",
+  "Rome Odunze CHI",
+  "Baker Mayfield TB",
+  "Tony Pollard TEN",
+  "Denzel Boston CLE",
+  "Cam Ward TEN",
+  "Rashee Rice KC",
+  "Sam Darnold SEA",
+  "Justin Herbert LAC",
+  "Jameson Williams DET",
+  "Emeka Egbuka TB",
+  "Ollie Gordon II MIA",
+  "Jordan Mason MIN",
+  "Jacory Croskey-Merritt WAS",
+  "Harrison Wallace III ARI",
+  "Kyren Williams LA",
+  "Ja'Kobi Lane BAL",
+  "Spencer Rattler NO",
+  "Derrick Henry BAL",
+  "Woody Marks HOU"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.039,
-   "RB": 0.931,
-   "WR": 1.035,
-   "TE": 0.984,
-   "K": 1.035,
-   "DST": 1.044
+   "QB": 1.041,
+   "RB": 0.927,
+   "WR": 1.037,
+   "TE": 0.977,
+   "K": 1.036,
+   "DST": 1.042
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
@@ -140,10 +140,10 @@
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 186,
-   "1": 89,
+   "0": 202,
+   "1": 76,
    "2": 261,
-   "3": 127,
+   "3": 124,
    "4": 40
   },
   "min_sources": 2
