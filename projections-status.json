@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T19:12:59+00:00",
+ "at": "2026-12-29T20:29:51+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -12,7 +12,7 @@
     "QB": "83",
     "RB": "154",
     "WR": "243",
-    "TE": "145"
+    "TE": "144"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 507,
-   "secs": 3.5,
+   "secs": 3.3,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 431,
-   "secs": 0.5,
+   "secs": 0.9,
    "info": {
     "players": 1072,
     "kept": 431,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 171,
-   "secs": 30.0,
+   "records": 174,
+   "secs": 30.5,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 20
+    "no_projection": 17
    }
   },
   "fp": {
@@ -92,42 +92,42 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Breece Hall NYJ",
-  "Khalil Shakir BUF",
-  "Justin Herbert LAC",
-  "DJ Moore BUF",
-  "Tetairoa McMillan CAR",
+  "Tyler Allgeier ARI",
+  "Carson Beck ARI",
   "Carnell Tate TEN",
-  "Sean Tucker TB",
-  "Woody Marks HOU",
-  "Spencer Rattler NO",
-  "Ja'Kobi Lane BAL",
-  "Anthony Richardson IND",
-  "Jakobi Meyers JAX",
-  "Ollie Gordon II MIA",
-  "Josh Jacobs GB",
-  "C.J. Stroud HOU",
-  "RJ Harvey DEN",
-  "Harrison Wallace III ARI",
-  "Zach Charbonnet SEA",
-  "Antonio Williams WAS",
-  "Ladd McConkey LAC",
-  "Deebo Samuel Sr. SF",
   "Bhayshul Tuten JAX",
-  "Cam Skattebo NYG",
-  "Travis Etienne NO",
-  "Tyrone Tracy Jr. NYG"
+  "Jacoby Brissett BAL",
+  "DJ Moore BUF",
+  "Rico Dowdle PIT",
+  "RJ Harvey DEN",
+  "Kyren Williams LA",
+  "Sam Darnold SEA",
+  "Dylan Sampson CLE",
+  "Woody Marks HOU",
+  "Caleb Douglas MIA",
+  "Bryce Young CAR",
+  "Chase Brown CIN",
+  "Matthew Golden GB",
+  "Konata Mumpfield LA",
+  "Matthew Stafford LA",
+  "Justice Hill BAL",
+  "Denzel Boston CLE",
+  "Jared Goff DET",
+  "Aaron Jones MIN",
+  "Ja'Kobi Lane BAL",
+  "Drew Allar PIT",
+  "Cam Skattebo NYG"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.92,
-   "WR": 1.025,
-   "TE": 0.986,
-   "K": 1.025,
-   "DST": 1.051
+   "QB": 1.03,
+   "RB": 0.93,
+   "WR": 1.023,
+   "TE": 0.985,
+   "K": 1.026,
+   "DST": 1.047
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
@@ -140,11 +140,11 @@
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 206,
-   "1": 67,
-   "2": 264,
-   "3": 126,
-   "4": 40
+   "0": 204,
+   "1": 69,
+   "2": 263,
+   "3": 128,
+   "4": 39
   },
   "min_sources": 2
  },
