@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T23:01:52+00:00",
+ "at": "2026-12-29T00:08:09+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 16,
@@ -10,9 +10,9 @@
    "requests": 4,
    "total_available": {
     "QB": "71",
-    "RB": "142",
-    "WR": "221",
-    "TE": "132"
+    "RB": "141",
+    "WR": "222",
+    "TE": "131"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 473,
-   "secs": 3.5,
+   "records": 461,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 291
+    "injury_flags": 292
    }
   },
   "espn": {
@@ -66,19 +66,19 @@
     "kept": 422,
     "dropped": {
      "pos": 0,
-     "team": 308,
-     "no_week_proj": 341
+     "team": 307,
+     "no_week_proj": 342
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 164,
-   "secs": 39.9,
+   "records": 162,
+   "secs": 38.1,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 27
+    "no_projection": 29
    }
   },
   "fp": {
@@ -92,31 +92,31 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Travis Etienne NO",
-  "Woody Marks HOU",
-  "Shedeur Sanders CLE",
-  "J.J. McCarthy NYG",
-  "Jalen Coker CAR",
-  "Reggie Virgil ARI",
-  "Malik Nabers NYG",
-  "KC Concepcion CLE",
-  "Rome Odunze CHI",
-  "Josh Jacobs GB",
-  "Khalil Shakir BUF",
-  "Juwan Johnson NO",
+  "Emeka Egbuka TB",
+  "Javonte Williams DAL",
   "RJ Harvey DEN",
-  "Jahan Dotson ATL",
-  "Jayden Daniels WAS",
-  "Patrick Mahomes KC",
+  "Juwan Johnson NO",
+  "Jalen Coker CAR",
   "Tanner McKee PHI",
-  "Malik Willis MIA",
-  "Derrick Henry BAL",
-  "Quentin Johnston LAC",
+  "Ted Hurst III TB",
+  "Emanuel Wilson SEA",
+  "Malik Nabers NYG",
   "Luther Burden III CHI",
-  "Ladd McConkey LAC",
+  "Rhamondre Stevenson NE",
   "Pat Bryant DEN",
-  "D'Andre Swift CHI",
-  "Tank Bigsby PHI"
+  "Bo Nix DEN",
+  "Derrick Henry BAL",
+  "Aaron Jones MIN",
+  "Rico Dowdle PIT",
+  "Elic Ayomanor TEN",
+  "Jameson Williams DET",
+  "Reggie Virgil ARI",
+  "Khalil Shakir BUF",
+  "Travis Etienne NO",
+  "Josh Jacobs GB",
+  "Samaje Perine CIN",
+  "Mike Washington Jr. LV",
+  "Jordan Love GB"
  ],
  "fp_unmatched_5plus_count": 88,
  "future": {
@@ -130,34 +130,34 @@
     "espn"
    ],
    "players": 696,
-   "projected": 478
+   "projected": 474
   },
   "nm_scale": {
-   "QB": 1.048,
+   "QB": 1.046,
    "RB": 1.043,
-   "WR": 1.106,
-   "TE": 1.083,
-   "K": 1.039,
-   "DST": 1.027
+   "WR": 1.101,
+   "TE": 1.082,
+   "K": 1.038,
+   "DST": 1.028
   }
  },
  "scorecard": "week 16: 47 pre-kickoff projections saved",
  "consensus": {
-  "used": 413,
-  "fallback": 46,
-  "single_source_blend": 28,
-  "out_by_injury": 131,
-  "no_source_zero": 101,
+  "used": 410,
+  "fallback": 42,
+  "single_source_blend": 24,
+  "out_by_injury": 135,
+  "no_source_zero": 104,
   "added_from_sites": 3,
   "added_4plus": [
    "Joe Mixon SEA RB 4.5",
    "Will Howard PIT QB 14.8"
   ],
   "sources_per_player": {
-   "0": 228,
-   "1": 49,
-   "2": 255,
-   "3": 119,
+   "0": 232,
+   "1": 48,
+   "2": 254,
+   "3": 117,
    "4": 40
   },
   "min_sources": 2
