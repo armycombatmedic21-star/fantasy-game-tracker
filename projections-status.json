@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T12:48:28+00:00",
+ "at": "2026-12-29T19:12:59+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "84",
+    "QB": "83",
     "RB": "154",
-    "WR": "241",
-    "TE": "143"
+    "WR": "243",
+    "TE": "145"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 504,
-   "secs": 3.9,
+   "records": 507,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -59,26 +59,26 @@
   },
   "espn": {
    "ok": true,
-   "records": 432,
-   "secs": 0.6,
+   "records": 431,
+   "secs": 0.5,
    "info": {
     "players": 1072,
-    "kept": 432,
+    "kept": 431,
     "dropped": {
      "pos": 0,
      "team": 310,
-     "no_week_proj": 330
+     "no_week_proj": 331
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 174,
-   "secs": 35.6,
+   "records": 171,
+   "secs": 30.0,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 17
+    "no_projection": 20
    }
   },
   "fp": {
@@ -92,58 +92,58 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jalen Coker CAR",
-  "Luther Burden III CHI",
-  "Kyle McCord MIA",
-  "Jonathan Taylor IND",
-  "Cade Klubnik NYJ",
-  "Denzel Boston CLE",
-  "Jeremiyah Love ARI",
-  "Tetairoa McMillan CAR",
-  "Bhayshul Tuten JAX",
-  "Khalil Shakir BUF",
-  "Emanuel Wilson SEA",
-  "Daniel Jones ATL",
-  "Anthony Richardson IND",
-  "Stefon Diggs WAS",
   "Breece Hall NYJ",
-  "Jordan Mason MIN",
-  "Chris Olave NO",
-  "Quinshon Judkins CLE",
-  "Dylan Sampson CLE",
-  "DK Metcalf PIT",
-  "Tre Tucker LV",
+  "Khalil Shakir BUF",
+  "Justin Herbert LAC",
+  "DJ Moore BUF",
+  "Tetairoa McMillan CAR",
+  "Carnell Tate TEN",
+  "Sean Tucker TB",
+  "Woody Marks HOU",
+  "Spencer Rattler NO",
+  "Ja'Kobi Lane BAL",
+  "Anthony Richardson IND",
+  "Jakobi Meyers JAX",
   "Ollie Gordon II MIA",
-  "Justice Hill BAL",
-  "Jonah Coleman DEN",
-  "Dalton Kincaid BUF"
+  "Josh Jacobs GB",
+  "C.J. Stroud HOU",
+  "RJ Harvey DEN",
+  "Harrison Wallace III ARI",
+  "Zach Charbonnet SEA",
+  "Antonio Williams WAS",
+  "Ladd McConkey LAC",
+  "Deebo Samuel Sr. SF",
+  "Bhayshul Tuten JAX",
+  "Cam Skattebo NYG",
+  "Travis Etienne NO",
+  "Tyrone Tracy Jr. NYG"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.04,
-   "RB": 0.925,
-   "WR": 1.034,
-   "TE": 0.981,
-   "K": 1.037,
-   "DST": 1.041
+   "QB": 1.031,
+   "RB": 0.92,
+   "WR": 1.025,
+   "TE": 0.986,
+   "K": 1.025,
+   "DST": 1.051
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
  "consensus": {
-  "used": 417,
-  "fallback": 52,
-  "single_source_blend": 31,
+  "used": 420,
+  "fallback": 48,
+  "single_source_blend": 28,
   "out_by_injury": 123,
-  "no_source_zero": 111,
+  "no_source_zero": 112,
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 201,
-   "1": 75,
-   "2": 260,
-   "3": 127,
+   "0": 206,
+   "1": 67,
+   "2": 264,
+   "3": 126,
    "4": 40
   },
   "min_sources": 2
