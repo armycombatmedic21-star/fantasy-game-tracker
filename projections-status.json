@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T11:48:13+00:00",
+ "at": "2026-12-29T12:48:28+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 498,
-   "secs": 3.3,
+   "records": 504,
+   "secs": 3.9,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,14 +60,14 @@
   "espn": {
    "ok": true,
    "records": 432,
-   "secs": 0.7,
+   "secs": 0.6,
    "info": {
-    "players": 1071,
+    "players": 1072,
     "kept": 432,
     "dropped": {
      "pos": 0,
      "team": 310,
-     "no_week_proj": 329
+     "no_week_proj": 330
     }
    }
   },
@@ -92,58 +92,58 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Drake London ATL",
-  "Dalton Kincaid BUF",
-  "Samaje Perine CIN",
-  "Ashton Jeanty LV",
-  "Tyler Allgeier ARI",
-  "Jaylen Warren PIT",
-  "Rome Odunze CHI",
-  "Baker Mayfield TB",
-  "Tony Pollard TEN",
+  "Jalen Coker CAR",
+  "Luther Burden III CHI",
+  "Kyle McCord MIA",
+  "Jonathan Taylor IND",
+  "Cade Klubnik NYJ",
   "Denzel Boston CLE",
-  "Cam Ward TEN",
-  "Rashee Rice KC",
-  "Sam Darnold SEA",
-  "Justin Herbert LAC",
-  "Jameson Williams DET",
-  "Emeka Egbuka TB",
-  "Ollie Gordon II MIA",
+  "Jeremiyah Love ARI",
+  "Tetairoa McMillan CAR",
+  "Bhayshul Tuten JAX",
+  "Khalil Shakir BUF",
+  "Emanuel Wilson SEA",
+  "Daniel Jones ATL",
+  "Anthony Richardson IND",
+  "Stefon Diggs WAS",
+  "Breece Hall NYJ",
   "Jordan Mason MIN",
-  "Jacory Croskey-Merritt WAS",
-  "Harrison Wallace III ARI",
-  "Kyren Williams LA",
-  "Ja'Kobi Lane BAL",
-  "Spencer Rattler NO",
-  "Derrick Henry BAL",
-  "Woody Marks HOU"
+  "Chris Olave NO",
+  "Quinshon Judkins CLE",
+  "Dylan Sampson CLE",
+  "DK Metcalf PIT",
+  "Tre Tucker LV",
+  "Ollie Gordon II MIA",
+  "Justice Hill BAL",
+  "Jonah Coleman DEN",
+  "Dalton Kincaid BUF"
  ],
- "fp_unmatched_5plus_count": 91,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.041,
-   "RB": 0.927,
-   "WR": 1.037,
-   "TE": 0.977,
-   "K": 1.036,
-   "DST": 1.042
+   "QB": 1.04,
+   "RB": 0.925,
+   "WR": 1.034,
+   "TE": 0.981,
+   "K": 1.037,
+   "DST": 1.041
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
  "consensus": {
   "used": 417,
-  "fallback": 51,
-  "single_source_blend": 30,
-  "out_by_injury": 124,
+  "fallback": 52,
+  "single_source_blend": 31,
+  "out_by_injury": 123,
   "no_source_zero": 111,
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 202,
-   "1": 76,
-   "2": 261,
-   "3": 124,
+   "0": 201,
+   "1": 75,
+   "2": 260,
+   "3": 127,
    "4": 40
   },
   "min_sources": 2
