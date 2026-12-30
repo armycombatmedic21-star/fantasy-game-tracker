@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T20:29:51+00:00",
+ "at": "2026-12-30T11:48:18+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -9,10 +9,10 @@
    "source": "api",
    "requests": 4,
    "total_available": {
-    "QB": "83",
+    "QB": "84",
     "RB": "154",
     "WR": "243",
-    "TE": "144"
+    "TE": "143"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 507,
+   "records": 505,
    "secs": 3.3,
    "info": {
     "QB": 354,
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 296
+    "injury_flags": 250
    }
   },
   "espn": {
    "ok": true,
    "records": 431,
-   "secs": 0.9,
+   "secs": 0.6,
    "info": {
     "players": 1072,
     "kept": 431,
     "dropped": {
      "pos": 0,
-     "team": 310,
-     "no_week_proj": 331
+     "team": 311,
+     "no_week_proj": 330
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 174,
-   "secs": 30.5,
+   "secs": 38.3,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,58 +92,58 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Tyler Allgeier ARI",
-  "Carson Beck ARI",
-  "Carnell Tate TEN",
-  "Bhayshul Tuten JAX",
-  "Jacoby Brissett BAL",
-  "DJ Moore BUF",
-  "Rico Dowdle PIT",
-  "RJ Harvey DEN",
-  "Kyren Williams LA",
-  "Sam Darnold SEA",
-  "Dylan Sampson CLE",
-  "Woody Marks HOU",
-  "Caleb Douglas MIA",
-  "Bryce Young CAR",
+  "Tetairoa McMillan CAR",
   "Chase Brown CIN",
-  "Matthew Golden GB",
-  "Konata Mumpfield LA",
-  "Matthew Stafford LA",
-  "Justice Hill BAL",
-  "Denzel Boston CLE",
-  "Jared Goff DET",
-  "Aaron Jones MIN",
-  "Ja'Kobi Lane BAL",
-  "Drew Allar PIT",
-  "Cam Skattebo NYG"
+  "Daniel Jones ATL",
+  "Josh Jacobs GB",
+  "Ladd McConkey LAC",
+  "Luther Burden III CHI",
+  "KC Concepcion CLE",
+  "Deebo Samuel Sr. SF",
+  "Jakobi Meyers JAX",
+  "Jacoby Brissett BAL",
+  "Justin Herbert LAC",
+  "Jordan Love GB",
+  "Geno Smith NYJ",
+  "Cam Skattebo NYG",
+  "Ashton Jeanty LV",
+  "Drake London ATL",
+  "Jameson Williams DET",
+  "DeVonta Smith PHI",
+  "Reggie Virgil ARI",
+  "Nico Collins HOU",
+  "Bhayshul Tuten JAX",
+  "Samaje Perine CIN",
+  "Derrick Henry BAL",
+  "Antonio Williams WAS",
+  "Tommy DeVito NE"
  ],
- "fp_unmatched_5plus_count": 89,
+ "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.93,
-   "WR": 1.023,
-   "TE": 0.985,
-   "K": 1.026,
-   "DST": 1.047
+   "QB": 1.033,
+   "RB": 0.925,
+   "WR": 1.026,
+   "TE": 0.987,
+   "K": 1.024,
+   "DST": 1.049
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
  "consensus": {
-  "used": 420,
-  "fallback": 48,
-  "single_source_blend": 28,
-  "out_by_injury": 123,
-  "no_source_zero": 112,
+  "used": 429,
+  "fallback": 65,
+  "single_source_blend": 42,
+  "out_by_injury": 90,
+  "no_source_zero": 119,
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 204,
-   "1": 69,
-   "2": 263,
-   "3": 128,
+   "0": 205,
+   "1": 68,
+   "2": 264,
+   "3": 127,
    "4": 39
   },
   "min_sources": 2
