@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T11:48:18+00:00",
+ "at": "2026-12-30T12:48:10+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 505,
-   "secs": 3.3,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 431,
-   "secs": 0.6,
+   "secs": 0.5,
    "info": {
     "players": 1072,
     "kept": 431,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 174,
-   "secs": 38.3,
+   "records": 173,
+   "secs": 37.7,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 17
+    "no_projection": 18
    }
   },
   "fp": {
@@ -92,42 +92,42 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Tetairoa McMillan CAR",
-  "Chase Brown CIN",
-  "Daniel Jones ATL",
-  "Josh Jacobs GB",
-  "Ladd McConkey LAC",
-  "Luther Burden III CHI",
-  "KC Concepcion CLE",
-  "Deebo Samuel Sr. SF",
-  "Jakobi Meyers JAX",
-  "Jacoby Brissett BAL",
   "Justin Herbert LAC",
-  "Jordan Love GB",
-  "Geno Smith NYJ",
-  "Cam Skattebo NYG",
-  "Ashton Jeanty LV",
+  "Aaron Jones MIN",
+  "Mike Evans SF",
+  "Cam Ward TEN",
+  "Chase Brown CIN",
+  "Omarion Hampton LAC",
+  "Cade Klubnik NYJ",
+  "DJ Moore BUF",
+  "Jeremiyah Love ARI",
+  "Jalen Coker CAR",
+  "Tony Pollard TEN",
+  "Jakobi Meyers JAX",
+  "Jacory Croskey-Merritt WAS",
+  "Matthew Stafford LA",
+  "Jacoby Brissett BAL",
+  "Tyler Allgeier ARI",
   "Drake London ATL",
-  "Jameson Williams DET",
-  "DeVonta Smith PHI",
-  "Reggie Virgil ARI",
-  "Nico Collins HOU",
-  "Bhayshul Tuten JAX",
-  "Samaje Perine CIN",
-  "Derrick Henry BAL",
-  "Antonio Williams WAS",
-  "Tommy DeVito NE"
+  "Caleb Douglas MIA",
+  "Anthony Richardson IND",
+  "Kyren Williams LA",
+  "Konata Mumpfield LA",
+  "Matthew Golden GB",
+  "Rhamondre Stevenson NE",
+  "Breece Hall NYJ",
+  "Jayden Daniels WAS"
  ],
  "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.033,
-   "RB": 0.925,
-   "WR": 1.026,
-   "TE": 0.987,
-   "K": 1.024,
-   "DST": 1.049
+   "QB": 1.032,
+   "RB": 0.923,
+   "WR": 1.02,
+   "TE": 0.99,
+   "K": 1.026,
+   "DST": 1.047
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
@@ -140,8 +140,8 @@
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 205,
-   "1": 68,
+   "0": 206,
+   "1": 67,
    "2": 264,
    "3": 127,
    "4": 39
