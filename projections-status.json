@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T19:03:52+00:00",
+ "at": "2026-12-31T20:16:37+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 502,
-   "secs": 3.4,
+   "secs": 3.2,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 262
+    "injury_flags": 263
    }
   },
   "espn": {
@@ -92,41 +92,41 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Justin Herbert LAC",
-  "Jalen Coker CAR",
-  "Travis Etienne NO",
-  "Jonathan Taylor IND",
-  "Bryce Young CAR",
-  "Zach Charbonnet SEA",
-  "Braelon Allen NYJ",
-  "Sam Darnold SEA",
-  "Carnell Tate TEN",
-  "Pat Bryant DEN",
-  "Harrison Wallace III ARI",
-  "Anthony Richardson IND",
-  "Javonte Williams DAL",
   "Rhamondre Stevenson NE",
-  "Tommy DeVito NE",
+  "Carnell Tate TEN",
+  "Caleb Douglas MIA",
+  "Rome Odunze CHI",
+  "Derrick Henry BAL",
+  "Tre Tucker LV",
+  "Omarion Hampton LAC",
+  "DK Metcalf PIT",
+  "Aaron Jones MIN",
+  "Travis Etienne NO",
+  "Dylan Sampson CLE",
   "Ollie Gordon II MIA",
+  "Tetairoa McMillan CAR",
+  "DJ Moore BUF",
+  "Bo Nix DEN",
   "Jared Goff DET",
-  "Tony Pollard TEN",
-  "Tanner McKee PHI",
+  "Spencer Rattler NO",
   "Deebo Samuel Sr. SF",
-  "Breece Hall NYJ",
-  "Emeka Egbuka TB",
-  "Mike Evans SF",
-  "Reggie Virgil ARI",
-  "Derrick Henry BAL"
+  "Cade Klubnik NYJ",
+  "Jameson Williams DET",
+  "DeVonta Smith PHI",
+  "Audric Estime NO",
+  "Tanner McKee PHI",
+  "Konata Mumpfield LA",
+  "Jalen Coker CAR"
  ],
  "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.029,
+   "QB": 1.026,
    "RB": 0.933,
    "WR": 1.019,
    "TE": 0.97,
-   "K": 1.026,
+   "K": 1.027,
    "DST": 1.045
   }
  },
