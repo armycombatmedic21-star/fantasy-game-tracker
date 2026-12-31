@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T01:59:01+00:00",
+ "at": "2026-12-31T11:48:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 502,
-   "secs": 3.8,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 431,
-   "secs": 0.5,
+   "secs": 0.6,
    "info": {
     "players": 1072,
     "kept": 431,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 172,
-   "secs": 34.4,
+   "secs": 31.0,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,42 +92,42 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Derrick Henry BAL",
-  "Rome Odunze CHI",
-  "Bryce Young CAR",
+  "Jacoby Brissett BAL",
   "Bo Nix DEN",
-  "Sam Darnold SEA",
-  "Tony Pollard TEN",
-  "Chris Olave NO",
-  "Tre Tucker LV",
-  "Pat Bryant DEN",
-  "Jaylen Warren PIT",
   "Chase Brown CIN",
-  "Jeremiyah Love ARI",
-  "Tanner McKee PHI",
-  "Drew Allar PIT",
-  "Mike Evans SF",
-  "Bhayshul Tuten JAX",
+  "Ollie Gordon II MIA",
+  "Kirk Cousins MIN",
   "Tyrone Tracy Jr. NYG",
-  "Emanuel Wilson SEA",
-  "Jayden Daniels WAS",
-  "Anthony Richardson IND",
+  "Josh Jacobs GB",
+  "Garrett Wilson NYJ",
+  "Justice Hill BAL",
   "Stefon Diggs WAS",
-  "Daniel Jones ATL",
+  "Caleb Douglas MIA",
+  "Omarion Hampton LAC",
   "Rashee Rice KC",
-  "Baker Mayfield TB",
-  "Jakobi Meyers JAX"
+  "Tommy DeVito NE",
+  "Nico Collins HOU",
+  "Audric Estime NO",
+  "Ladd McConkey LAC",
+  "Anthony Richardson IND",
+  "KC Concepcion CLE",
+  "Bhayshul Tuten JAX",
+  "Jordan Addison MIN",
+  "Daniel Jones ATL",
+  "Denzel Boston CLE",
+  "Tre Tucker LV",
+  "Mike Evans SF"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 89,
  "future": {
   "added_for_future": [],
   "nm_scale": {
    "QB": 1.027,
-   "RB": 0.933,
-   "WR": 1.022,
-   "TE": 0.971,
+   "RB": 0.934,
+   "WR": 1.024,
+   "TE": 0.969,
    "K": 1.027,
-   "DST": 1.043
+   "DST": 1.042
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
