@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T21:48:13+00:00",
+ "at": "2026-12-31T01:59:01+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -12,7 +12,7 @@
     "QB": "84",
     "RB": "154",
     "WR": "242",
-    "TE": "142"
+    "TE": "143"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 502,
-   "secs": 3.2,
+   "secs": 3.8,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,7 +54,7 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 254
+    "injury_flags": 261
    }
   },
   "espn": {
@@ -66,19 +66,19 @@
     "kept": 431,
     "dropped": {
      "pos": 0,
-     "team": 311,
-     "no_week_proj": 330
+     "team": 313,
+     "no_week_proj": 328
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 173,
-   "secs": 31.7,
+   "records": 172,
+   "secs": 34.4,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 18
+    "no_projection": 19
    }
   },
   "fp": {
@@ -92,42 +92,42 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jacory Croskey-Merritt WAS",
-  "Braelon Allen NYJ",
-  "Sam Darnold SEA",
-  "Cam Ward TEN",
-  "Bryce Young CAR",
-  "DK Metcalf PIT",
-  "Jayden Daniels WAS",
-  "Emeka Egbuka TB",
-  "Chase Brown CIN",
-  "Dylan Sampson CLE",
-  "Javonte Williams DAL",
-  "Tyrone Tracy Jr. NYG",
-  "Rome Odunze CHI",
-  "Tyler Allgeier ARI",
-  "Audric Estime NO",
-  "Aaron Jones MIN",
-  "Jakobi Meyers JAX",
-  "Jacoby Brissett BAL",
-  "Caleb Douglas MIA",
-  "Rashee Rice KC",
-  "Daniel Jones ATL",
-  "Ladd McConkey LAC",
   "Derrick Henry BAL",
-  "Kirk Cousins MIN",
-  "Carson Beck ARI"
+  "Rome Odunze CHI",
+  "Bryce Young CAR",
+  "Bo Nix DEN",
+  "Sam Darnold SEA",
+  "Tony Pollard TEN",
+  "Chris Olave NO",
+  "Tre Tucker LV",
+  "Pat Bryant DEN",
+  "Jaylen Warren PIT",
+  "Chase Brown CIN",
+  "Jeremiyah Love ARI",
+  "Tanner McKee PHI",
+  "Drew Allar PIT",
+  "Mike Evans SF",
+  "Bhayshul Tuten JAX",
+  "Tyrone Tracy Jr. NYG",
+  "Emanuel Wilson SEA",
+  "Jayden Daniels WAS",
+  "Anthony Richardson IND",
+  "Stefon Diggs WAS",
+  "Daniel Jones ATL",
+  "Rashee Rice KC",
+  "Baker Mayfield TB",
+  "Jakobi Meyers JAX"
  ],
  "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.028,
-   "RB": 0.934,
-   "WR": 1.018,
-   "TE": 0.972,
-   "K": 1.026,
-   "DST": 1.046
+   "QB": 1.027,
+   "RB": 0.933,
+   "WR": 1.022,
+   "TE": 0.971,
+   "K": 1.027,
+   "DST": 1.043
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
@@ -140,8 +140,8 @@
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 206,
-   "1": 68,
+   "0": 207,
+   "1": 67,
    "2": 265,
    "3": 125,
    "4": 39
