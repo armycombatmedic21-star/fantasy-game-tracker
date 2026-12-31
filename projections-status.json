@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T20:16:37+00:00",
+ "at": "2026-12-31T21:48:10+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 502,
-   "secs": 3.2,
+   "records": 500,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 171,
-   "secs": 28.7,
+   "records": 170,
+   "secs": 28.4,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 20
+    "no_projection": 21
    }
   },
   "fp": {
@@ -92,58 +92,58 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Rhamondre Stevenson NE",
-  "Carnell Tate TEN",
-  "Caleb Douglas MIA",
-  "Rome Odunze CHI",
-  "Derrick Henry BAL",
-  "Tre Tucker LV",
-  "Omarion Hampton LAC",
-  "DK Metcalf PIT",
-  "Aaron Jones MIN",
-  "Travis Etienne NO",
-  "Dylan Sampson CLE",
-  "Ollie Gordon II MIA",
-  "Tetairoa McMillan CAR",
-  "DJ Moore BUF",
-  "Bo Nix DEN",
-  "Jared Goff DET",
-  "Spencer Rattler NO",
-  "Deebo Samuel Sr. SF",
-  "Cade Klubnik NYJ",
+  "Jaylen Warren PIT",
+  "Jonathan Taylor IND",
   "Jameson Williams DET",
-  "DeVonta Smith PHI",
-  "Audric Estime NO",
+  "Cam Skattebo NYG",
+  "DJ Moore BUF",
+  "Jordan Love GB",
   "Tanner McKee PHI",
-  "Konata Mumpfield LA",
-  "Jalen Coker CAR"
+  "Spencer Rattler NO",
+  "Antonio Williams WAS",
+  "Kyren Williams LA",
+  "Denzel Boston CLE",
+  "Zach Charbonnet SEA",
+  "Rashee Rice KC",
+  "Garrett Wilson NYJ",
+  "Rhamondre Stevenson NE",
+  "Matthew Golden GB",
+  "Quinshon Judkins CLE",
+  "Parker Washington JAX",
+  "Emanuel Wilson SEA",
+  "Travis Etienne NO",
+  "Geno Smith NYJ",
+  "C.J. Stroud HOU",
+  "Cade Klubnik NYJ",
+  "Jalen Coker CAR",
+  "Reggie Virgil ARI"
  ],
  "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.026,
+   "QB": 1.028,
    "RB": 0.933,
-   "WR": 1.019,
-   "TE": 0.97,
-   "K": 1.027,
+   "WR": 1.015,
+   "TE": 0.969,
+   "K": 1.028,
    "DST": 1.045
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
  "consensus": {
-  "used": 427,
+  "used": 425,
   "fallback": 65,
   "single_source_blend": 42,
-  "out_by_injury": 93,
+  "out_by_injury": 95,
   "no_source_zero": 118,
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
    "0": 207,
-   "1": 68,
-   "2": 264,
-   "3": 125,
+   "1": 70,
+   "2": 263,
+   "3": 124,
    "4": 39
   },
   "min_sources": 2
