@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T00:08:13+00:00",
+ "at": "2027-01-01T02:12:28+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 500,
-   "secs": 3.4,
+   "records": 498,
+   "secs": 3.8,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 266
+    "injury_flags": 265
    }
   },
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.5,
+   "secs": 0.7,
    "info": {
     "players": 1072,
     "kept": 427,
     "dropped": {
      "pos": 0,
-     "team": 313,
-     "no_week_proj": 332
+     "team": 312,
+     "no_week_proj": 333
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 170,
-   "secs": 32.9,
+   "records": 169,
+   "secs": 38.0,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 21
+    "no_projection": 22
    }
   },
   "fp": {
@@ -92,58 +92,60 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jayden Daniels WAS",
-  "Nico Collins HOU",
-  "Chase Brown CIN",
-  "Sam Darnold SEA",
-  "Ollie Gordon II MIA",
-  "Ladd McConkey LAC",
-  "Zach Charbonnet SEA",
-  "Jonathan Taylor IND",
-  "Tyler Allgeier ARI",
-  "Drake London ATL",
-  "Rashee Rice KC",
-  "Derrick Henry BAL",
-  "Geno Smith NYJ",
-  "Kyren Williams LA",
-  "Woody Marks HOU",
-  "Kaelon Black SF",
-  "Jalen Coker CAR",
-  "C.J. Stroud HOU",
-  "Parker Washington JAX",
+  "Tommy DeVito NE",
+  "Aaron Jones MIN",
+  "Rico Dowdle PIT",
   "Antonio Williams WAS",
-  "Rome Odunze CHI",
-  "Malik Nabers NYG",
-  "Jeremiyah Love ARI",
-  "Jameson Williams DET",
-  "Cade Klubnik NYJ"
+  "C.J. Stroud HOU",
+  "Zach Charbonnet SEA",
+  "Drew Allar PIT",
+  "Cade Klubnik NYJ",
+  "Braelon Allen NYJ",
+  "Tony Pollard TEN",
+  "Audric Estime NO",
+  "Ja'Kobi Lane BAL",
+  "Tanner McKee PHI",
+  "Justin Herbert LAC",
+  "Khalil Shakir BUF",
+  "Tyrone Tracy Jr. NYG",
+  "DeVonta Smith PHI",
+  "Jacoby Brissett BAL",
+  "Harrison Wallace III ARI",
+  "Mike Evans SF",
+  "Justice Hill BAL",
+  "Bhayshul Tuten JAX",
+  "DK Metcalf PIT",
+  "Matthew Stafford LA",
+  "Caleb Douglas MIA"
  ],
- "fp_unmatched_5plus_count": 91,
+ "fp_unmatched_5plus_count": 92,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.026,
-   "RB": 0.941,
-   "WR": 1.013,
-   "TE": 0.972,
+   "QB": 1.03,
+   "RB": 0.951,
+   "WR": 1.018,
+   "TE": 0.975,
    "K": 1.027,
-   "DST": 1.047
+   "DST": 1.044
   }
  },
- "scorecard": "week 17: 705 pre-kickoff projections saved",
+ "scorecard": "week 17: 662 pre-kickoff projections saved",
  "consensus": {
-  "used": 426,
-  "fallback": 64,
-  "single_source_blend": 41,
+  "used": 425,
+  "fallback": 65,
+  "single_source_blend": 42,
   "out_by_injury": 95,
   "no_source_zero": 118,
   "added_from_sites": 2,
-  "added_4plus": [],
+  "added_4plus": [
+   "Chigoziem Okonkwo WAS TE 4.1"
+  ],
   "sources_per_player": {
    "0": 210,
-   "1": 66,
+   "1": 67,
    "2": 264,
-   "3": 125,
+   "3": 124,
    "4": 38
   },
   "min_sources": 2
