@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T21:48:10+00:00",
+ "at": "2027-01-01T00:08:13+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -12,7 +12,7 @@
     "QB": "84",
     "RB": "154",
     "WR": "242",
-    "TE": "143"
+    "TE": "144"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
    "stat_keys": [
@@ -54,27 +54,27 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 263
+    "injury_flags": 266
    }
   },
   "espn": {
    "ok": true,
-   "records": 430,
+   "records": 427,
    "secs": 0.5,
    "info": {
     "players": 1072,
-    "kept": 430,
+    "kept": 427,
     "dropped": {
      "pos": 0,
      "team": 313,
-     "no_week_proj": 329
+     "no_week_proj": 332
     }
    }
   },
   "cbs": {
    "ok": true,
    "records": 170,
-   "secs": 28.4,
+   "secs": 32.9,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,59 +92,59 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Jaylen Warren PIT",
-  "Jonathan Taylor IND",
-  "Jameson Williams DET",
-  "Cam Skattebo NYG",
-  "DJ Moore BUF",
-  "Jordan Love GB",
-  "Tanner McKee PHI",
-  "Spencer Rattler NO",
-  "Antonio Williams WAS",
-  "Kyren Williams LA",
-  "Denzel Boston CLE",
+  "Jayden Daniels WAS",
+  "Nico Collins HOU",
+  "Chase Brown CIN",
+  "Sam Darnold SEA",
+  "Ollie Gordon II MIA",
+  "Ladd McConkey LAC",
   "Zach Charbonnet SEA",
+  "Jonathan Taylor IND",
+  "Tyler Allgeier ARI",
+  "Drake London ATL",
   "Rashee Rice KC",
-  "Garrett Wilson NYJ",
-  "Rhamondre Stevenson NE",
-  "Matthew Golden GB",
-  "Quinshon Judkins CLE",
-  "Parker Washington JAX",
-  "Emanuel Wilson SEA",
-  "Travis Etienne NO",
+  "Derrick Henry BAL",
   "Geno Smith NYJ",
-  "C.J. Stroud HOU",
-  "Cade Klubnik NYJ",
+  "Kyren Williams LA",
+  "Woody Marks HOU",
+  "Kaelon Black SF",
   "Jalen Coker CAR",
-  "Reggie Virgil ARI"
+  "C.J. Stroud HOU",
+  "Parker Washington JAX",
+  "Antonio Williams WAS",
+  "Rome Odunze CHI",
+  "Malik Nabers NYG",
+  "Jeremiyah Love ARI",
+  "Jameson Williams DET",
+  "Cade Klubnik NYJ"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.028,
-   "RB": 0.933,
-   "WR": 1.015,
-   "TE": 0.969,
-   "K": 1.028,
-   "DST": 1.045
+   "QB": 1.026,
+   "RB": 0.941,
+   "WR": 1.013,
+   "TE": 0.972,
+   "K": 1.027,
+   "DST": 1.047
   }
  },
  "scorecard": "week 17: 705 pre-kickoff projections saved",
  "consensus": {
-  "used": 425,
-  "fallback": 65,
-  "single_source_blend": 42,
+  "used": 426,
+  "fallback": 64,
+  "single_source_blend": 41,
   "out_by_injury": 95,
   "no_source_zero": 118,
   "added_from_sites": 2,
   "added_4plus": [],
   "sources_per_player": {
-   "0": 207,
-   "1": 70,
-   "2": 263,
-   "3": 124,
-   "4": 39
+   "0": 210,
+   "1": 66,
+   "2": 264,
+   "3": 125,
+   "4": 38
   },
   "min_sources": 2
  },
