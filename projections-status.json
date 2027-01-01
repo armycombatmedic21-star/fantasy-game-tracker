@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T19:04:42+00:00",
+ "at": "2027-01-01T20:33:10+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -11,7 +11,7 @@
    "total_available": {
     "QB": "84",
     "RB": "154",
-    "WR": "242",
+    "WR": "244",
     "TE": "144"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,7 +45,7 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 490,
+   "records": 488,
    "secs": 3.4,
    "info": {
     "QB": 354,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 263
+    "injury_flags": 262
    }
   },
   "espn": {
    "ok": true,
    "records": 429,
-   "secs": 0.4,
+   "secs": 0.8,
    "info": {
     "players": 1072,
     "kept": 429,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 168,
-   "secs": 30.6,
+   "records": 167,
+   "secs": 39.0,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 23
+    "no_projection": 24
    }
   },
   "fp": {
@@ -92,50 +92,50 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Kyren Williams LA",
-  "DJ Moore BUF",
-  "Omarion Hampton LAC",
-  "Carson Beck ARI",
-  "Aaron Jones MIN",
-  "Tanner McKee PHI",
-  "Rhamondre Stevenson NE",
-  "Garrett Wilson NYJ",
-  "Breece Hall NYJ",
-  "Bhayshul Tuten JAX",
-  "Drew Allar PIT",
-  "Quinshon Judkins CLE",
-  "Rome Odunze CHI",
+  "KC Concepcion CLE",
+  "Jared Goff DET",
+  "Jacoby Brissett BAL",
+  "Chase Brown CIN",
+  "Jeremiyah Love ARI",
+  "Daniel Jones ATL",
   "DK Metcalf PIT",
-  "Jonathan Taylor IND",
+  "Sam Darnold SEA",
   "Keenan Allen SF",
+  "Justice Hill BAL",
+  "Pat Bryant DEN",
+  "CeeDee Lamb DAL",
+  "Jonathan Taylor IND",
   "Nico Collins HOU",
-  "Braelon Allen NYJ",
+  "Carson Beck ARI",
+  "Tre Tucker LV",
+  "Anthony Richardson IND",
+  "Emanuel Wilson SEA",
+  "Quinshon Judkins CLE",
+  "Samaje Perine CIN",
+  "Kaelon Black SF",
+  "Caleb Douglas MIA",
   "Rico Dowdle PIT",
-  "Ollie Gordon II MIA",
-  "Konata Mumpfield LA",
-  "Denzel Boston CLE",
-  "Drake London ATL",
-  "Ryan Flournoy DAL",
-  "Justin Herbert LAC"
+  "Malik Nabers NYG",
+  "Bhayshul Tuten JAX"
  ],
- "fp_unmatched_5plus_count": 91,
+ "fp_unmatched_5plus_count": 92,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.031,
-   "RB": 0.954,
-   "WR": 1.045,
-   "TE": 0.987,
-   "K": 1.027,
-   "DST": 1.046
+   "QB": 1.033,
+   "RB": 0.952,
+   "WR": 1.039,
+   "TE": 1.002,
+   "K": 1.029,
+   "DST": 1.044
   }
  },
  "scorecard": "week 17: 663 pre-kickoff projections saved",
  "consensus": {
-  "used": 424,
-  "fallback": 61,
-  "single_source_blend": 39,
-  "out_by_injury": 100,
+  "used": 420,
+  "fallback": 62,
+  "single_source_blend": 40,
+  "out_by_injury": 103,
   "no_source_zero": 118,
   "added_from_sites": 3,
   "added_4plus": [
@@ -143,10 +143,10 @@
   ],
   "sources_per_player": {
    "0": 213,
-   "1": 65,
-   "2": 267,
-   "3": 120,
-   "4": 38
+   "1": 69,
+   "2": 263,
+   "3": 119,
+   "4": 39
   },
   "min_sources": 2
  },
