@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T20:33:10+00:00",
+ "at": "2027-01-01T21:48:05+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 488,
-   "secs": 3.4,
+   "secs": 3.5,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,13 +54,13 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 262
+    "injury_flags": 258
    }
   },
   "espn": {
    "ok": true,
    "records": 429,
-   "secs": 0.8,
+   "secs": 0.5,
    "info": {
     "players": 1072,
     "kept": 429,
@@ -73,12 +73,12 @@
   },
   "cbs": {
    "ok": true,
-   "records": 167,
-   "secs": 39.0,
+   "records": 165,
+   "secs": 32.6,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 24
+    "no_projection": 26
    }
   },
   "fp": {
@@ -92,59 +92,59 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "KC Concepcion CLE",
-  "Jared Goff DET",
-  "Jacoby Brissett BAL",
-  "Chase Brown CIN",
-  "Jeremiyah Love ARI",
-  "Daniel Jones ATL",
-  "DK Metcalf PIT",
-  "Sam Darnold SEA",
   "Keenan Allen SF",
+  "Elic Ayomanor TEN",
+  "Derrick Henry BAL",
+  "Kirk Cousins MIN",
+  "Deebo Samuel Sr. SF",
+  "C.J. Stroud HOU",
+  "Chase Brown CIN",
   "Justice Hill BAL",
-  "Pat Bryant DEN",
-  "CeeDee Lamb DAL",
-  "Jonathan Taylor IND",
-  "Nico Collins HOU",
-  "Carson Beck ARI",
-  "Tre Tucker LV",
-  "Anthony Richardson IND",
-  "Emanuel Wilson SEA",
-  "Quinshon Judkins CLE",
-  "Samaje Perine CIN",
-  "Kaelon Black SF",
-  "Caleb Douglas MIA",
-  "Rico Dowdle PIT",
+  "Bhayshul Tuten JAX",
+  "Rashee Rice KC",
+  "Sam Darnold SEA",
+  "Jacoby Brissett BAL",
+  "Daniel Jones ATL",
   "Malik Nabers NYG",
-  "Bhayshul Tuten JAX"
+  "KC Concepcion CLE",
+  "Jakobi Meyers JAX",
+  "Josh Jacobs GB",
+  "Omarion Hampton LAC",
+  "Mike Evans SF",
+  "Tetairoa McMillan CAR",
+  "Rhamondre Stevenson NE",
+  "Rico Dowdle PIT",
+  "Aaron Jones MIN",
+  "Geno Smith NYJ",
+  "Jeremiyah Love ARI"
  ],
- "fp_unmatched_5plus_count": 92,
+ "fp_unmatched_5plus_count": 90,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.033,
-   "RB": 0.952,
-   "WR": 1.039,
-   "TE": 1.002,
-   "K": 1.029,
+   "QB": 1.03,
+   "RB": 0.95,
+   "WR": 1.04,
+   "TE": 0.998,
+   "K": 1.026,
    "DST": 1.044
   }
  },
  "scorecard": "week 17: 663 pre-kickoff projections saved",
  "consensus": {
   "used": 420,
-  "fallback": 62,
-  "single_source_blend": 40,
+  "fallback": 61,
+  "single_source_blend": 39,
   "out_by_injury": 103,
-  "no_source_zero": 118,
+  "no_source_zero": 119,
   "added_from_sites": 3,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.1"
   ],
   "sources_per_player": {
-   "0": 213,
+   "0": 214,
    "1": 69,
-   "2": 263,
+   "2": 262,
    "3": 119,
    "4": 39
   },
