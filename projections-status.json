@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T02:12:28+00:00",
+ "at": "2027-01-01T06:32:30+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 498,
-   "secs": 3.8,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.7,
+   "secs": 0.6,
    "info": {
     "players": 1072,
     "kept": 427,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 169,
-   "secs": 38.0,
+   "secs": 29.4,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,61 +92,61 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Tommy DeVito NE",
-  "Aaron Jones MIN",
+  "Bo Nix DEN",
+  "Chase Brown CIN",
+  "Nico Collins HOU",
+  "Denzel Boston CLE",
+  "Jared Goff DET",
+  "Jordan Love GB",
+  "Jordan Mason MIN",
   "Rico Dowdle PIT",
-  "Antonio Williams WAS",
-  "C.J. Stroud HOU",
-  "Zach Charbonnet SEA",
-  "Drew Allar PIT",
-  "Cade Klubnik NYJ",
-  "Braelon Allen NYJ",
-  "Tony Pollard TEN",
-  "Audric Estime NO",
-  "Ja'Kobi Lane BAL",
-  "Tanner McKee PHI",
-  "Justin Herbert LAC",
-  "Khalil Shakir BUF",
+  "DJ Moore BUF",
   "Tyrone Tracy Jr. NYG",
-  "DeVonta Smith PHI",
-  "Jacoby Brissett BAL",
+  "Cam Skattebo NYG",
+  "Jalen Coker CAR",
+  "Reggie Virgil ARI",
   "Harrison Wallace III ARI",
-  "Mike Evans SF",
-  "Justice Hill BAL",
-  "Bhayshul Tuten JAX",
-  "DK Metcalf PIT",
-  "Matthew Stafford LA",
-  "Caleb Douglas MIA"
+  "Breece Hall NYJ",
+  "Keenan Allen SF",
+  "Jeremiyah Love ARI",
+  "Malik Nabers NYG",
+  "Braelon Allen NYJ",
+  "Audric Estime NO",
+  "Emeka Egbuka TB",
+  "Ladd McConkey LAC",
+  "Cam Ward TEN",
+  "Parker Washington JAX",
+  "Jakobi Meyers JAX"
  ],
- "fp_unmatched_5plus_count": 92,
+ "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.951,
-   "WR": 1.018,
-   "TE": 0.975,
-   "K": 1.027,
-   "DST": 1.044
+   "QB": 1.029,
+   "RB": 0.949,
+   "WR": 1.017,
+   "TE": 0.973,
+   "K": 1.025,
+   "DST": 1.045
   }
  },
  "scorecard": "week 17: 662 pre-kickoff projections saved",
  "consensus": {
   "used": 425,
-  "fallback": 65,
-  "single_source_blend": 42,
+  "fallback": 64,
+  "single_source_blend": 41,
   "out_by_injury": 95,
-  "no_source_zero": 118,
+  "no_source_zero": 119,
   "added_from_sites": 2,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.1"
   ],
   "sources_per_player": {
-   "0": 210,
-   "1": 67,
+   "0": 211,
+   "1": 66,
    "2": 264,
-   "3": 124,
-   "4": 38
+   "3": 123,
+   "4": 39
   },
   "min_sources": 2
  },
