@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T11:48:07+00:00",
+ "at": "2027-01-01T12:48:17+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -46,7 +46,7 @@
   "sleeper": {
    "ok": true,
    "records": 498,
-   "secs": 3.3,
+   "secs": 3.6,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -60,7 +60,7 @@
   "espn": {
    "ok": true,
    "records": 427,
-   "secs": 0.4,
+   "secs": 0.6,
    "info": {
     "players": 1072,
     "kept": 427,
@@ -74,7 +74,7 @@
   "cbs": {
    "ok": true,
    "records": 169,
-   "secs": 29.7,
+   "secs": 35.8,
    "info": {
     "rostered": 191,
     "calls": 5,
@@ -92,42 +92,42 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Konata Mumpfield LA",
-  "Rhamondre Stevenson NE",
-  "Jordan Mason MIN",
-  "Malik Nabers NYG",
-  "Geno Smith NYJ",
-  "Pat Bryant DEN",
+  "Cam Skattebo NYG",
+  "Audric Estime NO",
+  "Woody Marks HOU",
+  "Kyren Williams LA",
   "Mike Evans SF",
-  "Travis Etienne NO",
-  "Harrison Wallace III ARI",
-  "Carson Beck ARI",
-  "Jacory Croskey-Merritt WAS",
-  "Samaje Perine CIN",
-  "Baker Mayfield TB",
-  "Spencer Rattler NO",
-  "Justin Herbert LAC",
+  "Luther Burden III CHI",
+  "DJ Moore BUF",
   "Jalen Coker CAR",
-  "Rome Odunze CHI",
-  "Bryce Young CAR",
-  "Cade Klubnik NYJ",
-  "Drew Allar PIT",
-  "Tyler Allgeier ARI",
-  "Jeremiyah Love ARI",
-  "Tyrone Tracy Jr. NYG",
-  "Jonah Coleman DEN",
-  "Bo Nix DEN"
+  "Jacoby Brissett BAL",
+  "C.J. Stroud HOU",
+  "Khalil Shakir BUF",
+  "Spencer Rattler NO",
+  "Konata Mumpfield LA",
+  "Kirk Cousins MIN",
+  "Chris Olave NO",
+  "Kaelon Black SF",
+  "Ollie Gordon II MIA",
+  "Justin Herbert LAC",
+  "KC Concepcion CLE",
+  "Drake London ATL",
+  "Tony Pollard TEN",
+  "Omarion Hampton LAC",
+  "Jordan Mason MIN",
+  "Tanner McKee PHI",
+  "Jonah Coleman DEN"
  ],
  "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.03,
+   "QB": 1.029,
    "RB": 0.949,
    "WR": 1.018,
-   "TE": 0.972,
+   "TE": 0.975,
    "K": 1.027,
-   "DST": 1.044
+   "DST": 1.045
   }
  },
  "scorecard": "week 17: 662 pre-kickoff projections saved",
