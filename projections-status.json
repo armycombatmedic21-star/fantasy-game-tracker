@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T12:48:17+00:00",
+ "at": "2027-01-01T19:04:42+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 498,
-   "secs": 3.6,
+   "records": 490,
+   "secs": 3.4,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 265
+    "injury_flags": 263
    }
   },
   "espn": {
    "ok": true,
-   "records": 427,
-   "secs": 0.6,
+   "records": 429,
+   "secs": 0.4,
    "info": {
     "players": 1072,
-    "kept": 427,
+    "kept": 429,
     "dropped": {
      "pos": 0,
      "team": 312,
-     "no_week_proj": 333
+     "no_week_proj": 331
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 169,
-   "secs": 35.8,
+   "records": 168,
+   "secs": 30.6,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 22
+    "no_projection": 23
    }
   },
   "fp": {
@@ -87,72 +87,72 @@
   }
  },
  "checks": {
-  "players": 705,
+  "players": 706,
   "week_ok": true,
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Cam Skattebo NYG",
-  "Audric Estime NO",
-  "Woody Marks HOU",
   "Kyren Williams LA",
-  "Mike Evans SF",
-  "Luther Burden III CHI",
   "DJ Moore BUF",
-  "Jalen Coker CAR",
-  "Jacoby Brissett BAL",
-  "C.J. Stroud HOU",
-  "Khalil Shakir BUF",
-  "Spencer Rattler NO",
-  "Konata Mumpfield LA",
-  "Kirk Cousins MIN",
-  "Chris Olave NO",
-  "Kaelon Black SF",
-  "Ollie Gordon II MIA",
-  "Justin Herbert LAC",
-  "KC Concepcion CLE",
-  "Drake London ATL",
-  "Tony Pollard TEN",
   "Omarion Hampton LAC",
-  "Jordan Mason MIN",
+  "Carson Beck ARI",
+  "Aaron Jones MIN",
   "Tanner McKee PHI",
-  "Jonah Coleman DEN"
+  "Rhamondre Stevenson NE",
+  "Garrett Wilson NYJ",
+  "Breece Hall NYJ",
+  "Bhayshul Tuten JAX",
+  "Drew Allar PIT",
+  "Quinshon Judkins CLE",
+  "Rome Odunze CHI",
+  "DK Metcalf PIT",
+  "Jonathan Taylor IND",
+  "Keenan Allen SF",
+  "Nico Collins HOU",
+  "Braelon Allen NYJ",
+  "Rico Dowdle PIT",
+  "Ollie Gordon II MIA",
+  "Konata Mumpfield LA",
+  "Denzel Boston CLE",
+  "Drake London ATL",
+  "Ryan Flournoy DAL",
+  "Justin Herbert LAC"
  ],
  "fp_unmatched_5plus_count": 91,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.029,
-   "RB": 0.949,
-   "WR": 1.018,
-   "TE": 0.975,
+   "QB": 1.031,
+   "RB": 0.954,
+   "WR": 1.045,
+   "TE": 0.987,
    "K": 1.027,
-   "DST": 1.045
+   "DST": 1.046
   }
  },
- "scorecard": "week 17: 662 pre-kickoff projections saved",
+ "scorecard": "week 17: 663 pre-kickoff projections saved",
  "consensus": {
-  "used": 425,
-  "fallback": 64,
-  "single_source_blend": 41,
-  "out_by_injury": 95,
-  "no_source_zero": 119,
-  "added_from_sites": 2,
+  "used": 424,
+  "fallback": 61,
+  "single_source_blend": 39,
+  "out_by_injury": 100,
+  "no_source_zero": 118,
+  "added_from_sites": 3,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.1"
   ],
   "sources_per_player": {
-   "0": 211,
-   "1": 66,
-   "2": 264,
-   "3": 123,
-   "4": 39
+   "0": 213,
+   "1": 65,
+   "2": 267,
+   "3": 120,
+   "4": 38
   },
   "min_sources": 2
  },
  "fp_blended": true,
  "fp_matched": 40,
- "players": 705,
+ "players": 706,
  "spread_k": 1.05,
  "spread_rho": 0.06,
  "no_games_yet": 0
