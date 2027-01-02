@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T21:48:05+00:00",
+ "at": "2027-01-02T02:14:44+00:00",
  "ok": true,
  "runner": "github-actions",
  "week": 17,
@@ -10,8 +10,8 @@
    "requests": 4,
    "total_available": {
     "QB": "84",
-    "RB": "154",
-    "WR": "244",
+    "RB": "152",
+    "WR": "241",
     "TE": "144"
    },
    "endpoint": "https://api.fantasypros.com/public/v2",
@@ -45,8 +45,8 @@
  "sources": {
   "sleeper": {
    "ok": true,
-   "records": 488,
-   "secs": 3.5,
+   "records": 486,
+   "secs": 3.8,
    "info": {
     "QB": 354,
     "RB": 752,
@@ -54,31 +54,31 @@
     "TE": 647,
     "K": 157,
     "DST": 32,
-    "injury_flags": 258
+    "injury_flags": 256
    }
   },
   "espn": {
    "ok": true,
-   "records": 429,
-   "secs": 0.5,
+   "records": 421,
+   "secs": 0.6,
    "info": {
     "players": 1072,
-    "kept": 429,
+    "kept": 421,
     "dropped": {
      "pos": 0,
-     "team": 312,
-     "no_week_proj": 331
+     "team": 310,
+     "no_week_proj": 341
     }
    }
   },
   "cbs": {
    "ok": true,
-   "records": 165,
-   "secs": 32.6,
+   "records": 160,
+   "secs": 35.6,
    "info": {
     "rostered": 191,
     "calls": 5,
-    "no_projection": 26
+    "no_projection": 31
    }
   },
   "fp": {
@@ -92,59 +92,59 @@
   "outliers": []
  },
  "fp_unmatched_5plus": [
-  "Keenan Allen SF",
-  "Elic Ayomanor TEN",
-  "Derrick Henry BAL",
-  "Kirk Cousins MIN",
-  "Deebo Samuel Sr. SF",
-  "C.J. Stroud HOU",
-  "Chase Brown CIN",
-  "Justice Hill BAL",
-  "Bhayshul Tuten JAX",
+  "Anthony Richardson IND",
+  "Carson Beck ARI",
   "Rashee Rice KC",
-  "Sam Darnold SEA",
-  "Jacoby Brissett BAL",
-  "Daniel Jones ATL",
-  "Malik Nabers NYG",
-  "KC Concepcion CLE",
-  "Jakobi Meyers JAX",
-  "Josh Jacobs GB",
+  "Rome Odunze CHI",
+  "Ladd McConkey LAC",
+  "Keenan Allen SF",
+  "Jayden Daniels WAS",
+  "DK Metcalf PIT",
   "Omarion Hampton LAC",
-  "Mike Evans SF",
-  "Tetairoa McMillan CAR",
-  "Rhamondre Stevenson NE",
+  "Justice Hill BAL",
+  "Spencer Rattler NO",
+  "Ja'Kobi Lane BAL",
+  "Tony Pollard TEN",
   "Rico Dowdle PIT",
-  "Aaron Jones MIN",
-  "Geno Smith NYJ",
-  "Jeremiyah Love ARI"
+  "Tre Tucker LV",
+  "Keon Coleman BUF",
+  "Dylan Sampson CLE",
+  "Tetairoa McMillan CAR",
+  "Jonah Coleman DEN",
+  "KC Concepcion CLE",
+  "Jalen Coker CAR",
+  "Tyler Allgeier ARI",
+  "Demarcus Robinson SF",
+  "Kyren Williams LA",
+  "Kaelon Black SF"
  ],
- "fp_unmatched_5plus_count": 90,
+ "fp_unmatched_5plus_count": 88,
  "future": {
   "added_for_future": [],
   "nm_scale": {
-   "QB": 1.03,
-   "RB": 0.95,
-   "WR": 1.04,
-   "TE": 0.998,
+   "QB": 1.031,
+   "RB": 0.966,
+   "WR": 1.074,
+   "TE": 1.005,
    "K": 1.026,
-   "DST": 1.044
+   "DST": 1.046
   }
  },
  "scorecard": "week 17: 663 pre-kickoff projections saved",
  "consensus": {
-  "used": 420,
-  "fallback": 61,
-  "single_source_blend": 39,
-  "out_by_injury": 103,
-  "no_source_zero": 119,
+  "used": 417,
+  "fallback": 58,
+  "single_source_blend": 35,
+  "out_by_injury": 111,
+  "no_source_zero": 117,
   "added_from_sites": 3,
   "added_4plus": [
    "Chigoziem Okonkwo WAS TE 4.1"
   ],
   "sources_per_player": {
-   "0": 214,
-   "1": 69,
-   "2": 262,
+   "0": 225,
+   "1": 61,
+   "2": 259,
    "3": 119,
    "4": 39
   },
